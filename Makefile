@@ -12,3 +12,9 @@ inspecionar:
 
 derrubar:
 	docker compose down -v
+
+D2 ?= d2
+
+.PHONY: diagramas
+diagramas:
+	$(D2) --layout=tala docs/diagramas/arquitetura.d2 docs/diagramas/arquitetura.svg

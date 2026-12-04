@@ -6,61 +6,11 @@ A implementação presente corresponde à Fundação de ID: telemetria IoT de 3 
 
 ## Arquitetura Integrada
 
-```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 32
-    rankSpacing: 40
-    curve: linear
----
-flowchart TB
-  subgraph ENTRADAS[" "]
-    direction LR
+![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
 
-    subgraph ID["Integração de Dados II"]
-      direction TB
-      FONTES["Catálogo e telemetria"]
-      BRONZE["Ingestão Bronze"]
-      CUSTO["Silver e Gold<br/>Estimativa de custo"]
-      FONTES --> BRONZE
-      BRONZE -.-> CUSTO
-    end
+Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para regenerar o SVG, instale [D2 0.9 ou superior](https://d2lang.com/releases/0.9.0/), com TALA incluído, e execute `make diagramas`. Para usar um binário fora do `PATH`, execute `make diagramas D2=/caminho/para/d2`.
 
-    subgraph SD["Sistemas Distribuídos"]
-      direction TB
-      GATEWAY["Gateway<br/>Síncrono e lote via Kafka"]
-      INFERENCIA["Regressão logística"]
-      ACEITE["Probabilidade de aceite"]
-      GATEWAY -.-> INFERENCIA
-      INFERENCIA -.-> ACEITE
-    end
-  end
-
-  subgraph OS["Otimização de Sistemas"]
-    direction TB
-    MODELO["Custo e probabilidade de aceite"]
-    PRECO["Margem esperada máxima<br/>Restrições de preço"]
-    MODELO -.-> PRECO
-  end
-
-  ID -.->|Custo estimado| OS
-  SD -.->|Probabilidade de aceite| OS
-
-  LEGENDA["Verde: implementado · Neutro: pendente<br/>Setas tracejadas: fluxo previsto"]
-  OS ~~~ LEGENDA
-
-  classDef implementado fill:#e6f4ea,stroke:#6f9d7a,color:#203b29,stroke-width:1px;
-  classDef pendente fill:#f3f4f6,stroke:#9ca3af,color:#24292f,stroke-width:1px,stroke-dasharray:3 3;
-  classDef legenda fill:transparent,stroke:transparent,font-size:11px;
-  class FONTES,BRONZE implementado;
-  class CUSTO,GATEWAY,INFERENCIA,ACEITE,MODELO,PRECO pendente;
-  class LEGENDA legenda;
-  style ENTRADAS fill:transparent,stroke:transparent
-  style ID fill:transparent,stroke:#3b82f6,stroke-width:2px
-  style SD fill:transparent,stroke:#a78bfa,stroke-width:2px
-  style OS fill:transparent,stroke:#d99a24,stroke-width:2px
-```
+As próximas implementações deverão atualizar o arquivo D2, regenerar o SVG e atualizar o [roadmap](docs/roadmap.md) **no mesmo commit**. O diagrama apresenta a arquitetura conceitual; os detalhes de cada entrega permanecem nos documentos das disciplinas.
 
 **Legenda:** verde e borda contínua = implementado; fundo neutro e borda tracejada = pendente. Setas contínuas representam fluxos existentes; tracejadas, integrações previstas. O Compose atual executa a Fundação de ID; a composição dos serviços de SD ainda está pendente.
 
