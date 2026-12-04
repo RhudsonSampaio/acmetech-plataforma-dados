@@ -46,7 +46,7 @@ A proposta é ter produtores IoT independentes na matriz e nas duas filiais, com
 
 A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação, o modelo, gateway, inferência, Kafka e consumidor de lotes já existem; Spark, Airflow, kind, observabilidade e interface final continuam pendentes.
 
-O Makefile centraliza a operação, e o GitHub mantém o versionamento. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
+O Makefile centraliza a operação, e o GitHub mantém o versionamento. Gateway, inferência e consumidor possuem Dockerfiles próprios em `sd/docker/`; dependências e artefato do modelo permanecem iguais. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
 
 ![Implantação local: produtores das três fábricas convergem para Kafka e serviços centrais em Compose, com kind para replicação e recuperação e Prometheus/Grafana para observabilidade. Verde indica componentes existentes; neutro, pendentes.](docs/diagramas/implantacao.svg)
 
@@ -104,10 +104,11 @@ Fonte: [fundacao.d2](docs/diagramas/fundacao.d2) (`make diagramas` atualiza os d
    cp -n .env.example .env
    ```
 
-2. Suba os serviços e execute a carga inicial:
+2. Suba os serviços e execute a carga inicial. O Makefile utiliza o Compose padrão, que contém Fundação e SD:
    ```bash
    make subir
    ```
+   O comando equivalente é `docker compose up --build -d` (sem `-d`, os logs permanecem no terminal). Não é necessário combinar arquivos `-f`. Os valores padrão permitem iniciar sem `.env`; use `.env.example` para personalizar portas e parâmetros locais.
 
 3. Acompanhe os logs e valide os arquivos gerados:
    ```bash

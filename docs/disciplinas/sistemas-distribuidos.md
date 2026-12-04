@@ -43,7 +43,7 @@ Containerizar/versionar serviços, externalizar configurações/credenciais e de
 
 ## Implementação existente
 
-O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID e foi preservado. O Compose adicional de SD executa gateway, inferência, consumidor, Kafka/KRaft e Kafka UI. O pipeline offline também continua disponível, sem retreinamento.
+O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID e foi preservado. O mesmo Compose padrão também executa gateway, inferência, consumidor, Kafka/KRaft e Kafka UI; cada serviço Python de SD possui Dockerfile próprio. O pipeline offline também continua disponível, sem retreinamento.
 
 Gateway e inferência são serviços independentes com health checks; manifestos Kubernetes, HPA e observabilidade distribuída continuam pendentes. As interfaces Mongo Express e SeaweedFS permitem inspeção local, sem substituir a observabilidade prevista para SD.
 

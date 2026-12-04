@@ -8,7 +8,7 @@ A confirmação do produtor indica aceitação pelo broker conforme sua configur
 
 ## Aplicação específica
 
-[docker-compose.sd.yml](../../docker-compose.sd.yml) executa Apache Kafka 3.9.0 em um broker/controller, três partições e fator de replicação 1. O volume `dados_kafka` preserva o log entre reinícios. Isso permite demonstrar persistência/retomada local, sem alegar alta disponibilidade de broker ou falha física independente.
+[docker-compose.yml](../../docker-compose.yml) executa Apache Kafka 3.9.0 em um broker/controller, três partições e fator de replicação 1. O volume `dados_kafka` preserva o log entre reinícios. Isso permite demonstrar persistência/retomada local, sem alegar alta disponibilidade de broker ou falha física independente.
 
 O tópico `acmetech.comercial.inferencia.lotes.v1` contém referências a lotes, com versão do esquema, UUID e hash. O conteúdo completo está no MongoDB. A chave é o UUID, mantendo reentregas do mesmo lote na mesma partição. A futura telemetria industrial terá contrato/tópico próprios; este checkpoint não publica leituras de fábrica no Kafka.
 

@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-COMPOSE_SD = docker compose -f docker-compose.yml -f docker-compose.sd.yml
+COMPOSE_SD = docker compose
 
 .PHONY: help subir parar logs testar inspecionar derrubar interfaces
 help:
@@ -47,14 +47,7 @@ pipeline-bronze:
 	$(COMPOSE_SD) run --rm --no-deps ingestao python ingestao_bronze.py --lotes $(LOTES)
 
 interfaces:
-	@printf '%s\n' \
-	  'Interfaces locais — requerem make subir:' \
-	  '  Gateway / Swagger:    http://localhost:8080/docs' \
-	  '  Gateway / saúde:      http://localhost:8080/health/ready' \
-	  '  Kafka UI:             http://localhost:8082' \
-	  '  Mongo Express:       http://localhost:8081' \
-	  '  SeaweedFS Filer:     http://localhost:8888' \
-	  '  SeaweedFS Master:    http://localhost:9333'
+	@$(COMPOSE_SD) config --format json | python3 scripts/interfaces.py
 
 inspecionar:
 	$(COMPOSE_SD) run --rm --no-deps ingestao python -c "import io, os, boto3, pandas as pd; from botocore.config import Config; s3=boto3.client('s3', endpoint_url=os.getenv('ENDPOINT_S3','http://seaweedfs:8333'), aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID','acmetech'), aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY','acmetech123'), config=Config(s3={'addressing_style':'path'})); bucket=os.getenv('BUCKET_S3','acmetech-lake'); objs=s3.list_objects_v2(Bucket=bucket, Prefix='bronze/sensores/').get('Contents', []); print('Objetos na Bronze de sensores:', len(objs)); [print(' -', o['Key'], o['Size'], 'bytes') for o in objs]; obj=s3.get_object(Bucket=bucket, Key=objs[-1]['Key']) if objs else None; print('\nAmostra do último lote:\n', pd.read_parquet(io.BytesIO(obj['Body'].read())).head(10).to_string(index=False)) if obj else None"
@@ -87,16 +80,16 @@ testar-comercial:
 
 .PHONY: testar-sd integrar-sd demo-sd publicar-comercial
 testar-sd:
-	$(COMPOSE_SD) run --rm --no-deps ferramentas-sd python -m pytest -q tests --junitxml=/evidencias/junit-sd.xml
+	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m pytest -q tests --junitxml=/evidencias/junit-sd.xml
 
 integrar-sd:
-	$(COMPOSE_SD) run --rm --no-deps ferramentas-sd python -m scripts.integrar_sd
+	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m scripts.integrar_sd
 
 demo-sd:
-	$(COMPOSE_SD) run --rm --no-deps ferramentas-sd python -m scripts.demonstrar_sd
+	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m scripts.demonstrar_sd
 
 publicar-comercial:
-	$(COMPOSE_SD) run --rm --no-deps ferramentas-sd python -m sd.publicar_comercial --dados /dados/comercial/$(PERFIL_COMERCIAL) --evidencia /evidencias/publicacao-$(PERFIL_COMERCIAL).json
+	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m sd.publicar_comercial --dados /dados/comercial/$(PERFIL_COMERCIAL) --evidencia /evidencias/publicacao-$(PERFIL_COMERCIAL).json
 
 PYTHON_SD ?= $(PYTHON_COMERCIAL)
 .PHONY: validar-falhas-sd

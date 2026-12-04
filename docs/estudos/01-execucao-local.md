@@ -8,14 +8,14 @@ Container é um processo isolado que usa o kernel do host; imagem é o conjunto 
 
 ### Aplicação e arquivos
 
-A [imagem de SD](../../sd/Dockerfile) usa Python 3.13.5, instala [dependências fixadas](../../sd/requirements-lock.txt) e inclui o modelo experimental. Gateway, inferência e consumidor reutilizam a imagem, mas executam processos independentes por comandos diferentes. Isso não transforma os três serviços em um único processo. A imagem da [Fundação](../../pipelines/Dockerfile) continua separada, preservando a entrega anterior.
+A [imagem de SD](../../sd/Dockerfile) usa Python 3.13.5, instala [dependências fixadas](../../sd/requirements-lock.txt) e inclui o modelo experimental. Gateway, inferência e consumidor possuem Dockerfiles próprios em `sd/docker/`, com dependências e camadas de construção comuns, mas pontos de entrada independentes. Isso não transforma os três serviços em um único processo. A imagem da [Fundação](../../pipelines/Dockerfile) continua separada, preservando a entrega anterior.
 
 `PYTHONPATH` permite importar os módulos; limites de threads numéricas evitam multiplicação de threads da regressão em um host compartilhado. A [.dockerignore](../../.dockerignore) exclui `.env`, grandes bases, ambientes virtuais e Git do contexto de construção. Os assets do Swagger são baixados e verificados por hash na construção, não durante uma requisição.
 
 ### Roteiro
 
 1. Execute `make subir` e `make interfaces`.
-2. Compare os comandos de `docker compose -f docker-compose.yml -f docker-compose.sd.yml ps -a` com os `CMD`/`command` dos arquivos.
+2. Compare os comandos de `docker compose ps -a` com os `CMD`/`command` dos arquivos.
 3. Execute `make logs SERVICO_LOG=inferencia`; identifique carregamento do modelo e requisições HTTP. Interromper a visualização com Ctrl+C não encerra o serviço.
 4. Execute `make parar` e depois `make subir`. Consulte um lote anterior: o estado está no volume do MongoDB, não no container da API.
 
@@ -34,13 +34,13 @@ Compose descreve serviços, redes, volumes, dependências e configuração de um
 
 ### Aplicação e arquivos
 
-[docker-compose.yml](../../docker-compose.yml) mantém a Fundação. [docker-compose.sd.yml](../../docker-compose.sd.yml) acrescenta Kafka/KRaft, inicialização do tópico, APIs, consumidor, Kafka UI e ferramentas. Os arquivos são combinados pelo `COMPOSE_SD` do Makefile. `kafka-init` é um processo de configuração que termina com código zero; não é um broker adicional.
+[docker-compose.yml](../../docker-compose.yml) reúne Fundação, Kafka/KRaft, inicialização do tópico, APIs, consumidor, Kafka UI e ferramentas. O Makefile utiliza esse arquivo padrão. `docker-compose.sd.yml` é mantido vazio apenas para compatibilidade com os comandos anteriores. `kafka-init` é um processo de configuração que termina com código zero; não é um broker adicional.
 
 O gateway chama `http://inferencia:8000` pela rede Docker. O navegador usa `http://localhost:8080/docs`. Kafka anuncia `kafka:9092` aos containers e `localhost:19092` aos clientes no host. Confundir esses endereços pode permitir conectar ao bootstrap e falhar ao obter metadados do broker. Kafka é limitado a 1 GiB, APIs/consumidor a 512–768 MiB e Kafka UI a 512 MiB; não são requisitos mínimos universais.
 
 ### Roteiro
 
-1. Compare `make -n subir` com `docker compose -f docker-compose.yml -f docker-compose.sd.yml config --services`.
+1. Compare `make -n subir` com `docker compose config --services`.
 2. No Compose, encontre `depends_on`, `healthcheck`, `ports`, `mem_limit` e `dados_kafka`.
 3. Abra Kafka UI e confirme um cluster, um broker e o tópico comercial com três partições.
 4. Observe `make logs SERVICO_LOG=gateway` durante `make demo-sd`.

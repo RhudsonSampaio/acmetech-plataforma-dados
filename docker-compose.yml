@@ -1,9 +1,23 @@
+x-sd: &sd
+  init: true
+  restart: unless-stopped
+  environment: &ambiente
+    URI_MONGO: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
+    BANCO_SD: ${BANCO_SD:-acmetech_sd}
+    KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    URL_INFERENCIA: http://inferencia:8000
+    TIMEOUT_INFERENCIA: ${TIMEOUT_INFERENCIA:-10}
+    MAX_TENTATIVAS: ${MAX_TENTATIVAS:-15}
+    INTERVALO_RETENTATIVA: ${INTERVALO_RETENTATIVA:-2}
+  mem_limit: 512m
+  cpus: 1.0
+  stop_grace_period: 20s
+
 services:
   mongodb:
     image: mongo:7.0
-    container_name: acmetech-mongodb
     ports:
-      - "27017:27017"
+      - "${PORTA_MONGO:-27017}:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${USUARIO_MONGO:-acmetech}
       MONGO_INITDB_ROOT_PASSWORD: ${SENHA_MONGO:-acmetech123}
@@ -17,15 +31,14 @@ services:
 
   seaweedfs:
     image: chrislusf/seaweedfs:3.79
-    container_name: acmetech-seaweedfs
     command: >
       server -s3 -s3.port=8333
       -s3.config=/etc/seaweedfs/s3.json
       -dir=/data
     ports:
-      - "8333:8333"
-      - "8888:8888"
-      - "9333:9333"
+      - "${PORTA_S3:-8333}:8333"
+      - "${PORTA_FILER:-8888}:8888"
+      - "${PORTA_MASTER:-9333}:9333"
     volumes:
       - ./infra/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
       - dados_seaweedfs:/data
@@ -39,7 +52,6 @@ services:
   ingestao:
     build:
       context: ./pipelines
-    container_name: acmetech-ingestao
     depends_on:
       mongodb:
         condition: service_healthy
@@ -59,16 +71,138 @@ services:
 
   mongo-express:
     image: mongo-express:latest
-    container_name: acmetech-mongo-express
     depends_on:
       mongodb:
         condition: service_healthy
     ports:
-      - "8081:8081"
+      - "${PORTA_MONGO_EXPRESS:-8081}:8081"
     environment:
       ME_CONFIG_MONGODB_URL: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
       ME_CONFIG_BASICAUTH: "false"
 
+  kafka:
+    image: apache/kafka:3.9.0
+    ports:
+      - '127.0.0.1:${PORTA_KAFKA:-19092}:19092'
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:19092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:${PORTA_KAFKA:-19092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: 24
+      KAFKA_LOG_SEGMENT_BYTES: 16777216
+      KAFKA_HEAP_OPTS: '-Xms256m -Xmx512m'
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes:
+      - dados_kafka:/var/lib/kafka/data
+    mem_limit: 1g
+    cpus: 2.0
+    healthcheck:
+      test: ['CMD-SHELL', '/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null']
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  kafka-init:
+    image: apache/kafka:3.9.0
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ['/bin/sh', '-ec']
+    command:
+      - /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic acmetech.comercial.inferencia.lotes.v1 --partitions 3 --replication-factor 1 --config min.insync.replicas=1
+    mem_limit: 256m
+
+  inferencia:
+    <<: *sd
+    build:
+      context: .
+      dockerfile: sd/docker/inferencia/Dockerfile
+    command: ['uvicorn', 'sd.inferencia:app', '--host', '0.0.0.0', '--port', '8000']
+    mem_limit: 768m
+    healthcheck: &health
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 10s
+
+  gateway:
+    <<: *sd
+    build:
+      context: .
+      dockerfile: sd/docker/gateway/Dockerfile
+    ports:
+      - '127.0.0.1:${PORTA_GATEWAY:-8080}:8000'
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      inferencia:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck: *health
+
+  consumidor:
+    <<: *sd
+    build:
+      context: .
+      dockerfile: sd/docker/consumidor/Dockerfile
+    command: ['python', '-m', 'sd.consumidor']
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      inferencia:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:v0.7.2
+    ports:
+      - '127.0.0.1:${PORTA_KAFKA_UI:-8082}:8080'
+    environment:
+      KAFKA_CLUSTERS_0_NAME: acmetech-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      DYNAMIC_CONFIG_ENABLED: 'false'
+      JAVA_OPTS: '-Xms128m -Xmx256m'
+    depends_on:
+      kafka:
+        condition: service_healthy
+    mem_limit: 512m
+    cpus: 1.0
+
+  ferramentas-sd:
+    <<: *sd
+    build:
+      context: .
+      dockerfile: sd/Dockerfile
+    restart: 'no'
+    profiles: ['ferramentas']
+    environment:
+      <<: *ambiente
+      URL_GATEWAY: http://gateway:8000
+      ENDPOINT_S3: http://seaweedfs:8333
+      AWS_ACCESS_KEY_ID: ${CHAVE_ACESSO_S3:-acmetech}
+      AWS_SECRET_ACCESS_KEY: ${CHAVE_SECRETA_S3:-acmetech123}
+      BUCKET_S3: acmetech-lake
+    volumes:
+      - ./artefatos:/dados
+      - ./docs/entregas:/evidencias
+    command: ['python', '-m', 'scripts.demonstrar_sd']
+
 volumes:
   dados_mongo:
   dados_seaweedfs:
+  dados_kafka:

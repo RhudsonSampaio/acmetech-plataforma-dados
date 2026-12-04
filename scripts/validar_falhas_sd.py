@@ -8,14 +8,7 @@ import httpx
 
 from scripts.demonstrar_sd import COTACAO, esperar_lote
 
-COMPOSE = [
-    "docker",
-    "compose",
-    "-f",
-    "docker-compose.yml",
-    "-f",
-    "docker-compose.sd.yml",
-]
+COMPOSE = ["docker", "compose"]
 
 
 def controlar(acao, servico):

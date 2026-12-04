@@ -14,7 +14,7 @@ Entrega local de gateway, inferência síncrona FastAPI e lotes assíncronos Kaf
 | SeaweedFS | Parquets comerciais versionados, cenários independentes e manifesto reconciliado |
 | Kafka UI / Mongo Express / Filer / Master | Inspeção local dos tópicos, documentos, objetos e volumes |
 
-O [Compose adicional](../../docker-compose.sd.yml) é combinado ao arquivo original. A [imagem SD](../../sd/Dockerfile) usa Python 3.13.5, dependências fixadas em [requirements-lock.txt](../../sd/requirements-lock.txt) e uma thread numérica. Os limites dos serviços novos somam aproximadamente 3,25 GiB de memória para APIs, consumidor, Kafka e Kafka UI, além da Fundação; os limites não representam consumo reservado ou requisito mínimo. A execução utilizou um host com 31 GiB totais e aproximadamente 18 GiB disponíveis no início. Não há AWS, Spark, Airflow, Kubernetes, solver ou interface final de precificação nesta entrega.
+O [Compose padrão](../../docker-compose.yml) reúne Fundação e SD. Gateway, inferência e consumidor usam [Dockerfile do gateway](../../sd/docker/gateway/Dockerfile), [da inferência](../../sd/docker/inferencia/Dockerfile) e [do consumidor](../../sd/docker/consumidor/Dockerfile), respectivamente. As imagens usam Python 3.13.5, dependências fixadas em [requirements-lock.txt](../../sd/requirements-lock.txt) e uma thread numérica. Os limites dos serviços novos somam aproximadamente 3,25 GiB de memória para APIs, consumidor, Kafka e Kafka UI, além da Fundação; os limites não representam consumo reservado ou requisito mínimo. A execução utilizou um host com 31 GiB totais e aproximadamente 18 GiB disponíveis no início. Não há AWS, Spark, Airflow, Kubernetes, solver ou interface final de precificação nesta entrega.
 
 ## Reprodução
 
@@ -28,7 +28,7 @@ make interfaces
 make logs SERVICO_LOG=gateway
 ```
 
-Aguarde `http://localhost:8080/health/ready` retornar 200. A subida não retreina o modelo nem gera automaticamente as bases comerciais grandes. O tópico é criado pelo serviço `kafka-init` de forma repetível. `make parar` encerra preservando MongoDB, SeaweedFS e Kafka; `make derrubar` apaga os três volumes.
+Também é possível iniciar com `docker compose up --build`, sem arquivos adicionais `-f`; `make subir` é a interface operacional recomendada. O arquivo `.env` é ignorado e opcional para os padrões locais; `.env.example` é versionado. Aguarde `http://localhost:8080/health/ready` retornar 200. A subida não retreina o modelo nem gera automaticamente as bases comerciais grandes. O tópico é criado pelo serviço `kafka-init` de forma repetível. `make parar` encerra preservando MongoDB, SeaweedFS e Kafka; `make derrubar` apaga os três volumes.
 
 ```bash
 make testar
