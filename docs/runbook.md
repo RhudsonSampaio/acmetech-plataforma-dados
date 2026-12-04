@@ -93,6 +93,6 @@ Use o Swagger para `POST /v1/inferencias`, `POST /v1/lotes`, `GET /v1/lotes/{lot
 
 Se uma API retornar 503, consulte health/logs da dependência. Timeout retorna 504; não tratar erro de infraestrutura como recusa comercial. Modelo adulterado ou bibliotecas incompatíveis impedem readiness da inferência. Não retreine para resolver uma falha de rede: confira imagem, configuração e artefato versionado.
 
-[Entrega específica](entregas/checkpoint-2.md), [evidências de integração](entregas/integracao-sd.json) e [guia de estudos](estudos/README.md) detalham contratos, comandos, estados, limitações e preparação para apresentação.
+A [entrega específica](entregas/checkpoint-2.md) e as [evidências de integração](entregas/integracao-sd.json) detalham contratos, comandos, estados e limitações.
 
 Portas podem ser alteradas pelas variáveis `PORTA_*` do `.env.example`. `make interfaces` lê a configuração efetiva do Compose. Para executar uma segunda cópia no mesmo host, use outro `COMPOSE_PROJECT_NAME` e portas livres; containers e volumes são nomeados por projeto. Não execute `down -v` no projeto original durante auditorias.

@@ -42,7 +42,7 @@ O [Checkpoint 2 de SD](docs/entregas/checkpoint-2.md) reúne contrato HTTP, lote
 
 O Swagger recebeu um tema visual de cânions, com adaptação aos modos claro e escuro. A documentação continua interativa, com as mesmas rotas e contratos.
 
-O [guia técnico progressivo](docs/estudos/README.md) explica as tecnologias implementadas, o código, os roteiros práticos e as perguntas para apresentação. Spark, Airflow, Kubernetes, otimização e interface final de precificação continuam nas próximas etapas.
+Spark, Airflow, Kubernetes, otimização e interface final de precificação continuam nas próximas etapas.
 
 ## Implantação e Portabilidade
 
@@ -75,7 +75,6 @@ O prazo interno pretendido é **06/12/2026 (domingo)** para concluir a versão f
 Documentação do projeto:
 
 - [Checkpoint 2 de SD: reprodução, demonstração e evidências](docs/entregas/checkpoint-2.md)
-- [Guia técnico progressivo](docs/estudos/README.md)
 - [Geração comercial e modelo de aceite: execução e resultados](docs/resultados/aceite-v1.md)
 - [Modelagem matemática e metodologia experimental](docs/modelagem-e-metodologia.md)
 - [Roadmap (checklists, dependências e critérios de validação)](docs/roadmap.md)

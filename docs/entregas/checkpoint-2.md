@@ -144,7 +144,7 @@ A reentrega é verificada publicando novamente a referência e esperando o offse
 | SeaweedFS Filer | http://localhost:8888 |
 | SeaweedFS Master | http://localhost:9333 |
 
-Roteiro de apresentação: explicar os dois processos HTTP; enviar cotação no Swagger; executar `make demo-sd`; localizar o UUID no Kafka UI/Mongo Express; consultar o lote; abrir Parquet/manifesto no Filer; explicar reentrega e falhas pelas evidências. O [guia progressivo](../estudos/README.md) relaciona teoria oficial, código, exercícios e perguntas.
+Roteiro de apresentação: explicar os dois processos HTTP; enviar cotação no Swagger; executar `make demo-sd`; localizar o UUID no Kafka UI/Mongo Express; consultar o lote; abrir Parquet/manifesto no Filer; explicar reentrega e falhas pelas evidências.
 
 ## Limitações e próximos marcos
 

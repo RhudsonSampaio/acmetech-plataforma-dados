@@ -61,7 +61,7 @@ No teste experimental, log loss 0,633460, Brier 0,221715 e ROC-AUC 0,689341, con
 
 [Entrega](../entregas/checkpoint-2.md): inferência e gateway FastAPI independentes, Swagger local, Kafka 3.9.0 em KRaft, consumidor e Kafka UI. Lotes usam outbox MongoDB, identificação por UUID/hash, posse com token, persistência antes do commit, deduplicação e quarentena. O contrato recebe preços candidato/referência e fábrica previamente atribuída; não escolhe a unidade nem otimiza preço.
 
-`make testar-sd` executa todos os testes; `make integrar-sd` compara fluxos, verifica offsets e interfaces; `make demo-sd` mede latência/lote. O roteiro separado de falhas interrompe e restaura serviços sem apagar volumes. Bases comerciais estão publicadas no SeaweedFS por versão, perfil e instância. O [guia de estudos](../estudos/README.md) explica teoria oficial, arquivos, exercícios e perguntas. Broker único não demonstra alta disponibilidade; tópicos industriais, Kubernetes/HPA e Prometheus/Grafana permanecem futuros.
+`make testar-sd` executa todos os testes; `make integrar-sd` compara fluxos, verifica offsets e interfaces; `make demo-sd` mede latência/lote. O roteiro separado de falhas interrompe e restaura serviços sem apagar volumes. Bases comerciais estão publicadas no SeaweedFS por versão, perfil e instância. Broker único não demonstra alta disponibilidade; tópicos industriais, Kubernetes/HPA e Prometheus/Grafana permanecem futuros.
 
 ## Próximas etapas
 

@@ -145,7 +145,7 @@ Evolução dos comandos, sem criar alvos fictícios:
 
 ## SD — Checkpoint 2, 04/12
 
-**Validado localmente em 04/12/2026.** [Entrega e reprodução](entregas/checkpoint-2.md), [integração real](entregas/integracao-sd.json), [falhas](entregas/falhas-sd.json) e [guia técnico](estudos/README.md). A evidência comercial anterior permanece em [aceite-v1](resultados/aceite-v1.md), sem retreinamento. O perfil de 5 milhões não foi executado.
+**Validado localmente em 04/12/2026.** [Entrega e reprodução](entregas/checkpoint-2.md), [integração real](entregas/integracao-sd.json) e [falhas](entregas/falhas-sd.json). A evidência comercial anterior permanece em [aceite-v1](resultados/aceite-v1.md), sem retreinamento. O perfil de 5 milhões não foi executado.
 
 - [x] Implementar contrato Python/HTTP e servir o pipeline experimental com verificação de integridade/metadados/dependências.
 - [x] Disponibilizar Compose com gateway FastAPI, inferência independente, Kafka/KRaft e consumidor de lotes.
@@ -155,7 +155,7 @@ Evolução dos comandos, sem criar alvos fictícios:
 - [x] Medir latência síncrona e tempo do lote, equivalência de probabilidades e retomada de inferência/consumidor/Kafka/MongoDB.
 - [x] Preservar interfaces da Fundação e acrescentar Kafka UI; validar resposta HTTP das interfaces administrativas.
 - [x] Publicar os Parquets comerciais de 10 mil/500 mil cotações com manifesto, versão e instâncias independentes no SeaweedFS.
-- [x] Disponibilizar comandos Make, guia progressivo e documentação específica com evidências reais.
+- [x] Disponibilizar comandos Make e documentação específica com evidências reais.
 
 **Dependências atendidas:** pipeline experimental versionado, contrato comercial, MongoDB, Kafka e serviço de inferência. **Limites:** broker único, um host, dados sintéticos, sem alta disponibilidade física; a expansão industrial não está validada. A tag `checkpoint-2` identifica o commit desta entrega após validação; publicação depende do acesso ao GitHub. Não modifica `entrega-1`.
 

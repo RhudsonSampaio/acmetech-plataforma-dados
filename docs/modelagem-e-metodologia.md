@@ -535,4 +535,4 @@ A evidência real inclui rejeição de entrada inválida, conflito de UUID/conte
 
 Bases comerciais de desenvolvimento e experimental foram publicadas como Parquet no SeaweedFS, com manifesto e hashes reconciliados. As 50 instâncias experimentais mantêm separação e não são somadas como receita, demanda ou capacidade industrial única. Camadas Silver/Gold, CPV e plausibilidade das filiais permanecem pendentes.
 
-JSONs de [integração](entregas/integracao-sd.json), [falhas](entregas/falhas-sd.json) e [ambiente/testes](entregas/validacao-sd.json) registram os resultados efetivos. O [guia progressivo](estudos/README.md) permite estudar e explicar o código e os experimentos. A entrega não antecipa Spark, Airflow, Kubernetes, solver ou interface final, nem altera a meta interna integral de 06/12 e os prazos oficiais.
+JSONs de [integração](entregas/integracao-sd.json), [falhas](entregas/falhas-sd.json) e [ambiente/testes](entregas/validacao-sd.json) registram os resultados efetivos. A entrega não antecipa Spark, Airflow, Kubernetes, solver ou interface final, nem altera a meta interna integral de 06/12 e os prazos oficiais.
