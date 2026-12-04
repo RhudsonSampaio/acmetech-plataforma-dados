@@ -1,6 +1,6 @@
 # Plataforma de Dados Industriais AcmeTech - Projeto Interdisciplinar
 
-A AcmeTech é uma indústria B2B fictícia de insumos químicos e poliméricos usada como cenário deste projeto. A operação trabalha com três linhas fornecidas para processos produtivos de outras indústrias: resina base (`SKU-100`), composto polimérico (`SKU-200`) e solvente técnico (`SKU-300`).
+A AcmeTech é uma indústria B2B fictícia de insumos químicos e poliméricos usada como cenário deste projeto. A operação trabalha com três linhas fornecidas para processos produtivos de outras indústrias: resina base (`SKU-100`), composto polimérico (`SKU-200`) e solvente técnico (`SKU-300`). Entre suas aplicações fictícias, esses insumos podem integrar engenhocas destinadas à captura de aves de pernas ligeiras, cuja eficácia permanece sujeita a validação experimental.
 
 O repositório integra três disciplinas em torno de um problema de precificação B2B:
 
