@@ -39,6 +39,10 @@ Desenvolver Spark/Airflow em containers locais e prever execução open source e
 
 Preservar a Entrega 2 em 08/12 e a Entrega 3 em 17/12. Na evolução de streaming/qualidade, validar continuidade entre fábricas durante falha isolada, atraso, duplicatas, recuperação e atualidade do custo/capacidade. A implantação final abrangerá os pipelines e o armazenamento junto aos demais serviços; deve permanecer um caminho funcional local independente da AWS.
 
+## Evidência comercial disponível em SD
+
+O gerador comercial e o pipeline de aceite offline já estão implementados na [primeira etapa de SD](../resultados/aceite-v1.md), com dados Parquet de desenvolvimento/experimental. Isso valida a elegibilidade fabril no cenário comercial, sem cadastrar filiais ou dimensionar sua capacidade. A triagem sintética da matriz registra inclusive excedentes; os contratos de custo/capacidade, a telemetria por unidade e Silver/Gold continuam pendentes.
+
 ## Implementação existente
 
 - [Compose](../../docker-compose.yml): MongoDB, SeaweedFS com API S3, Mongo Express e container de ingestão.

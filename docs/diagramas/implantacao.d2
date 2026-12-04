@@ -20,7 +20,7 @@ classes: {
       bold: true
     }
     width: 456
-    height: 408
+    height: 518
   }
   pendente: {
     width: 336
@@ -127,13 +127,19 @@ local: Local · desenvolvimento {
     top: 110
     left: 0
   }
-  servicos: "Inferência · otimização · web\nCompose / kind se viável" {
-    class: pendente
+  modelo: "Modelo de aceite\nPipeline Python offline" {
+    class: implementado
     top: 220
     left: 0
   }
+  servicos: "Inferência · otimização · web\nCompose / kind se viável" {
+    class: pendente
+    top: 330
+    left: 0
+  }
   fundacao -> pipelines: {class: previsto}
-  pipelines -> servicos: {class: previsto}
+  pipelines -> modelo: {class: previsto}
+  modelo -> servicos: {class: previsto}
 }
 
 aws: AWS · implantação proposta {
@@ -155,13 +161,19 @@ aws: AWS · implantação proposta {
     top: 110
     left: 0
   }
-  servicos: "Inferência · otimização · web\nKubernetes em EC2" {
+  modelo: "Artefato Scikit-learn\nImplantação pendente" {
     class: pendente
     top: 220
     left: 0
   }
+  servicos: "Inferência · otimização · web\nKubernetes em EC2" {
+    class: pendente
+    top: 330
+    left: 0
+  }
   dados -> pipelines: {class: previsto}
-  pipelines -> servicos: {class: previsto}
+  pipelines -> modelo: {class: previsto}
+  modelo -> servicos: {class: previsto}
 }
 
 origens.matriz -> kafka: {class: previsto}

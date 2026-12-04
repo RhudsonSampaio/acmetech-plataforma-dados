@@ -20,3 +20,18 @@ diagramas:
 	$(D2) --layout=tala docs/diagramas/arquitetura.d2 docs/diagramas/arquitetura.svg
 	$(D2) --layout=tala docs/diagramas/fundacao.d2 docs/diagramas/fundacao.svg
 	$(D2) --layout=tala docs/diagramas/implantacao.d2 docs/diagramas/implantacao.svg
+
+PYTHON_COMERCIAL ?= python3
+PERFIL_COMERCIAL ?= desenvolvimento
+DADOS_COMERCIAIS ?= artefatos/comercial/$(PERFIL_COMERCIAL)
+MODELO_COMERCIAL ?= artefatos/modelos/$(PERFIL_COMERCIAL)
+
+.PHONY: gerar-comercial treinar-comercial testar-comercial
+gerar-comercial:
+	$(PYTHON_COMERCIAL) -m comercial.gerar --perfil $(PERFIL_COMERCIAL) --saida $(DADOS_COMERCIAIS)
+
+treinar-comercial:
+	$(PYTHON_COMERCIAL) -m comercial.treinar --dados $(DADOS_COMERCIAIS) --saida $(MODELO_COMERCIAL)
+
+testar-comercial:
+	PYTHONPATH=.:pipelines $(PYTHON_COMERCIAL) -m pytest -q tests

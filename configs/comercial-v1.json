@@ -1,0 +1,134 @@
+{
+  "versao": "1.0.0",
+  "semente": 20261204,
+  "clientes": 5000,
+  "inicio": "2023-12-01T00:00:00Z",
+  "meses": 36,
+  "cotacoes_por_instancia": 10000,
+  "perfis": {
+    "desenvolvimento": 10000,
+    "experimental": 500000,
+    "escalabilidade": 5000000
+  },
+  "segmentos": [
+    {
+      "nome": "Transformadores plasticos",
+      "peso": 0.3,
+      "efeito_aceite": 0.15,
+      "fator_quantidade": 1.2
+    },
+    {
+      "nome": "Formuladores quimicos",
+      "peso": 0.25,
+      "efeito_aceite": 0.05,
+      "fator_quantidade": 1.0
+    },
+    {
+      "nome": "Fabricantes de revestimentos",
+      "peso": 0.2,
+      "efeito_aceite": -0.1,
+      "fator_quantidade": 0.8
+    },
+    {
+      "nome": "Distribuidores industriais",
+      "peso": 0.15,
+      "efeito_aceite": -0.2,
+      "fator_quantidade": 1.5
+    },
+    {
+      "nome": "Fabricantes de engenhocas",
+      "peso": 0.1,
+      "efeito_aceite": 0.1,
+      "fator_quantidade": 1.0
+    }
+  ],
+  "produtos": {
+    "SKU-100": {
+      "referencia_brl": 22.0,
+      "peso": 0.35,
+      "efeito_aceite": 0.05
+    },
+    "SKU-200": {
+      "referencia_brl": 30.0,
+      "peso": 0.4,
+      "efeito_aceite": -0.1
+    },
+    "SKU-300": {
+      "referencia_brl": 14.0,
+      "peso": 0.25,
+      "efeito_aceite": 0.1
+    }
+  },
+  "elegibilidade": {
+    "MATRIZ": [
+      "SKU-100",
+      "SKU-200",
+      "SKU-300"
+    ],
+    "FILIAL-01": [
+      "SKU-100",
+      "SKU-200"
+    ],
+    "FILIAL-02": [
+      "SKU-200",
+      "SKU-300"
+    ]
+  },
+  "key_account": {
+    "nome": "ACME Corporation",
+    "segmento": "Fabricantes de engenhocas",
+    "fracao_cotacoes": 0.06,
+    "fator_quantidade": 4.0,
+    "efeito_aceite": 0.3,
+    "hipotese_receita": 0.2
+  },
+  "heterogeneidade": {
+    "desvio_log_frequencia": 0.9,
+    "desvio_log_quantidade_cliente": 0.45,
+    "desvio_efeito_cliente": 0.65,
+    "desvio_log_sensibilidade_preco": 0.18
+  },
+  "quantidade": {
+    "mediana": 80,
+    "desvio_log": 0.55,
+    "minimo": 1,
+    "maximo": 5000
+  },
+  "mercado": {
+    "tendencia_anual": 0.04,
+    "sazonalidade": 0.06,
+    "desvio_log": 0.04
+  },
+  "preco_relativo": {
+    "media": 1.02,
+    "desvio": 0.16,
+    "minimo": 0.65,
+    "maximo": 1.55
+  },
+  "aceite": {
+    "intercepto": 0.45,
+    "coeficiente_preco": -4.8,
+    "coeficiente_log_quantidade": -0.15,
+    "sazonalidade": 0.15,
+    "desvio_ruido": 0.25
+  },
+  "sazonalidade_frequencia": 0.2,
+  "prazo_desfecho_dias": {
+    "minimo": 1,
+    "maximo": 30
+  },
+  "referencia_matriz": {
+    "horas_mes": 160,
+    "eficiencia": 0.75,
+    "fracao_reservada_regular": 0.5
+  },
+  "modelo": {
+    "fracao_treino": 0.7,
+    "fracao_validacao": 0.15,
+    "C": 1.0,
+    "max_iter": 1000,
+    "tol": 1e-07,
+    "bins_calibracao": 10,
+    "min_ganho_key_account": 0.0001
+  }
+}

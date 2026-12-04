@@ -49,7 +49,7 @@ No prazo de OS, ainda a confirmar, comparar implantação usando carteira, fábr
 
 Não há motor de otimização nem experimentos de OS no repositório. O [catálogo de ID](../../pipelines/popular_catalogo.py) disponibiliza custos sintéticos de material e mão de obra por SKU, associação com máquinas e `margem_minima_pct`.
 
-Esses parâmetros ainda não constituem custo unitário consolidado. O cálculo energético de ID e o serviço de probabilidade de SD estão pendentes. A modelagem preliminar interpreta `margem_minima_pct` como margem sobre receita, com base de custo do piso explicitada separadamente; essa hipótese deverá ser validada antes da implementação. Horas, eficiência, demanda regular, capacidade residual por fábrica/recurso e cadastro das filiais ainda não estão implementados. Essa evolução não altera retroativamente a Fundação ou os marcos acadêmicos.
+Esses parâmetros ainda não constituem custo unitário consolidado. O cálculo energético de ID e o serviço de probabilidade de SD estão pendentes; SD já disponibiliza um [pipeline de aceite offline validado](../resultados/aceite-v1.md), com função Python e artefato versionado, sem implementar otimização. A modelagem preliminar interpreta `margem_minima_pct` como margem sobre receita, com base de custo do piso explicitada separadamente; essa hipótese deverá ser validada antes da implementação. Horas, eficiência, demanda regular, capacidade residual por fábrica/recurso e cadastro das filiais ainda não estão implementados. Essa evolução não altera retroativamente a Fundação ou os marcos acadêmicos.
 
 ## Próximas etapas
 

@@ -1,0 +1,238 @@
+{
+  "modelo_id": "aceite-1.0.0-3e8331132154",
+  "versao_implementacao": "1.0.0",
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "atributos": [
+    "sku",
+    "quantidade",
+    "preco_relativo",
+    "segmento",
+    "historico_aceite"
+  ],
+  "python": "3.13.5",
+  "dependencias": {
+    "scikit-learn": "1.6.1",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "pyarrow": "18.1.0",
+    "joblib": "1.4.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "codigo_sha256": {
+    "__init__.py": "f374731a0aea0c963ac9f103bfdcec6e4b098270e2c265b28c9a691be92193d3",
+    "configuracao.py": "09b9bfadd61838aeec9250d136e670888c5a0b9ceadafa2f3e3caff66a229155",
+    "modelo.py": "cb8f2641e6df7655ee527fba781a0b95a418a7cf88c8608cc4bff6a6e3c76ecd",
+    "treinar.py": "e946538de82810b0faed15116ebfc414d04c279d77848e585fb1b7623ee54f8a",
+    "historico.py": "67b0aafd38b1fc7c084132f9d402e18acbe83d6f2699e59294a72edf8fb5938d",
+    "gerar.py": "7640610abf2a0dd9d02fd3fd70addc612299c02cf7d29347784902f4a6276902"
+  },
+  "configuracao": {
+    "versao": "1.0.0",
+    "semente": 20261204,
+    "clientes": 5000,
+    "inicio": "2023-12-01T00:00:00Z",
+    "meses": 36,
+    "cotacoes_por_instancia": 10000,
+    "perfis": {
+      "desenvolvimento": 10000,
+      "experimental": 500000,
+      "escalabilidade": 5000000
+    },
+    "segmentos": [
+      {
+        "nome": "Transformadores plasticos",
+        "peso": 0.3,
+        "efeito_aceite": 0.15,
+        "fator_quantidade": 1.2
+      },
+      {
+        "nome": "Formuladores quimicos",
+        "peso": 0.25,
+        "efeito_aceite": 0.05,
+        "fator_quantidade": 1.0
+      },
+      {
+        "nome": "Fabricantes de revestimentos",
+        "peso": 0.2,
+        "efeito_aceite": -0.1,
+        "fator_quantidade": 0.8
+      },
+      {
+        "nome": "Distribuidores industriais",
+        "peso": 0.15,
+        "efeito_aceite": -0.2,
+        "fator_quantidade": 1.5
+      },
+      {
+        "nome": "Fabricantes de engenhocas",
+        "peso": 0.1,
+        "efeito_aceite": 0.1,
+        "fator_quantidade": 1.0
+      }
+    ],
+    "produtos": {
+      "SKU-100": {
+        "referencia_brl": 22.0,
+        "peso": 0.35,
+        "efeito_aceite": 0.05
+      },
+      "SKU-200": {
+        "referencia_brl": 30.0,
+        "peso": 0.4,
+        "efeito_aceite": -0.1
+      },
+      "SKU-300": {
+        "referencia_brl": 14.0,
+        "peso": 0.25,
+        "efeito_aceite": 0.1
+      }
+    },
+    "elegibilidade": {
+      "MATRIZ": [
+        "SKU-100",
+        "SKU-200",
+        "SKU-300"
+      ],
+      "FILIAL-01": [
+        "SKU-100",
+        "SKU-200"
+      ],
+      "FILIAL-02": [
+        "SKU-200",
+        "SKU-300"
+      ]
+    },
+    "key_account": {
+      "nome": "ACME Corporation",
+      "segmento": "Fabricantes de engenhocas",
+      "fracao_cotacoes": 0.06,
+      "fator_quantidade": 4.0,
+      "efeito_aceite": 0.3,
+      "hipotese_receita": 0.2
+    },
+    "heterogeneidade": {
+      "desvio_log_frequencia": 0.9,
+      "desvio_log_quantidade_cliente": 0.45,
+      "desvio_efeito_cliente": 0.65,
+      "desvio_log_sensibilidade_preco": 0.18
+    },
+    "quantidade": {
+      "mediana": 80,
+      "desvio_log": 0.55,
+      "minimo": 1,
+      "maximo": 5000
+    },
+    "mercado": {
+      "tendencia_anual": 0.04,
+      "sazonalidade": 0.06,
+      "desvio_log": 0.04
+    },
+    "preco_relativo": {
+      "media": 1.02,
+      "desvio": 0.16,
+      "minimo": 0.65,
+      "maximo": 1.55
+    },
+    "aceite": {
+      "intercepto": 0.45,
+      "coeficiente_preco": -4.8,
+      "coeficiente_log_quantidade": -0.15,
+      "sazonalidade": 0.15,
+      "desvio_ruido": 0.25
+    },
+    "sazonalidade_frequencia": 0.2,
+    "prazo_desfecho_dias": {
+      "minimo": 1,
+      "maximo": 30
+    },
+    "referencia_matriz": {
+      "horas_mes": 160,
+      "eficiencia": 0.75,
+      "fracao_reservada_regular": 0.5
+    },
+    "modelo": {
+      "fracao_treino": 0.7,
+      "fracao_validacao": 0.15,
+      "C": 1.0,
+      "max_iter": 1000,
+      "tol": 1e-07,
+      "bins_calibracao": 10,
+      "min_ganho_key_account": 0.0001
+    }
+  },
+  "dataset_config_sha256": "0de1ad0384d741926a2bd0f85589e67f8e8a3f5adea4c4a472671023f19ce567",
+  "dados_sha256": [
+    "8f612cece5f8c149c3871e9689bb685f5724ccd270ce9196186b953809c1d877",
+    "7a08206286d1b8439928a1c7b3344ea201861047f2e90eba2a0a27dbd5c6ca18",
+    "807a45387ea2747ee3798b6f4baaf952bd788d52ffe545a864e12c5764115b6a",
+    "b6797479a48fd93ce32b12b567f838daa291d0f7241286d3c622b0f28d574cd3",
+    "62420a6aeb71bdaa66efdaa8c78d6a37b941f8f1b2f50a89160a090ce7072437",
+    "b864be5fb73508e39fb02ebabcb80a5ebfe073e6ebd763cfddf452f2c0f59ddb",
+    "33d54854ac5fe4bd055deb32fa09a928f248bf26c1bc1b341e7303b000d4c794",
+    "49a20c5668969cb7a66230364a866d198487a9915913f1505e17d425f5baf36d",
+    "6b8455012e689a0d8f8b54bd25ea68396e5ee6c4a537dfddb380c86b285afc23",
+    "4093545c4b90dae5f82f57a444062cad489fc96c6cdc9a022b902cda328fb4de",
+    "82ce6969d4a1919f9a51d7408dcd70003e9e4dea102c1a0ed2856a19e49e4cea",
+    "963708dd3a2c63b0bf8268c3397ee8dac405f865e9d9afc217bd9009eb9b8f56",
+    "c90dfbe5ee1500fa585339f3642c64a4438fd1db4cff58651936c9da4c0c5d9c",
+    "784cf91ed2c9e29a517fed7696c285b436d762238bc7f6b01cb52e920bd424b8",
+    "6de08661c8d3c14b7fee9b68810e6ae2f44f9c2fc2fb8823f884937025ef3ae9",
+    "1b69b388d5778b4a938700c8f516762097acec7cf9108be53e89fe398af86eff",
+    "ec5f540f439a00c5e46a23da34bf4d505baf2d904b9e1b9be6d6a9046b82710b",
+    "713f2cba82cfce717c0bf753a6f7456f9d9760f6b8ce5615ceb73003d1ecab02",
+    "4fb4705d62b7f1f5f8b35e50c383ce9f5b3f0041b9246b5fd4e353c6485e5272",
+    "ee17b62aaacf12b55ce8632d5b20a4dd333c55734e8f79075a40a03570b3ccbe",
+    "51d7a9814b78883b4da395bbe45a6c2f736134dc79c9bf259b6267fcf527b9d0",
+    "669adcf79e30f12be619461e98127c6bf44a75fab8dcdfdba3aae17c94fdaf14",
+    "442ec916875e442074cad81657987fe41bfa420b7296d3b9682c31898aeae0f8",
+    "6aa5471ead3786f5699b24f5de5edef93906efaec120a638e216d36bd21f0375",
+    "4f640de82a2c016271d31007a9fcb2c4c607e2160c3d2f928f5172785727f8c2",
+    "0adfe5a39c783a15f72803706cd22138da11fb421df1c73a7ce84ecd30f25331",
+    "5cf8025fadcbc08cfdf71382677bfa8828b24fd433cad4aec9645ff856bc12ac",
+    "3c0f5c7b1ee8d200d2d5e82045564e9eef98444628d971a488b462a2af23a8b7",
+    "d50fab35972a3567128e5ed058c401625b3fa55a8aa6c5d49b6a2fe108e269df",
+    "23f122e93c901493daf1a4870d42b83a76e1fd1a739061979b614582046c5180",
+    "f4ba6450c445a2fa67e4577e9bec3b4207d2a13e5361a9b60c4039892f9d05d0",
+    "3114b2fc0056bb24d9b66f893dd9a92add6544d3c6eb148c1fa9a76de6f80c72",
+    "2a7b0312c3c1d260cf388c29e5cb203b21d74714b22efda0cd211e1de1388b5d",
+    "e0beb1af6b3bf296c86d0f4c410e471aa18a32d0c9d40ff5e570f3fb5a4121ba",
+    "8cf463c3fc09378f976cc558d26287bc72968248290a28674844aaa40eb3815b",
+    "805a60374c2eafd2b7baf5c1e68c405ed06b130e12af81d87478dd4b267a1c99",
+    "f8e331900165819838c729a01b18b87881c7582c078d579c42b3bc06de92eadd",
+    "dc40605c130fbc7d362563914fe9c9fdafdeffde38f946ab4d93dc24541be9bd",
+    "291e75f158578071a5211ef162aa245aa3f455bcc38f5d4cdc1db2d81b95b468",
+    "4b8748435299d6711c81a829d27692c64c8c2a405d373834792fb2bfb0eb5f65",
+    "3b736849f6b0496aa3d0277292e2ef8231f7f01955ffbe4b68e4d00ab30f5837",
+    "20038f2d2a82a326e170862a74dabf023c1c0f2a4264c85b78c224b171cd49d4",
+    "d4293cd258b4cc88f3c6c34394f3d1c44e941315cfd6d7d329692229f5cfbd85",
+    "1bfb10df8c8509294de2c596645d829378ea1de0d9830b5aceab8027bb36f974",
+    "9008597614d24b63b65ec93e5df4d8ff6849b1f0083a41722dbd0ca2266aa24a",
+    "9d0b7073b1e10957a5242a7976a22e5609a78a4cd1b2601e073aadc32c0ff4ba",
+    "be967254a0c63c584d1a0c4ea3b74082af066fa2c5c4de74dfd0e2a058144a51",
+    "61c3d1c7647297476dfde404890445dc6fada6af3ab02f8dbcc99fb7be5463f4",
+    "45af40a9a366cf439925d6d8597d8293e41a24b8b446ad3f3c68752a82ab89bc",
+    "8cc0c2e039eb416d748a3eda0f4c491dba02781566138b3fc8d3df2986bc2c17"
+  ],
+  "perfil": "experimental",
+  "particoes": {
+    "inicio": "2023-12-01T00:00:00+00:00",
+    "corte_treino": "2026-01-07T01:03:13.600000+00:00",
+    "corte_validacao": "2026-05-27T19:27:52.249999872+00:00",
+    "fim": "2026-12-01T00:00:00+00:00",
+    "excluidas_por_desfecho": 21078,
+    "linhas": {
+      "treino": 342835,
+      "validacao": 67448,
+      "teste": 68639
+    },
+    "politica": "70/15/15 por quantis de emissao; purga de desfechos nos cortes; historico prequential",
+    "linhas_antes_purga": {
+      "treino": 350000,
+      "validacao": 75000,
+      "teste": 75000
+    }
+  },
+  "duracao_segundos": 2.1230696650018217,
+  "treino": "somente primeira particao; sem refit apos selecao"
+}

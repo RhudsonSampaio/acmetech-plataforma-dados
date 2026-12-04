@@ -9,10 +9,10 @@ Disponibilizar uma regressão logística para estimar a probabilidade de aceite 
 | Marco | Escopo | Situação |
 | --- | --- | --- |
 | 21/11/2026 — Checkpoint 1 | Marco acadêmico inicial | Entregue conforme cronograma informado; artefatos não identificados no repositório |
-| 04/12/2026 — Checkpoint 2 | Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Pendente neste repositório |
+| 04/12/2026 — Checkpoint 2 | Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Parcial: gerador e modelo offline validados; integração pendente |
 | 14/12/2026 — Entrega final | Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
 
-Definir contratos de inferência, identificar requisições e lotes, versionar o modelo e permitir consulta ou recuperação dos resultados assíncronos. O desfecho será o aceite binário da cotação; preço relativo, quantidade, SKU, segmento e histórico anterior são atributos candidatos. Dados comerciais sintéticos, especificação final e parâmetros ainda precisam ser implementados e validados.
+Definir contratos de inferência, identificar requisições e lotes, versionar o modelo e permitir consulta ou recuperação dos resultados assíncronos. O desfecho será o aceite binário da cotação; preço relativo, quantidade, SKU, segmento e histórico anterior são atributos candidatos. A configuração v1 e o pipeline offline estão implementados; contratos de rede, parâmetros industriais definitivos e integração permanecem pendentes.
 
 ## Cenário comercial ampliado — planejado
 
@@ -20,7 +20,7 @@ A precificação será centralizada para matriz, Filial 01 e Filial 02. O servi�
 
 Os perfis de 10 mil, 500 mil e 5 milhões de cotações servirão a desenvolvimento, experimentação e escalabilidade. Medir tempo, vazão e consumo de recursos separadamente da plausibilidade industrial; lotes reproduzidos para carga não representam vendas adicionais. Avaliar calibração e discriminação por segmento e Key Account, preservando cortes temporais e histórico anterior à cotação.
 
-Os contratos e geradores ampliados ainda não estão implementados. A expansão não modifica retroativamente o Checkpoint 1 ou os demais marcos acadêmicos.
+O gerador comercial ampliado foi implementado com Parquet e configuração reproduzível; os perfis de 10 mil e 500 mil foram executados. O de 5 milhões está configurado, sem execução. Os contratos de rede e a expansão industrial continuam pendentes. A expansão não modifica retroativamente o Checkpoint 1 ou os demais marcos acadêmicos.
 
 ## Conceitos teóricos
 
@@ -43,14 +43,24 @@ Containerizar/versionar serviços, externalizar configurações e credenciais, d
 
 ## Implementação existente
 
-O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID; não contém gateway, modelo de regressão logística, Kafka ou consumidor de lotes.
+O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID e foi preservado. O novo modelo está disponível fora do Compose como pipeline Python offline; gateway, Kafka e consumidor de lotes continuam pendentes.
 
 Não foram identificados serviços de inferência, manifestos Kubernetes, configuração de HPA ou mecanismos de observabilidade distribuída. As interfaces Mongo Express e SeaweedFS permitem inspeção local, sem substituir a observabilidade prevista para SD.
 
+### Primeira etapa do Checkpoint 2 — validada offline
+
+- Gerador em [comercial/gerar.py](../../comercial/gerar.py), com 5.000 clientes, cinco segmentos, 36 meses, elegibilidade fabril e hipóteses versionadas; sem alterar o catálogo original.
+- Histórico temporal auditável em [historico.py](../../comercial/historico.py), com desfechos estritamente anteriores e instâncias isoladas.
+- Pipeline/contrato em [modelo.py](../../comercial/modelo.py) e treinamento em [treinar.py](../../comercial/treinar.py): separação temporal com purga, preprocessing somente no treino, comparação com baseline, Key Account avaliado na validação, calibração e monotonicidade.
+- [Artefato experimental](../../modelos/aceite-v1/) versionado e bases grandes ignoradas pelo Git. Predição disponível como função Python; não há endpoint HTTP.
+- Perfis de desenvolvimento/experimental executados e 27 testes aprovados, incluindo a Fundação. [Comandos, parâmetros, resultados e limitações](../resultados/aceite-v1.md).
+
+No teste experimental, log loss 0,633460, Brier 0,221715 e ROC-AUC 0,689341, contra 0,691176/0,249013/0,500000 do baseline. O modelo foi selecionado sem o indicador Key Account; histórico anterior continua presente. Não houve violações da monotonicidade verificada. Resultados sintéticos não comprovam desempenho comercial real nem conclusão do gateway/Kafka.
+
 ## Próximas etapas
 
-1. Gerar histórico comercial sintético reproduzível e treinar regressão logística multivariada, com tratamento de categorias e separação temporal sem vazamento.
-2. Verificar a relação inversa entre preço e probabilidade de aceite, mantendo o contexto constante; avaliar log loss, Brier Score, ROC-AUC e calibração antes de disponibilizar o modelo versionado.
+1. Ampliar validação dos cenários comerciais e industriais, preservando os testes de reprodução e ausência de vazamento do pipeline offline já implementado.
+2. Acompanhar calibração e sensibilidade ao preço em novas versões, mantendo seleção por validação e teste reservado; avaliar generalização além dos clientes e hipóteses atuais.
 3. Especificar contrato com cotação, cliente/segmento/Key Account, fábrica de atendimento fixa, preço candidato, contexto, probabilidade em `[0, 1]`, versão do modelo e identificação da requisição.
 4. Implementar gateway e inferência síncrona, incluindo validação de entradas e tratamento de indisponibilidade.
 5. Implementar Kafka e processamento assíncrono de lotes com correlação de resultados, controle de reentrega e tratamento de falhas.

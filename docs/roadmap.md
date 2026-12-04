@@ -11,17 +11,17 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 - [x] Consolidar fundamentação preliminar, notação, hipóteses e protocolo experimental em documento próprio.
 - [x] Documentar CPV versus custo incremental, CIF pela capacidade normal, exposição cambial e capacidade em expectativa.
 - [ ] Validar premissas de custo, base da margem sobre receita, horizonte e unidades com as três disciplinas.
-- [ ] Implementar geração sintética reproduzível, com sementes, configuração e separação temporal registradas.
+- [x] Implementar geração comercial reproduzível, com sementes, configuração e separação temporal registradas; telemetria parametrizável permanece pendente.
 - [ ] Implementar fonte externa simulada de demanda regular, excluindo as cotações em otimização; forecasting próprio não é requisito e XGBoost permanece opcional.
 - [ ] Consolidar CPV e custo incremental separadamente, com cenários cambiais e classificação de evitabilidade.
 - [ ] Calcular capacidade nominal, efetiva e residual por fábrica/recurso; manter capacidade normal como referência do rateio e reportar déficits.
-- [ ] Treinar e avaliar regressão logística multivariada, verificar sensibilidade negativa ao preço e prevenir vazamento temporal.
+- [x] Treinar e avaliar regressão logística multivariada offline, verificar sensibilidade negativa ao preço e prevenir vazamento temporal; serviço de inferência permanece pendente.
 - [ ] Validar conjunto viável e comparar métodos de solução antes da escolha definitiva, incluindo análise da projeção se gradiente projetado for considerado.
 - [ ] Executar comparação de markup fixo, otimização individual e conjunta em cenários de capacidade, câmbio e incerteza da demanda.
 
 **Entregas previstas:** geradores e contratos versionados; base de custos e capacidade; modelo probabilístico avaliado; solver justificado; relatório experimental e artigo. A documentação conceitual não altera o status de implementação dos componentes ou diagramas.
 
-**Critérios de validação:** reproduzir as entradas por configuração e semente; reconciliar custos com cálculo manual; verificar demanda sem dupla contagem, unidades e déficits; medir log loss, Brier Score, ROC-AUC e calibração; conferir margens, limites e capacidade nas soluções; medir contribuição, utilização, tempo e sensibilidade; estimar sobrecarga simulada sem apresentá-la como garantia de atendimento. Não há resultados executados nesta etapa.
+**Critérios de validação:** reproduzir as entradas por configuração e semente; reconciliar custos com cálculo manual; verificar demanda sem dupla contagem, unidades e déficits; medir log loss, Brier Score, ROC-AUC e calibração; conferir margens, limites e capacidade nas soluções; medir contribuição, utilização, tempo e sensibilidade; estimar sobrecarga simulada sem apresentá-la como garantia de atendimento. Resultados comerciais offline estão em [aceite-v1](resultados/aceite-v1.md); experimentos de otimização/infraestrutura não foram executados.
 
 ## Expansão planejada da Fundação e do cenário comercial
 
@@ -37,15 +37,15 @@ Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três m
 - [ ] Parametrizar novos recursos sem substituir os três SKUs ou M-01/M-02/M-03; validar elegibilidade e roteiro por fábrica.
 - [ ] Parametrizar produtividade, eficiência, horas, tarifas e custos por unidade/recurso; calcular CPV e custo incremental com bases de rateio próprias.
 - [ ] Calcular carga regular e capacidade residual por fábrica/recurso, em unidades compatíveis ou horas, sem compensação automática entre unidades.
-- [ ] Implementar base de 5.000 clientes, cinco segmentos e 36 meses; incluir ACME Corporation como Key Account com hipótese aproximada de 20% do faturamento.
-- [ ] Implementar perfis de 10 mil cotações para desenvolvimento, 500 mil para experimentação e 5 milhões para escalabilidade, com configuração e sementes versionadas.
+- [x] Implementar base de 5.000 clientes, cinco segmentos e 36 meses, com ACME como Key Account e hipótese aproximada de 20% da receita; valores observados reportados sem imposição.
+- [x] Parametrizar os perfis de 10 mil, 500 mil e 5 milhões, com configuração e sementes versionadas; executar apenas desenvolvimento e experimental nesta etapa.
 - [ ] Calibrar quantidades, frequência e aceite à capacidade de cada período; identificar réplicas de teste para não somar carga computacional à demanda industrial.
 - [ ] Congelar fábrica e roteiro antes do solver; manter somente preços como decisão, sem escolha conjunta fábrica–preço.
 - [ ] Executar cenários de diferenças de custos fabris, gargalos e concentração comercial; registrar a participação realizada da ACME sem impor o valor de 20%.
 
 **Dependências:** contratos por fábrica/recurso, parque industrial configurado, custos/tempos técnicos e gerador comercial reproduzível. **Entregas:** configuração e mapeamento de atendimento, bases rastreáveis, diagrama integrado atualizado e relatórios econômicos e computacionais separados.
 
-**Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. A implementação e os experimentos permanecem pendentes.
+**Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. Geração e avaliação comercial offline estão validadas; expansão industrial e experimentos de otimização permanecem pendentes.
 
 ## Arquitetura distribuída, portabilidade e implantação — planejadas
 
@@ -102,7 +102,10 @@ Diretriz: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de 
 
 ## SD — Checkpoint 2, 04/12
 
-- [ ] Definir contrato de entrada e saída da regressão logística e versionamento do modelo.
+**Primeira etapa validada:** geração comercial Parquet e configuração v1, histórico causal, Pipeline/ColumnTransformer/OneHotEncoder/LogisticRegression, cortes temporais 70/15/15 com purga, baseline, recortes, calibração, seleção do indicador Key Account e monotonicidade. [Execução e resultados](resultados/aceite-v1.md): 10 mil/500 mil cotações, 27 testes aprovados. Perfil de 5 milhões não executado. A referência da matriz não comprova capacidade industrial e as filiais permanecem sem validação.
+
+
+- [x] Implementar contrato Python de predição, persistência e versionamento da regressão logística offline; contrato de rede permanece pendente.
 - [ ] Disponibilizar Compose com gateway, serviço de inferência, Kafka e consumidor de lotes.
 - [ ] Expor inferência síncrona pelo gateway.
 - [ ] Implementar submissão e consulta de resultados de lotes assíncronos via Kafka.

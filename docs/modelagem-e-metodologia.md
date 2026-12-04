@@ -4,7 +4,7 @@
 
 O problema consiste na precificação simultânea de uma carteira de cotações industriais B2B, sob incerteza comercial, cambial e de demanda regular, respeitando restrições produtivas e comerciais. O objetivo é maximizar a contribuição econômica esperada da carteira, integrando custo industrial, probabilidade de aceite e capacidade produtiva residual.
 
-Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. Esta fundamentação é preliminar: não representa modelo treinado, algoritmo implementado ou experimento executado.
+Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica permanece preliminar. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; otimização, inferência como serviço e experimentos industriais/distribuídos continuam pendentes. Os resultados efetivos estão na seção 12.
 
 A unidade decisória é uma cotação de um SKU, com quantidade fixa e aceite integral ou recusa. Considera-se um horizonte produtivo comum previamente definido, com início, fim e duração registrados. Preços e custos são expressos em BRL por unidade de produto, na mesma base de tributos e descontos, a especificar. Capacidade e demanda devem se referir à mesma unidade fabril, recurso produtivo, unidade de medida e horizonte.
 
@@ -50,13 +50,13 @@ Cotações sem desfecho conhecido não devem ser rotuladas automaticamente como 
 
 ### 2.3. Protocolo de geração reproduzível
 
-A geração comercial e industrial adicional deverá ser implementada com sementes registradas, configuração versionada, identificadores estáveis e datas de referência explícitas. As distribuições de quantidades, segmentos, referências de mercado, eficiência, demanda e câmbio serão hipóteses experimentais documentadas; não há valores definitivos para esses parâmetros.
+A geração comercial v1 utiliza sementes registradas, configuração versionada, identificadores estáveis e datas de referência explícitas. A geração industrial adicional permanece futura. As distribuições de quantidades, segmentos, referências de mercado, eficiência, demanda e câmbio serão hipóteses experimentais documentadas; a configuração v1 fixa uma hipótese reproduzível para o experimento offline, sem estabelecer parâmetros industriais definitivos.
 
-O protocolo deverá registrar tamanho da carteira, horizonte, versões do gerador e das dependências, sementes de cada etapa, critérios de qualidade e separação temporal. Um mecanismo sintético poderá gerar $Y_i$ por uma distribuição de Bernoulli cuja probabilidade dependa negativamente do preço relativo e de atributos comerciais. Seus coeficientes serão premissas do gerador, distintos dos coeficientes estimados pelo modelo. Não se deve fornecer a probabilidade latente como atributo de treinamento.
+O protocolo deverá registrar tamanho da carteira, horizonte, versões do gerador e das dependências, sementes de cada etapa, critérios de qualidade e separação temporal. Um mecanismo sintético poderá gerar $Y_i$ por uma distribuição de Bernoulli cuja probabilidade dependa negativamente do preço relativo e de atributos comerciais. Os coeficientes do gerador v1 são premissas configuradas, distintos dos coeficientes estimados pelo modelo. Não se deve fornecer a probabilidade latente como atributo de treinamento.
 
 Além de um cenário compatível com a regressão logística, deverão ser previstos cenários de especificação imperfeita e dependência entre aceites. Isso permite investigar a sensibilidade a hipóteses favoráveis ao estimador, sem alegar representatividade comercial real.
 
-O simulador de telemetria atual utiliza aleatoriedade sem semente configurável e probabilidade de anomalia fixa em `0.05`. A geração reproduzível descrita é um requisito futuro. Permanecem pendentes a validação da idempotência da Bronze e a parametrização da taxa de anomalias.
+O simulador de telemetria atual utiliza aleatoriedade sem semente configurável e probabilidade de anomalia fixa em `0.05`. A reprodução já implementada nesta etapa cobre os dados comerciais; a parametrização da telemetria continua futura. Permanecem pendentes a validação da idempotência da Bronze e a parametrização da taxa de anomalias.
 
 ### 2.4. Estrutura industrial proposta
 
@@ -86,13 +86,13 @@ $$
 
 A receita deverá cobrir o mesmo intervalo de 36 meses e a mesma base monetária. Incluir a receita regular quando representada por transações separadas, sem contar novamente pedidos originados de cotações aceitas. Denominador nulo torna a métrica não aplicável. Registrar desvio em relação à hipótese e participação dos demais clientes, sem ajustar artificialmente os resultados para obter exatamente 20%.
 
-| Perfil do gerador planejado | Volume de cotações | Finalidade |
+| Perfil do gerador v1 | Volume de cotações | Finalidade |
 | --- | ---: | --- |
 | Desenvolvimento | 10.000 | Depuração, validação de contratos e experimentos pequenos |
 | Experimentação | 500.000 | Avaliação estatística e comparação de cenários |
 | Escalabilidade | 5.000.000 | Testes de armazenamento, processamento, inferência e vazão |
 
-Os volumes são parâmetros de geração, não implementações existentes. A janela comercial de referência será de 36 meses anteriores ao instante da decisão; datas de corte, atividade dos clientes e divisão em carteiras por horizonte serão registradas. O número de linhas do histórico não equivale ao número de variáveis de um único problema de otimização. Uma base de 5 milhões de cotações não implica otimizar simultaneamente 5 milhões de propostas.
+Os perfis já são parâmetros do gerador comercial implementado: desenvolvimento e experimental foram executados; o de 5 milhões está configurado, mas não foi executado. A janela comercial de referência será de 36 meses anteriores ao instante da decisão; datas de corte, atividade dos clientes e divisão em carteiras por horizonte serão registradas. O número de linhas do histórico não equivale ao número de variáveis de um único problema de otimização. Uma base de 5 milhões de cotações não implica otimizar simultaneamente 5 milhões de propostas.
 
 **Plausibilidade industrial:** calibrar conjuntamente quantidades, frequências de compra, taxas de aceite e demanda regular por fábrica/recurso/período. A carga esperada deve ser compatível com horas, produtividade e eficiência do parque parametrizado, salvo cenários explicitamente saturados ou inviáveis. Não se devem reduzir probabilidades após observar o teste para esconder sobrecarga.
 
@@ -379,7 +379,7 @@ A base de custo do markup deverá ser declarada, pois markup sobre CPV e markup 
 7. Medir processamento, armazenamento, inferência e vazão nos três perfis. Para OS, informar separadamente o número de cotações por carteira e o custo do solver. Partições ou repetições de carga não representam demanda adicional da mesma indústria.
 8. Reportar dispersão e diferenças pareadas entre estratégias, número de réplicas, falhas e tolerâncias. Separar efeitos de custo fabril, gargalo, câmbio, concentração e volume computacional.
 
-As escalas de dados e a estrutura comercial são hipóteses propostas. Permanecem a definir parâmetros de cada fábrica, distribuições, atividade dos clientes, tolerância da participação experimental próxima de 20%, sementes, algoritmos e orçamento computacional. Não há resultados empíricos ou benchmark executado nesta etapa.
+As escalas de dados e a estrutura comercial são hipóteses propostas. Permanecem a definir parâmetros de cada fábrica, distribuições, atividade dos clientes, tolerância da participação experimental próxima de 20%, sementes, algoritmos e orçamento computacional. Não há experimentos de otimização ou validação industrial executados nesta etapa. A avaliação comercial offline implementada é apresentada na seção 12.
 
 ## 9. Métricas de avaliação
 
@@ -421,7 +421,7 @@ Definições e condições das métricas estão na [documentação oficial de av
 | Sensibilidade | Variação de preços, contribuição e viabilidade diante de custo, câmbio, eficiência, demanda e parâmetros do modelo |
 | Sobrecarga simulada | Frequência e magnitude de excesso de demanda realizada sobre capacidade, por fábrica/recurso e cenário |
 
-Razões com denominador nulo ou negativo devem ser reportadas como não aplicáveis, acompanhadas do diagnóstico de capacidade. Resultados não foram calculados; a tabela define o protocolo futuro.
+Razões com denominador nulo ou negativo devem ser reportadas como não aplicáveis, acompanhadas do diagnóstico de capacidade. Resultados de otimização não foram calculados; a tabela define seu protocolo futuro.
 
 ## 10. Limitações e integração
 
@@ -439,7 +439,7 @@ A capacidade em expectativa não garante atendimento em todas as realizações, 
 
 O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação existente da expansão fabril e comercial planejada; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
 
-O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Implementação de unidades fabris, clientes/segmentos, geradores nas escalas propostas, custo consolidado, modelo preditivo, solver e experimentos permanece pendente. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
+O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Unidades fabris, custo consolidado, solver, serviço de inferência e experimentos industriais/distribuídos permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
 
 ## 11. Arquitetura distribuída e validade dos experimentos
 
@@ -492,4 +492,25 @@ Atrasos ou ausência de telemetria podem tornar custos e capacidade desatualizad
 
 Os perfis de 10 mil, 500 mil e 5 milhões de cotações continuam escalas de geração e carga computacional. Associar eventos e cotações a uma instância econômica identificada, evitando que replay Kafka ou réplica de teste duplique demanda industrial, receita ou capacidade. Registrar separadamente histórico, taxa de submissão e dimensão da carteira otimizada.
 
-Comparações entre local e AWS deverão explicitar diferenças de hardware, rede, colocação dos serviços e armazenamento. Desempenho observado em um ambiente não demonstra superioridade intrínseca de um algoritmo ou provedor. A implantação completa e os procedimentos reproduzíveis de migração/encerramento são entregas futuras; nenhum benchmark, ganho, garantia de recuperação ou custo foi medido nesta etapa.
+Comparações entre local e AWS deverão explicitar diferenças de hardware, rede, colocação dos serviços e armazenamento. Desempenho observado em um ambiente não demonstra superioridade intrínseca de um algoritmo ou provedor. A implantação completa e os procedimentos reproduzíveis de migração/encerramento são entregas futuras; nenhum benchmark distribuído, ganho econômico de otimização, garantia de recuperação ou custo AWS foi medido nesta etapa.
+
+## 12. Evidência implementada — geração e regressão logística offline
+
+A primeira etapa do Checkpoint 2 de SD está implementada em [comercial](../comercial/), com hipóteses em [comercial-v1.json](../configs/comercial-v1.json), dependências fixadas e [pipeline experimental versionado](../modelos/aceite-v1/). A execução, o contrato Python, a justificativa de cada parâmetro e as limitações estão em [Geração comercial e modelo de aceite — v1](resultados/aceite-v1.md); os valores completos e bins de calibração estão em [aceite-v1.json](resultados/aceite-v1.json).
+
+Foram geradas 10 mil cotações no desenvolvimento e 500 mil em 50 instâncias independentes no experimental, preservando os SKUs e a elegibilidade fabril. O perfil de 5 milhões está configurado e não foi executado. O cadastro contém 5.000 clientes e cinco segmentos; o histórico cobre 36 meses. Os efeitos latentes do gerador não são fornecidos ao modelo.
+
+O histórico utiliza apenas desfechos estritamente anteriores à cotação e é isolado por cliente/instância. A divisão temporal 70/15/15 é feita por quantis de emissão, com purga de rótulos indisponíveis nos cortes. Validação/teste têm histórico atualizado de modo prequential, mas preprocessing e estimador permanecem ajustados exclusivamente no treino. Isso explicita a regra operacional da avaliação, sem usar rótulos futuros nem ajustar o modelo no teste.
+
+O pipeline usa ColumnTransformer, OneHotEncoder, imputação/padronização e LogisticRegression; quantidade recebe log1p. Compara candidatos com/sem indicador de Key Account por log loss da validação e exige sensibilidade negativa ao preço. O baseline probabilístico usa a frequência de aceite do treino. Não há calibração pós-hoc ou seleção por resultado do teste.
+
+| Perfil | Modelo selecionado | Log loss teste | Brier | ROC-AUC |
+| --- | --- | ---: | ---: | ---: |
+| Desenvolvimento | Com Key Account | 0,651738 | 0,230607 | 0,656193 |
+| Experimental | Sem Key Account | 0,633460 | 0,221715 | 0,689341 |
+
+Ambos superaram o baseline em log loss, Brier e discriminação. Foram verificadas zero violações da relação inversa ao preço em 1.000 contextos e 11 preços; calibração, métricas por segmento e Key Account e limitações dos recortes são reportadas sem alegar validade comercial real. A escolha sem indicador no experimental decorre de melhora inferior ao limiar predefinido de 0,0001, não da remoção do histórico do cliente.
+
+A participação de receita da ACME foi 20,0322% no desenvolvimento e, no experimental, média por instância de 18,9706% (16,6140%–22,2547%). A referência sintética da matriz foi excedida em 23 células mês/SKU entre as instâncias experimentais, evidência de pressão de capacidade, sem forçar recusa de cotações. Nenhuma capacidade de filial foi inventada ou validada. A referência de horas/eficiência/reserva não é um forecast nem substitui a modelagem industrial futura.
+
+A suíte registra 27 testes aprovados, incluindo a Fundação. Gateway, Kafka, API, forecast, CPV, otimização e AWS não foram implementados. A evidência é de geração e predição Python offline, não de conclusão integral do Checkpoint 2 ou de implantação distribuída.

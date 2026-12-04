@@ -4,7 +4,7 @@ A AcmeTech é uma indústria B2B fictícia de insumos químicos e poliméricos u
 
 O cenário em expansão prevê três unidades fabris: a matriz atende resinas, polímeros e solventes; a Filial 01, resinas e polímeros; e a Filial 02, polímeros e solventes. A precificação fica centralizada, com a fábrica de atendimento definida antes da otimização. O preço segue como decisão; a escolha da fábrica não entra no solver nesta versão.
 
-Na estrutura comercial proposta, a ACME Corporation é o principal cliente (Key Account), com participação de aproximadamente 20% no faturamento como hipótese experimental. O gerador deverá trabalhar com 5.000 clientes, cinco segmentos e 36 meses de histórico: 10 mil cotações para desenvolvimento, 500 mil para experimentação e 5 milhões para testes de escalabilidade. Esses volumes medem também a carga computacional; quantidades, compras e aceites precisam ser calibrados à capacidade de cada unidade, sem transformar repetições de teste em demanda industrial.
+Na estrutura comercial proposta, a ACME Corporation é o principal cliente (Key Account), com participação de aproximadamente 20% no faturamento como hipótese experimental. O gerador comercial já trabalha com 5.000 clientes, cinco segmentos e 36 meses de histórico: 10 mil cotações para desenvolvimento, 500 mil para experimentação e 5 milhões para testes de escalabilidade. Esses volumes medem também a carga computacional; quantidades, compras e aceites precisam ser calibrados à capacidade de cada unidade, sem transformar repetições de teste em demanda industrial.
 
 O repositório integra três disciplinas em torno de um problema de precificação B2B:
 
@@ -12,21 +12,29 @@ O repositório integra três disciplinas em torno de um problema de precificaç�
 - **Sistemas Distribuídos (SD):** expõe uma regressão logística para estimar a probabilidade de aceite das cotações.
 - **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual por fábrica e recurso.
 
-Hoje o repositório implementa a **Fundação de ID**: telemetria IoT simulada de 3 máquinas (4 sensores por máquina), catálogo operacional e ingestão na Bronze do lakehouse (`Bronze -> Silver -> Gold`). O restante entra nas próximas etapas — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
+Hoje o repositório implementa a **Fundação de ID**: telemetria IoT simulada de 3 máquinas (4 sensores por máquina), catálogo operacional e ingestão na Bronze do lakehouse (`Bronze -> Silver -> Gold`). Também já há geração comercial sintética e regressão logística de aceite treinada e avaliada offline em SD. A integração por gateway/Kafka e as demais etapas seguem pendentes — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
 
-A expansão das unidades e do cenário comercial ainda é planejada. Os três SKUs e as três máquinas originais serão preservados, e o parque industrial crescerá de forma parametrizável, com diferenças de produtividade, eficiência, tarifas e custos. Isso não muda o escopo da Fundação já entregue.
+A expansão física das unidades ainda é planejada. O cenário comercial já pode ser gerado offline, com desenvolvimento e experimental executados; o perfil de 5 milhões ainda não foi executado. Os três SKUs e as três máquinas originais serão preservados, e o parque industrial crescerá de forma parametrizável, com diferenças de produtividade, eficiência, tarifas e custos. Isso não muda o escopo da Fundação já entregue.
 
 ## Arquitetura Integrada
 
-![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. A expansão fabril e comercial permanece planejada. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
+![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. A expansão fabril permanece planejada; geração e predição comercial offline estão implementadas. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
 
 Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para gerar o SVG de novo, instale o [D2 0.9+](https://d2lang.com/releases/0.9.0/) (com TALA) e rode `make diagramas` (se o binário estiver fora do `PATH`, use `make diagramas D2=/caminho/para/d2`).
 
 A cada nova entrega, atualize o `.d2`, gere o SVG novamente e ajuste o [roadmap](docs/roadmap.md) no mesmo commit. O diagrama traz a visão conceitual; o detalhamento fica na documentação de cada disciplina.
 
 - **Legenda:** verde com borda contínua = implementado; neutro tracejado = pendente. Setas contínuas indicam fluxos ativos; tracejadas, integrações previstas.
-- **Execução atual:** o Compose sobe só a Fundação de ID (os serviços de SD ainda estão pendentes).
+- **Execução atual:** o Compose sobe só a Fundação de ID (os serviços de rede de SD ainda estão pendentes).
 - **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo e a capacidade residual da fábrica de atendimento vindos de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
+
+## Modelo de Aceite Comercial (SD)
+
+A primeira etapa do Checkpoint 2 já gera clientes e cotações sintéticas em Parquet, calcula histórico apenas com desfechos anteriores e treina regressão logística com separação temporal e comparação com baseline. Foram executados os perfis de 10 mil e 500 mil cotações; o de 5 milhões ficou só configurado. As bases grandes ficam fora do Git.
+
+No teste experimental, o modelo obteve log loss de **0,633460**, Brier de **0,221715** e ROC-AUC de **0,689341**, com zero violações da relação inversa ao preço na verificação realizada. O indicador Key Account foi avaliado, mas não foi incluído no artefato experimental pelo critério da validação. Esses resultados são sintéticos; não validam capacidade das filiais nem desempenho comercial real.
+
+Código: [comercial](comercial/). Configuração: [comercial-v1.json](configs/comercial-v1.json). Pipeline: [aceite-v1](modelos/aceite-v1/). Os [comandos de reprodução e resultados](docs/resultados/aceite-v1.md) detalham a instalação das dependências, os 27 testes aprovados, a calibração e as limitações. Com o ambiente preparado, use `make gerar-comercial`, `make treinar-comercial` e `make testar-comercial`, informando `PYTHON_COMERCIAL` se necessário. A predição está disponível como função Python, ainda sem gateway, API ou Kafka.
 
 ## Implantação e Portabilidade
 
@@ -34,7 +42,7 @@ A proposta é ter produtores IoT independentes na matriz e nas duas filiais, com
 
 Na etapa final, a plataforma completa deverá rodar na AWS: S3 no lugar do SeaweedFS, MongoDB/Kafka/Spark/Airflow open source em EC2 e microsserviços de inferência, otimização e interface web em Kubernetes sobre EC2. A topologia depende dos créditos, permissões e limites da AWS Academy, sem assumir EKS, MSK ou MWAA. A versão local deverá continuar funcionando mesmo sem acesso à AWS.
 
-![Implantação conceitual: produtores das três fábricas enviam eventos por Kafka; local e AWS são alternativas de ambiente, com serviços centrais e persistência. Apenas a Fundação local está implementada.](docs/diagramas/implantacao.svg)
+![Implantação conceitual: produtores das três fábricas enviam eventos por Kafka; local e AWS são alternativas de ambiente, com serviços centrais e persistência. A Fundação e o pipeline de aceite offline estão implementados localmente.](docs/diagramas/implantacao.svg)
 
 Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) detalha os componentes, a portabilidade, a migração e o controle de custos/segurança. Kafka, kind e a implantação AWS continuam propostos; esta etapa não instala serviços nem cria recursos de nuvem.
 
@@ -44,7 +52,7 @@ Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regener
 | :--- | :--- | :--- | :--- |
 | 21/11/2026 | SD | Checkpoint 1 | Entregue (conforme cronograma) |
 | 24/11/2026 | ID | Entrega 1 — Fundação | Entregue |
-| 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Previsto (pendente neste repositório) |
+| 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Parcial: gerador/modelo offline validados; gateway/Kafka pendentes |
 | 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | Pendente |
 | 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
 | 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
@@ -52,6 +60,7 @@ Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regener
 
 Documentação do projeto:
 
+- [Geração comercial e modelo de aceite: execução e resultados](docs/resultados/aceite-v1.md)
 - [Modelagem matemática e metodologia experimental](docs/modelagem-e-metodologia.md)
 - [Roadmap (checklists, dependências e critérios de validação)](docs/roadmap.md)
 - [Integração de Dados](docs/disciplinas/integracao-de-dados.md)
