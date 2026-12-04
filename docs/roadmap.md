@@ -1,0 +1,95 @@
+# Roadmap Interdisciplinar AcmeTech
+
+## Escopo e situação
+
+Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação de ID; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
+
+## Cronograma e dependências
+
+| Data | Disciplina e entrega | Dependências | Evidência de conclusão |
+| --- | --- | --- | --- |
+| 21/11/2026 | SD — Checkpoint 1, entregue | Escopo acadêmico do checkpoint | Entrega informada; artefatos não identificados no repositório |
+| 24/11/2026 | ID — Entrega 1, entregue | Docker Compose, MongoDB, SeaweedFS | Catálogo, ingestão Bronze, teste do simulador, ADRs e runbook presentes |
+| 04/12/2026 | SD — Checkpoint 2 | Contrato de inferência, modelo e infraestrutura de mensageria | Compose, gateway, inferência síncrona e lote assíncrono via Kafka demonstrados |
+| 08/12/2026 | ID — Entrega 2 | Fundação, regras de qualidade e cálculo de custos | Spark, Silver, Gold, Airflow e dashboard validados |
+| 14/12/2026 | SD — Entrega final | Checkpoint 2 e métricas de carga | Kubernetes, HPA, resiliência, segurança e observabilidade demonstrados |
+| 17/12/2026 | ID — Entrega 3 | Entrega 2, fonte de streaming e API externa definida | Streaming, alertas, integração externa e qualidade validados |
+| A confirmar | OS — Entrega | Custo de ID, probabilidade de SD e restrições acordadas | Modelagem, implementação, experimentos e artigo científico |
+
+## Fundação — ID, Entrega 1
+
+- [x] Disponibilizar MongoDB, SeaweedFS, ingestão e interfaces de inspeção no Compose.
+- [x] Implementar catálogo de 3 máquinas, 4 sensores por máquina e 3 SKUs com índices e upserts.
+- [x] Gerar eventos e gravar Parquet na Bronze com partições de data e metadados de rastreabilidade.
+- [x] Disponibilizar teste de quantidade e campos do simulador, ADRs e instruções de execução.
+- [ ] Validar a idempotência da Bronze: definir identidade de evento/lote e reproduzir o mesmo lote, inclusive após falha, verificando ausência de duplicação lógica ou tratamento explícito das duplicatas.
+- [ ] Parametrizar a taxa de anomalias, atualmente fixa em `0.05`, e validar limites, padrão e cenários reproduzíveis com taxas 0 e 1.
+
+**Critério de validação:** executar os comandos do [runbook](runbook.md), inspecionar catálogo e Parquet e registrar resultados. O teste atual não cobre reprocessamento Bronze, integração com armazenamento nem parametrização de anomalias. Upsert do catálogo e geração de novos lotes não substituem a validação de idempotência.
+
+## SD — Checkpoint 2, 04/12
+
+- [ ] Definir contrato de entrada e saída da regressão logística e versionamento do modelo.
+- [ ] Disponibilizar Compose com gateway, serviço de inferência, Kafka e consumidor de lotes.
+- [ ] Expor inferência síncrona pelo gateway.
+- [ ] Implementar submissão e consulta de resultados de lotes assíncronos via Kafka.
+
+**Dependências:** dados de treinamento e variável de aceite definidos, modelo disponível, esquema de mensagens e identificadores de requisição/lote acordados. A infraestrutura Compose da Fundação pode servir de base, mas ainda não contém os serviços de SD.
+
+**Critérios de validação:** iniciar a composição; obter probabilidade no intervalo `[0, 1]` para entrada válida; rejeitar entrada inválida; submeter lote e correlacionar entradas e resultados; demonstrar tratamento de reentrega de mensagens e registrar latência síncrona e tempo de processamento do lote.
+
+## ID — Entrega 2, 08/12
+
+- [ ] Processar Bronze com Spark e produzir Silver com tipagem, deduplicação, validação e enriquecimento cadastral.
+- [ ] Produzir Gold com indicadores e estimativa de custo por SKU, incluindo material, mão de obra e energia.
+- [ ] Orquestrar ingestão e transformações no Airflow com dependências e retentativas.
+- [ ] Disponibilizar dashboard de indicadores e custos.
+
+**Dependências:** Fundação operacional, critérios de qualidade e regra de associação entre máquina, produção, período e SKU. Definir como integrar potência ao longo do tempo e converter energia em custo unitário.
+
+**Critérios de validação:** reconciliar contagens Bronze/Silver e registros rejeitados; verificar deduplicação e limites dos sensores; comparar custo Gold com cálculo manual de uma amostra; reexecutar a DAG sem duplicação lógica; conferir consistência entre dashboard e Gold.
+
+## SD — Entrega final, 14/12
+
+- [ ] Disponibilizar implantação Kubernetes e configuração dos serviços.
+- [ ] Configurar HPA com métricas e limites de recursos.
+- [ ] Implementar resiliência para falhas de serviços e mensageria.
+- [ ] Implementar controles de segurança e gestão de credenciais.
+- [ ] Disponibilizar logs, métricas e rastreamento de requisições.
+
+**Dependências:** Checkpoint 2, ambiente Kubernetes e definição de metas de desempenho e disponibilidade.
+
+**Critérios de validação:** demonstrar implantação reproduzível, escalonamento sob carga e recuperação após falha; verificar proteção de endpoints e credenciais; correlacionar requisições com logs, métricas e rastros; registrar resultados frente às metas acordadas.
+
+## ID — Entrega 3, 17/12
+
+- [ ] Incorporar ingestão e processamento de streaming.
+- [ ] Implementar alertas de anomalias com regras e destinatários definidos.
+- [ ] Integrar API externa com contrato, limites de acesso e tratamento de indisponibilidade.
+- [ ] Automatizar verificações de qualidade e rastreabilidade dos dados.
+
+**Dependências:** Entrega 2, API externa selecionada e contrato de eventos. A eventual reutilização do Kafka de SD deve ter tópicos, esquemas e responsabilidades definidos; não é uma integração já implementada.
+
+**Critérios de validação:** medir atraso entre evento e disponibilização; demonstrar eventos válidos, duplicados, fora de ordem e anômalos; verificar disparo de alertas; simular falha da API externa; registrar indicadores de completude, validade e unicidade.
+
+## OS — Prazo a confirmar
+
+- [ ] Formalizar variáveis, função objetivo, unidades e restrições de preço.
+- [ ] Avaliar programação não linear e gradiente projetado como alternativas em discussão.
+- [ ] Implementar o método escolhido após justificar hipóteses e critérios de seleção.
+- [ ] Integrar custo estimado de ID e probabilidade de aceite de SD.
+- [ ] Executar experimentos reproduzíveis e análise de sensibilidade.
+- [ ] Redigir artigo científico com modelo, método, resultados e limitações.
+
+**Dependências:** custo por SKU e período em ID, inferência condicionada ao preço em SD, dados e modelo versionados, limites de preço e interpretação da margem mínima acordados.
+
+**Critérios de validação:** comparar com preços de referência e busca em grade em casos controlados; verificar viabilidade das soluções, ganho esperado e critério de parada; reportar tempo, sensibilidade e limitações. Não há decisão definitiva sobre formulação ou algoritmo.
+
+## Integração entre disciplinas
+
+- [ ] Acordar contrato de custo: SKU, custo unitário em BRL, período de referência, versão e qualidade.
+- [ ] Acordar contrato de inferência: preço candidato, contexto, probabilidade de aceite e versão do modelo.
+- [ ] Acordar contrato da otimização: restrições, preço recomendado, margem esperada e versões das entradas.
+- [ ] Demonstrar fluxo ID → OS → SD → OS com rastreabilidade de uma recomendação.
+
+**Critério de validação:** reconstruir uma recomendação a partir do custo, modelo e restrições utilizados, com unidades compatíveis e entradas inválidas ou indisponíveis tratadas explicitamente.

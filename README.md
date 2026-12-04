@@ -1,6 +1,82 @@
-# Plataforma de Dados Industriais AcmeTech — Integração de Dados II
+# Plataforma de Dados Industriais AcmeTech — Projeto Interdisciplinar
 
-Protótipo de engenharia de dados para ingestão de telemetria IoT (3 máquinas, 4 sensores) e catálogo operacional, estruturado em arquitetura Lakehouse (`Bronze -> Silver -> Gold`) como base experimental para apoio à precificação B2B.
+Projeto integrado de **Integração de Dados (ID)**, **Sistemas Distribuídos (SD)** e **Otimização de Sistemas (OS)** para precificação B2B. ID fornece a estimativa de custo; SD disponibiliza uma regressão logística para estimar a probabilidade de aceite; OS utiliza essas informações para maximizar a margem de contribuição esperada, considerando restrições de preço.
+
+A implementação presente corresponde à Fundação de ID: telemetria IoT de 3 máquinas com 4 sensores por máquina, catálogo operacional e ingestão no Lakehouse (`Bronze -> Silver -> Gold`). As demais etapas estão planejadas; os marcos acadêmicos entregues não implicam implementação dos respectivos serviços neste repositório.
+
+## Arquitetura Integrada
+
+```mermaid
+flowchart LR
+  subgraph ID["Integração de Dados — ID"]
+    direction TB
+    FONTES["Simulador IoT e catálogo MongoDB<br/>Implementado"]
+    BR["Ingestão Python e Bronze Parquet<br/>SeaweedFS / S3 — Implementado"]
+    SG["Spark: Silver e Gold<br/>Pendente"]
+    CUSTO["Estimativa de custo por SKU<br/>Pendente"]
+    BI["Airflow e dashboard<br/>Pendente"]
+    STREAM["Streaming, alertas, API externa e qualidade<br/>Pendente"]
+    FONTES --> BR
+    BR -.-> SG
+    SG -.-> CUSTO
+    SG -.-> BI
+    STREAM -.-> SG
+  end
+
+  subgraph SD["Sistemas Distribuídos — SD"]
+    direction TB
+    GW["Gateway e Compose dos serviços SD<br/>Pendente"]
+    LR["Regressão logística<br/>Inferência síncrona — Pendente"]
+    KAFKA["Kafka e processamento em lote assíncrono<br/>Pendente"]
+    OPS["Kubernetes, HPA, resiliência,<br/>segurança e observabilidade — Pendente"]
+    GW -.-> LR
+    GW -.-> KAFKA
+    KAFKA -.-> LR
+    OPS -.-> GW
+  end
+
+  subgraph OS["Otimização de Sistemas — OS"]
+    direction TB
+    OPT["Maximização da margem de contribuição esperada<br/>Restrições de preço — Pendente"]
+    EXP["Modelagem, implementação,<br/>experimentos e artigo — Pendentes"]
+    OPT -.-> EXP
+  end
+
+  CUSTO -.->|custo estimado| OPT
+  OPT -.->|preço candidato e contexto| GW
+  LR -.->|probabilidade de aceite| OPT
+
+  classDef implementado fill:#dcfce7,stroke:#15803d,color:#14532d;
+  classDef pendente fill:#fef3c7,stroke:#a16207,color:#713f12,stroke-dasharray:5 5;
+  class FONTES,BR implementado;
+  class SG,CUSTO,BI,STREAM,GW,LR,KAFKA,OPS,OPT,EXP pendente;
+  style ID fill:#eff6ff,stroke:#2563eb
+  style SD fill:#f5f3ff,stroke:#7c3aed
+  style OS fill:#fff7ed,stroke:#ea580c
+```
+
+**Legenda:** verde e borda contínua = implementado; amarelo e borda tracejada = pendente. Setas contínuas representam fluxos existentes; tracejadas, integrações previstas. O Compose atual executa a Fundação de ID; a composição dos serviços de SD ainda está pendente.
+
+O ciclo de integração avalia preços candidatos: OS consulta a probabilidade de aceite em SD e combina o resultado com o custo estimado por ID. Programação não linear e gradiente projetado são alternativas em discussão, sem decisão definitiva de método ou algoritmo.
+
+## Entregas e Documentação das Disciplinas
+
+| Data | Disciplina | Marco | Situação |
+| --- | --- | --- | --- |
+| 21/11/2026 | SD | Checkpoint 1 | Entregue conforme cronograma informado |
+| 24/11/2026 | ID | Entrega 1 — Fundação | Entregue |
+| 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Previsto; implementação pendente neste repositório |
+| 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | Pendente |
+| 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
+| 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
+| A confirmar | OS | Modelagem, implementação, experimentos e artigo científico | Pendente |
+
+* [Roadmap: checklists, dependências e critérios de validação](docs/roadmap.md)
+* [Integração de Dados](docs/disciplinas/integracao-de-dados.md)
+* [Sistemas Distribuídos](docs/disciplinas/sistemas-distribuidos.md)
+* [Otimização de Sistemas](docs/disciplinas/otimizacao-de-sistemas.md)
+
+**Pendências da Fundação:** validar a idempotência da Bronze e parametrizar a taxa de anomalias. Atualmente, a reexecução gera novos eventos e lotes; o comportamento append-only não comprova idempotência. A probabilidade de anomalia está fixa em `0.05` no simulador.
 
 ## Arquitetura da Fundação (Entrega 1)
 

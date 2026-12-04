@@ -1,0 +1,43 @@
+# Sistemas Distribuídos
+
+## Objetivo
+
+Disponibilizar uma regressão logística para estimar a probabilidade de aceite de uma proposta comercial, condicionada ao preço candidato e ao contexto definido no modelo. OS utilizará essa probabilidade para avaliar a margem de contribuição esperada.
+
+## Requisitos e entregas
+
+| Marco | Escopo | Situação |
+| --- | --- | --- |
+| 21/11/2026 — Checkpoint 1 | Marco acadêmico inicial | Entregue conforme cronograma informado; artefatos não identificados no repositório |
+| 04/12/2026 — Checkpoint 2 | Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Pendente neste repositório |
+| 14/12/2026 — Entrega final | Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
+
+Definir contratos de inferência, identificar requisições e lotes, versionar o modelo e permitir consulta ou recuperação dos resultados assíncronos. Dados de treinamento, variável alvo, atributos e métricas de avaliação ainda precisam ser definidos.
+
+## Conceitos teóricos
+
+- **Regressão logística:** transforma uma combinação de atributos em probabilidade por meio da função sigmoide, `P(aceite | x) = 1 / (1 + exp(-(β₀ + βᵀx)))`. A representação do preço entre os atributos deve ser definida para permitir a avaliação de candidatos por OS.
+- **Comunicação síncrona:** requisição e resposta imediata, sujeitas a latência, timeouts e indisponibilidade do serviço.
+- **Mensageria assíncrona:** Kafka desacopla submissão e processamento de lotes; particionamento, confirmação de consumo e reentrega exigem correlação e controle de duplicatas.
+- **Gateway:** centraliza a entrada dos serviços, contratos e controles de acesso.
+- **Orquestração e elasticidade:** Kubernetes gerencia execução e recuperação; HPA ajusta réplicas conforme métricas e recursos configurados.
+- **Resiliência e observabilidade:** timeouts, retentativas controladas e tratamento de falhas devem ser verificáveis por logs, métricas e rastros.
+
+## Implementação existente
+
+O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID; não contém gateway, modelo de regressão logística, Kafka ou consumidor de lotes.
+
+Não foram identificados serviços de inferência, manifestos Kubernetes, configuração de HPA ou mecanismos de observabilidade distribuída. As interfaces Mongo Express e SeaweedFS permitem inspeção local, sem substituir a observabilidade prevista para SD.
+
+## Próximas etapas
+
+1. Definir dados, atributos e variável alvo; disponibilizar modelo versionado e métricas de avaliação da probabilidade de aceite.
+2. Especificar contrato com preço candidato, contexto, probabilidade de aceite em `[0, 1]`, versão do modelo e identificação da requisição.
+3. Implementar gateway e inferência síncrona, incluindo validação de entradas e tratamento de indisponibilidade.
+4. Implementar Kafka e processamento assíncrono de lotes com correlação de resultados, controle de reentrega e tratamento de falhas.
+5. Disponibilizar Compose dos serviços de SD e demonstrar ambos os fluxos no Checkpoint 2.
+6. Implantar em Kubernetes, configurar HPA e validar comportamento sob carga e falhas.
+7. Incorporar segurança e observabilidade; definir e medir metas de latência, vazão e disponibilidade.
+8. Integrar a inferência com OS para avaliação de preços candidatos; acordar limites de chamadas e estratégia de uso em experimentos.
+
+A integração depende de contratos compatíveis entre preço, contexto comercial e versão do modelo. O uso eventual de Kafka pelo streaming de ID exige acordo específico de tópicos e esquemas. Critérios de validação no [roadmap](../roadmap.md).
