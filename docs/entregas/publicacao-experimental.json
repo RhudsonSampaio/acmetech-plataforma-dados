@@ -1,0 +1,326 @@
+{
+  "perfil": "experimental",
+  "config_sha256": "0de1ad0384d741926a2bd0f85589e67f8e8a3f5adea4c4a472671023f19ce567",
+  "arquivos": [
+    {
+      "origem": "cotacoes-0000.parquet",
+      "destino": "instancia=0000/cotacoes.parquet",
+      "sha256": "8f612cece5f8c149c3871e9689bb685f5724ccd270ce9196186b953809c1d877",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0001.parquet",
+      "destino": "instancia=0001/cotacoes.parquet",
+      "sha256": "7a08206286d1b8439928a1c7b3344ea201861047f2e90eba2a0a27dbd5c6ca18",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0002.parquet",
+      "destino": "instancia=0002/cotacoes.parquet",
+      "sha256": "807a45387ea2747ee3798b6f4baaf952bd788d52ffe545a864e12c5764115b6a",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0003.parquet",
+      "destino": "instancia=0003/cotacoes.parquet",
+      "sha256": "b6797479a48fd93ce32b12b567f838daa291d0f7241286d3c622b0f28d574cd3",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0004.parquet",
+      "destino": "instancia=0004/cotacoes.parquet",
+      "sha256": "62420a6aeb71bdaa66efdaa8c78d6a37b941f8f1b2f50a89160a090ce7072437",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0005.parquet",
+      "destino": "instancia=0005/cotacoes.parquet",
+      "sha256": "b864be5fb73508e39fb02ebabcb80a5ebfe073e6ebd763cfddf452f2c0f59ddb",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0006.parquet",
+      "destino": "instancia=0006/cotacoes.parquet",
+      "sha256": "33d54854ac5fe4bd055deb32fa09a928f248bf26c1bc1b341e7303b000d4c794",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0007.parquet",
+      "destino": "instancia=0007/cotacoes.parquet",
+      "sha256": "49a20c5668969cb7a66230364a866d198487a9915913f1505e17d425f5baf36d",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0008.parquet",
+      "destino": "instancia=0008/cotacoes.parquet",
+      "sha256": "6b8455012e689a0d8f8b54bd25ea68396e5ee6c4a537dfddb380c86b285afc23",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0009.parquet",
+      "destino": "instancia=0009/cotacoes.parquet",
+      "sha256": "4093545c4b90dae5f82f57a444062cad489fc96c6cdc9a022b902cda328fb4de",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0010.parquet",
+      "destino": "instancia=0010/cotacoes.parquet",
+      "sha256": "82ce6969d4a1919f9a51d7408dcd70003e9e4dea102c1a0ed2856a19e49e4cea",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0011.parquet",
+      "destino": "instancia=0011/cotacoes.parquet",
+      "sha256": "963708dd3a2c63b0bf8268c3397ee8dac405f865e9d9afc217bd9009eb9b8f56",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0012.parquet",
+      "destino": "instancia=0012/cotacoes.parquet",
+      "sha256": "c90dfbe5ee1500fa585339f3642c64a4438fd1db4cff58651936c9da4c0c5d9c",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0013.parquet",
+      "destino": "instancia=0013/cotacoes.parquet",
+      "sha256": "784cf91ed2c9e29a517fed7696c285b436d762238bc7f6b01cb52e920bd424b8",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0014.parquet",
+      "destino": "instancia=0014/cotacoes.parquet",
+      "sha256": "6de08661c8d3c14b7fee9b68810e6ae2f44f9c2fc2fb8823f884937025ef3ae9",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0015.parquet",
+      "destino": "instancia=0015/cotacoes.parquet",
+      "sha256": "1b69b388d5778b4a938700c8f516762097acec7cf9108be53e89fe398af86eff",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0016.parquet",
+      "destino": "instancia=0016/cotacoes.parquet",
+      "sha256": "ec5f540f439a00c5e46a23da34bf4d505baf2d904b9e1b9be6d6a9046b82710b",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0017.parquet",
+      "destino": "instancia=0017/cotacoes.parquet",
+      "sha256": "713f2cba82cfce717c0bf753a6f7456f9d9760f6b8ce5615ceb73003d1ecab02",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0018.parquet",
+      "destino": "instancia=0018/cotacoes.parquet",
+      "sha256": "4fb4705d62b7f1f5f8b35e50c383ce9f5b3f0041b9246b5fd4e353c6485e5272",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0019.parquet",
+      "destino": "instancia=0019/cotacoes.parquet",
+      "sha256": "ee17b62aaacf12b55ce8632d5b20a4dd333c55734e8f79075a40a03570b3ccbe",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0020.parquet",
+      "destino": "instancia=0020/cotacoes.parquet",
+      "sha256": "51d7a9814b78883b4da395bbe45a6c2f736134dc79c9bf259b6267fcf527b9d0",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0021.parquet",
+      "destino": "instancia=0021/cotacoes.parquet",
+      "sha256": "669adcf79e30f12be619461e98127c6bf44a75fab8dcdfdba3aae17c94fdaf14",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0022.parquet",
+      "destino": "instancia=0022/cotacoes.parquet",
+      "sha256": "442ec916875e442074cad81657987fe41bfa420b7296d3b9682c31898aeae0f8",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0023.parquet",
+      "destino": "instancia=0023/cotacoes.parquet",
+      "sha256": "6aa5471ead3786f5699b24f5de5edef93906efaec120a638e216d36bd21f0375",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0024.parquet",
+      "destino": "instancia=0024/cotacoes.parquet",
+      "sha256": "4f640de82a2c016271d31007a9fcb2c4c607e2160c3d2f928f5172785727f8c2",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0025.parquet",
+      "destino": "instancia=0025/cotacoes.parquet",
+      "sha256": "0adfe5a39c783a15f72803706cd22138da11fb421df1c73a7ce84ecd30f25331",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0026.parquet",
+      "destino": "instancia=0026/cotacoes.parquet",
+      "sha256": "5cf8025fadcbc08cfdf71382677bfa8828b24fd433cad4aec9645ff856bc12ac",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0027.parquet",
+      "destino": "instancia=0027/cotacoes.parquet",
+      "sha256": "3c0f5c7b1ee8d200d2d5e82045564e9eef98444628d971a488b462a2af23a8b7",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0028.parquet",
+      "destino": "instancia=0028/cotacoes.parquet",
+      "sha256": "d50fab35972a3567128e5ed058c401625b3fa55a8aa6c5d49b6a2fe108e269df",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0029.parquet",
+      "destino": "instancia=0029/cotacoes.parquet",
+      "sha256": "23f122e93c901493daf1a4870d42b83a76e1fd1a739061979b614582046c5180",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0030.parquet",
+      "destino": "instancia=0030/cotacoes.parquet",
+      "sha256": "f4ba6450c445a2fa67e4577e9bec3b4207d2a13e5361a9b60c4039892f9d05d0",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0031.parquet",
+      "destino": "instancia=0031/cotacoes.parquet",
+      "sha256": "3114b2fc0056bb24d9b66f893dd9a92add6544d3c6eb148c1fa9a76de6f80c72",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0032.parquet",
+      "destino": "instancia=0032/cotacoes.parquet",
+      "sha256": "2a7b0312c3c1d260cf388c29e5cb203b21d74714b22efda0cd211e1de1388b5d",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0033.parquet",
+      "destino": "instancia=0033/cotacoes.parquet",
+      "sha256": "e0beb1af6b3bf296c86d0f4c410e471aa18a32d0c9d40ff5e570f3fb5a4121ba",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0034.parquet",
+      "destino": "instancia=0034/cotacoes.parquet",
+      "sha256": "8cf463c3fc09378f976cc558d26287bc72968248290a28674844aaa40eb3815b",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0035.parquet",
+      "destino": "instancia=0035/cotacoes.parquet",
+      "sha256": "805a60374c2eafd2b7baf5c1e68c405ed06b130e12af81d87478dd4b267a1c99",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0036.parquet",
+      "destino": "instancia=0036/cotacoes.parquet",
+      "sha256": "f8e331900165819838c729a01b18b87881c7582c078d579c42b3bc06de92eadd",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0037.parquet",
+      "destino": "instancia=0037/cotacoes.parquet",
+      "sha256": "dc40605c130fbc7d362563914fe9c9fdafdeffde38f946ab4d93dc24541be9bd",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0038.parquet",
+      "destino": "instancia=0038/cotacoes.parquet",
+      "sha256": "291e75f158578071a5211ef162aa245aa3f455bcc38f5d4cdc1db2d81b95b468",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0039.parquet",
+      "destino": "instancia=0039/cotacoes.parquet",
+      "sha256": "4b8748435299d6711c81a829d27692c64c8c2a405d373834792fb2bfb0eb5f65",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0040.parquet",
+      "destino": "instancia=0040/cotacoes.parquet",
+      "sha256": "3b736849f6b0496aa3d0277292e2ef8231f7f01955ffbe4b68e4d00ab30f5837",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0041.parquet",
+      "destino": "instancia=0041/cotacoes.parquet",
+      "sha256": "20038f2d2a82a326e170862a74dabf023c1c0f2a4264c85b78c224b171cd49d4",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0042.parquet",
+      "destino": "instancia=0042/cotacoes.parquet",
+      "sha256": "d4293cd258b4cc88f3c6c34394f3d1c44e941315cfd6d7d329692229f5cfbd85",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0043.parquet",
+      "destino": "instancia=0043/cotacoes.parquet",
+      "sha256": "1bfb10df8c8509294de2c596645d829378ea1de0d9830b5aceab8027bb36f974",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0044.parquet",
+      "destino": "instancia=0044/cotacoes.parquet",
+      "sha256": "9008597614d24b63b65ec93e5df4d8ff6849b1f0083a41722dbd0ca2266aa24a",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0045.parquet",
+      "destino": "instancia=0045/cotacoes.parquet",
+      "sha256": "9d0b7073b1e10957a5242a7976a22e5609a78a4cd1b2601e073aadc32c0ff4ba",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0046.parquet",
+      "destino": "instancia=0046/cotacoes.parquet",
+      "sha256": "be967254a0c63c584d1a0c4ea3b74082af066fa2c5c4de74dfd0e2a058144a51",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0047.parquet",
+      "destino": "instancia=0047/cotacoes.parquet",
+      "sha256": "61c3d1c7647297476dfde404890445dc6fada6af3ab02f8dbcc99fb7be5463f4",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0048.parquet",
+      "destino": "instancia=0048/cotacoes.parquet",
+      "sha256": "45af40a9a366cf439925d6d8597d8293e41a24b8b446ad3f3c68752a82ab89bc",
+      "linhas": 10000
+    },
+    {
+      "origem": "cotacoes-0049.parquet",
+      "destino": "instancia=0049/cotacoes.parquet",
+      "sha256": "8cc0c2e039eb416d748a3eda0f4c491dba02781566138b3fc8d3df2986bc2c17",
+      "linhas": 10000
+    },
+    {
+      "origem": "clientes.parquet",
+      "destino": "clientes.parquet",
+      "sha256": "2c7761e4f67ac9f573c555306446022915b4b229ecf0e503dbc7233d27733f4b"
+    },
+    {
+      "origem": "configuracao.json",
+      "destino": "configuracao.json",
+      "sha256": "2fe2eab0cef6b764a593c152b38be652e18eb40c37d1b107eed8aadf6fb3bee8"
+    },
+    {
+      "origem": "manifesto.json",
+      "destino": "manifesto.json",
+      "sha256": "32c1b1f834ead1dbcbcac32e0f8e9715142d8fc85756d8e73c72a023a0842bfc"
+    }
+  ],
+  "dataset_id": "b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3",
+  "prefixo": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/",
+  "linhas": 500000,
+  "instancias_independentes": 50,
+  "replicas_nao_somam_demanda": true
+}

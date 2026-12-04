@@ -4,7 +4,7 @@
 
 O problema consiste na precificação simultânea de uma carteira de cotações industriais B2B, sob incerteza comercial, cambial e de demanda regular, respeitando restrições produtivas e comerciais. O objetivo é maximizar a contribuição econômica esperada da carteira, integrando custo industrial, probabilidade de aceite e capacidade produtiva residual.
 
-Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica permanece preliminar. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; otimização, inferência como serviço e experimentos industriais/distribuídos continuam pendentes. Os resultados efetivos estão na seção 12.
+Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica permanece preliminar. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; inferência HTTP e lotes comerciais Kafka também estão validados no Checkpoint 2. Otimização e experimentos industriais/Kubernetes continuam pendentes. As evidências estão nas seções 12 e 13.
 
 A unidade decisória é uma cotação de um SKU, com quantidade fixa e aceite integral ou recusa. Considera-se um horizonte produtivo comum previamente definido, com início, fim e duração registrados. Preços e custos são expressos em BRL por unidade de produto, na mesma base de tributos e descontos, a especificar. Capacidade e demanda devem se referir à mesma unidade fabril, recurso produtivo, unidade de medida e horizonte.
 
@@ -439,7 +439,7 @@ A capacidade em expectativa não garante atendimento em todas as realizações, 
 
 O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação existente da expansão fabril e comercial planejada; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
 
-O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Unidades fabris, custo consolidado, solver, serviço de inferência e experimentos industriais/distribuídos permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
+O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Gateway, serviço de inferência e lotes comerciais Kafka estão validados; unidades fabris, custo consolidado, solver e experimentos industriais/Kubernetes permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
 
 ## 11. Arquitetura distribuída e validade dos experimentos
 
@@ -451,7 +451,7 @@ A execução integralmente local é a decisão definitiva desta versão acadêmi
 
 O Makefile centraliza operação, testes, reprodução dos experimentos e, conforme implementadas, demonstrações por disciplina. `make help` lista apenas comandos existentes. O GitHub mantém código, configuração, documentação e evidências pequenas; grandes bases locais permanecem fora do Git. Containerização, configuração externa, dependências fixadas e API S3 preservam portabilidade futura, fora do escopo acadêmico atual.
 
-A Fundação e o pipeline comercial offline são as implementações existentes. Produtores por fábrica, Kafka, Spark/Airflow, Kubernetes/HPA, Prometheus/Grafana, solver e interface ainda precisam de implementação e evidência. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
+A Fundação, o pipeline comercial, gateway/inferência FastAPI e Kafka comercial com consumidor são as implementações existentes. Produtores por fábrica e telemetria Kafka, Spark/Airflow, Kubernetes/HPA, Prometheus/Grafana, solver e interface final ainda precisam de implementação e evidência. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
 
 ### 11.2. Controle experimental
 
@@ -494,7 +494,7 @@ Atrasos ou ausência de telemetria podem tornar custos e capacidade desatualizad
 
 Os perfis de 10 mil, 500 mil e 5 milhões de cotações continuam escalas de geração e carga computacional. Associar eventos e cotações a uma instância econômica identificada, evitando que replay Kafka ou réplica de teste duplique demanda industrial, receita ou capacidade. Registrar separadamente histórico, taxa de submissão e dimensão da carteira otimizada.
 
-Comparações entre Compose e kind deverão explicitar recursos compartilhados, contenção, rede, colocação dos serviços e armazenamento. Desempenho em um host não demonstra disponibilidade entre hosts independentes. Implantação integrada, restauração e encerramento reproduzíveis permanecem pendentes; nenhum benchmark distribuído, ganho econômico de otimização ou garantia de recuperação foi medido nesta etapa.
+Comparações entre Compose e kind deverão explicitar recursos compartilhados, contenção, rede, colocação dos serviços e armazenamento. Desempenho em um host não demonstra disponibilidade entre hosts independentes. Implantação integrada, restauração e encerramento reproduzíveis permanecem pendentes; os ensaios locais de latência/recuperação de SD estão na seção 13; não há benchmark multinó, ganho econômico de otimização ou garantia de recuperação física demonstrados.
 
 ### 11.5. Prazo interno e preservação das evidências
 
@@ -521,4 +521,18 @@ Ambos superaram o baseline em log loss, Brier e discriminação. Foram verificad
 
 A participação de receita da ACME foi 20,0322% no desenvolvimento e, no experimental, média por instância de 18,9706% (16,6140%–22,2547%). A referência sintética da matriz foi excedida em 23 células mês/SKU entre as instâncias experimentais, evidência de pressão de capacidade, sem forçar recusa de cotações. Nenhuma capacidade de filial foi inventada ou validada. A referência de horas/eficiência/reserva não é um forecast nem substitui a modelagem industrial futura.
 
-A suíte registra 27 testes aprovados, incluindo a Fundação. Gateway, Kafka, API, forecast, CPV e otimização não foram implementados; AWS está fora do escopo desta versão. A evidência é de geração e predição Python offline, não de conclusão integral do Checkpoint 2 ou de implantação distribuída.
+Na primeira etapa, 27 testes passaram e a evidência cobriu geração/predição offline. Gateway, API e Kafka foram validados posteriormente, conforme a seção 13, preservando os resultados anteriores. Forecast, CPV e otimização continuam pendentes; AWS está fora do escopo.
+
+## 13. Checkpoint 2 — inferência distribuída e mensageria local
+
+O [Checkpoint 2 de SD](entregas/checkpoint-2.md) disponibiliza serviço de inferência e gateway FastAPI em processos/containers independentes, Kafka/KRaft, consumidor e persistência MongoDB. O pipeline experimental da seção 12, seus coeficientes, dependências e hash foram preservados; não houve treinamento ou seleção pelo resultado dos testes de rede.
+
+O contrato calcula preço relativo a partir dos preços candidato/referência, valida atributos e elegibilidade da fábrica previamente atribuída e devolve UUID, probabilidade e versão do modelo. Histórico continua sendo entrada causal sob responsabilidade do chamador; a API não o reconstrói. Identificadores de cliente/fábrica/instância/cotação são contexto e correlação, não novas variáveis de decisão.
+
+A avaliação compara probabilidades síncronas e em lote para as mesmas cotações, com o mesmo pipeline/atributos. Mede latência de 20 chamadas e tempo ponta a ponta de um lote de 20 cotações; o tempo do trabalhador antes da gravação final é reportado separadamente. A espera da outbox e o polling de consulta afetam o tempo total. São ensaios descritivos locais, sem aquecimento formal, intervalos de confiança ou generalização a carga de produção.
+
+A evidência real inclui rejeição de entrada inválida, conflito de UUID/conteúdo, reentrega com offset confirmado sem segundo efeito lógico e parada/retomada de inferência, consumidor, Kafka e MongoDB. Idempotência é validada para lotes comerciais, sem transferir essa conclusão à Bronze de sensores. Não há transação distribuída MongoDB/Kafka, garantia global exatamente uma vez ou alta disponibilidade física com broker/host únicos.
+
+Bases comerciais de desenvolvimento e experimental foram publicadas como Parquet no SeaweedFS, com manifesto e hashes reconciliados. As 50 instâncias experimentais mantêm separação e não são somadas como receita, demanda ou capacidade industrial única. Camadas Silver/Gold, CPV e plausibilidade das filiais permanecem pendentes.
+
+JSONs de [integração](entregas/integracao-sd.json), [falhas](entregas/falhas-sd.json) e [ambiente/testes](entregas/validacao-sd.json) registram os resultados efetivos. O [guia progressivo](estudos/README.md) permite estudar e explicar o código e os experimentos. A entrega não antecipa Spark, Airflow, Kubernetes, solver ou interface final, nem altera a meta interna integral de 06/12 e os prazos oficiais.

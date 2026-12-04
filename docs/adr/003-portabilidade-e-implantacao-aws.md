@@ -2,7 +2,7 @@
 
 * **Status:** Aceito; execução integralmente local é a decisão definitiva desta versão acadêmica. A plataforma integrada ainda não está implementada.
 * **Data:** 2026-12-04
-* **Contexto:** A AcmeTech representa matriz e duas filiais com produtores independentes, processamento analítico e precificação centralizados. A Fundação já executa MongoDB, SeaweedFS e ingestão Bronze em Docker Compose; SD dispõe de geração comercial e regressão logística offline. A estratégia anterior de implantação final na AWS é substituída pela execução integralmente local, sem dependência de créditos, contas ou serviços externos de infraestrutura. O caminho deste arquivo é mantido para preservar links e histórico do ADR.
+* **Contexto:** A AcmeTech representa matriz e duas filiais com produtores independentes, processamento analítico e precificação centralizados. A Fundação já executa MongoDB, SeaweedFS e ingestão Bronze em Docker Compose; SD dispõe de geração comercial, regressão logística e serviços do Checkpoint 2 validados localmente. A estratégia anterior de implantação final na AWS é substituída pela execução integralmente local, sem dependência de créditos, contas ou serviços externos de infraestrutura. O caminho deste arquivo é mantido para preservar links e histórico do ADR.
 
 ## Decisão
 
@@ -12,12 +12,12 @@
 | --- | --- | --- |
 | Lakehouse | SeaweedFS, API S3, Parquet e camadas Bronze/Silver/Gold | Armazenamento e Bronze implementados; Silver/Gold pendentes |
 | Catálogo operacional | MongoDB em Docker Compose | Fundação implementada; expansão fabril pendente |
-| Mensageria e streaming | Kafka local | Pendente |
+| Mensageria e streaming | Kafka local | Mensageria comercial validada; telemetria industrial pendente |
 | Processamento distribuído | Spark em containers locais | Pendente |
 | Orquestração | Airflow em containers locais | Pendente |
-| Inferência | Scikit-learn; serviço containerizado previsto | Pipeline Python offline validado; serviço pendente |
+| Inferência | Scikit-learn em serviço FastAPI containerizado | Pipeline, gateway e inferência validados sem retreinamento |
 | Otimização | Python; serviço containerizado previsto | Pendente |
-| Execução de serviços | Docker Compose | Fundação implementada; demais serviços pendentes |
+| Execução de serviços | Docker Compose | Fundação e serviços de SD implementados; Spark/Airflow e demais etapas pendentes |
 | Replicação e recuperação | Kubernetes local com kind e HPA | Pendente |
 | Observabilidade | Prometheus e Grafana, logs e rastreabilidade | Pendente |
 | Precificação | Interface web acessível via localhost | Pendente |
@@ -33,9 +33,9 @@ Definir a responsabilidade e o endpoint de cada serviço em Compose e kind, sem 
 
 ### Operação centralizada pelo Makefile
 
-O Makefile é o ponto de entrada da operação e das demonstrações. `make help` descreve apenas alvos executáveis com o código existente. Estão disponíveis subida/parada da Fundação, logs, interfaces, inspeção e reexecução Bronze, geração comercial, treinamento com avaliação, testes e regeneração D2/SVG.
+O Makefile é o ponto de entrada da operação e das demonstrações. `make help` descreve apenas alvos executáveis com o código existente. Estão disponíveis subida/parada da Fundação e SD, logs, interfaces, inspeção/reexecução Bronze, geração comercial, treinamento com avaliação, testes unitários/integrados, demonstração/falhas de SD, publicação comercial e regeneração D2/SVG. A evidência está no [Checkpoint 2](../entregas/checkpoint-2.md).
 
-Adicionar gradualmente alvos de Spark/Airflow, otimização, implantação kind, observabilidade e demonstrações por disciplina, após implementação e validação. Não criar placeholders que sugiram funcionalidade disponível. O roadmap registra dependências e critérios de inclusão desses comandos.
+Adicionar gradualmente alvos de Spark/Airflow, otimização, implantação kind, observabilidade e novas demonstrações por disciplina, após implementação e validação. Não criar placeholders que sugiram funcionalidade disponível. O roadmap registra dependências e critérios de inclusão desses comandos.
 
 `make parar` encerra o Compose preservando volumes. `make derrubar` mantém o reset da Fundação, removendo volumes; exportar dados/evidências antes de utilizá-lo. `make testar` seleciona o teste da Fundação no container, que não contém as dependências comerciais; `make testar-comercial` executa a suíte local com o ambiente de SD.
 
@@ -57,7 +57,7 @@ Validar a plataforma completa localmente: armazenamento, pipelines, inferência,
 
 O prazo interno pretendido é **06/12/2026, domingo**, para a versão final integrada com todos os requisitos funcionais, científicos e tecnológicos das três disciplinas, incluindo experimentos e artigo de OS. Não é um recorte de MVP nem comprovação de conclusão. Preservar os marcos oficiais: SD 04/12 e 14/12; OS 06/12; ID 08/12 e 17/12. Após domingo, concentrar o planejamento em submissões, apresentações, estudos e eventuais correções.
 
-Preservar etapas intermediárias com documentação específica, testes, evidências de execução e tags acadêmicas vinculadas a commits validados. Não mover tags anteriores, sobrescrever trabalho em andamento ou declarar itens concluídos sem evidência. Esta revisão não cria tags de entrega. Critérios detalhados no [roadmap](../roadmap.md) e na [metodologia](../modelagem-e-metodologia.md); o [diagrama de implantação](../diagramas/implantacao.svg) distingue componentes existentes e pendentes.
+Preservar etapas intermediárias com documentação específica, testes, evidências de execução e tags acadêmicas vinculadas a commits validados. Não mover tags anteriores, sobrescrever trabalho em andamento ou declarar itens concluídos sem evidência. A revisão inicial de execução local não criou tags de entrega; o Checkpoint 2 passa a ter marco próprio somente após sua validação integral. Critérios detalhados no [roadmap](../roadmap.md) e na [metodologia](../modelagem-e-metodologia.md); o [diagrama de implantação](../diagramas/implantacao.svg) distingue componentes existentes e pendentes.
 
 ## Alternativas Consideradas
 
@@ -71,4 +71,4 @@ Preservar etapas intermediárias com documentação específica, testes, evidên
 
 * **Positivas:** operação local reproduzível, sem custos ou permissões de nuvem, comandos centralizados e evidências acadêmicas versionadas no GitHub; contratos preservam portabilidade futura.
 * **Negativas:** recursos do host são compartilhados, exigindo dimensionamento e controle de contenção; falha física do host afeta toda a plataforma, mesmo com múltiplos nós kind.
-* **Pendências:** implementar os serviços restantes, Kubernetes/HPA, Prometheus/Grafana, segurança, persistência/recuperação e interface; validar integração e experimentos. A mudança documental não comprova execução desses componentes.
+* **Pendências:** implementar os serviços restantes de ID/OS, Kubernetes/HPA, Prometheus/Grafana, segurança, persistência/recuperação e interface; validar integração e experimentos. A mudança documental não comprova execução desses componentes.

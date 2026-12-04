@@ -43,7 +43,7 @@ Centralizar execução de pipelines, testes e demonstrações no Makefile, adici
 
 ## Evidência comercial disponível em SD
 
-O gerador comercial e o pipeline de aceite offline já estão implementados na [primeira etapa de SD](../resultados/aceite-v1.md), com dados Parquet de desenvolvimento/experimental. Isso valida a elegibilidade fabril no cenário comercial, sem cadastrar filiais ou dimensionar sua capacidade. A triagem sintética da matriz registra inclusive excedentes; os contratos de custo/capacidade, a telemetria por unidade e Silver/Gold continuam pendentes.
+O gerador comercial e o pipeline de aceite offline já estão implementados na [primeira etapa de SD](../resultados/aceite-v1.md), com dados Parquet de desenvolvimento/experimental. O Checkpoint 2 também publica os Parquets no SeaweedFS por versão/perfil/instância, com manifesto e reconciliação de hashes, e mantém Kafka comercial separado da futura telemetria. [Reprodução e evidências](../entregas/checkpoint-2.md). Isso valida a elegibilidade fabril no cenário comercial, sem cadastrar filiais ou dimensionar sua capacidade. A triagem sintética da matriz registra inclusive excedentes; os contratos de custo/capacidade, a telemetria por unidade e Silver/Gold continuam pendentes.
 
 ## Implementação existente
 
@@ -65,7 +65,7 @@ O catálogo contém parâmetros de custo; a estimativa consolidada ainda não fo
 6. Implementar streaming, alertas, API externa e verificações automatizadas de qualidade.
 7. Publicar para OS contrato de custo e capacidade com SKU/fábrica/recurso, unidade monetária, horizonte, versão e qualidade; estimar capacidade efetiva por produtividade, horas e eficiência e descontar a demanda regular prevista.
 8. Implementar fonte externa simulada de demanda regular, excluindo a carteira em otimização para evitar dupla contagem; tratar déficits explicitamente. Não se exige forecasting próprio; XGBoost permanece opcional.
-9. Implementar geração sintética reproduzível nos três perfis propostos, com sementes, instâncias e premissas registradas; preservar os três SKUs e máquinas e parametrizar a expansão.
+9. Evoluir a geração industrial; a geração comercial reproduzível e a publicação Parquet já existem em SD, com sementes, instâncias e premissas registradas; preservar os três SKUs e máquinas e parametrizar a expansão.
 10. Apurar CPV e custo incremental por SKU/fábrica, com parcelas por recurso e rateio normal; converter carga regular e da carteira para horas quando produtos heterogêneos compartilharem recursos.
 11. Validar fábrica de atendimento e roteiro previamente definidos para cada cotação; não transferir automaticamente demanda para outra unidade diante de déficit.
 

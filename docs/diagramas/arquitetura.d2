@@ -114,8 +114,8 @@ sd: Sistemas Distribuídos {
     stroke: "#A38AC9"
     font-color: "#68448E"
   }
-  gateway: "Gateway e lote Kafka\nIntegração pendente" {
-    class: pendente
+  gateway: "Gateway e lotes Kafka\nHTTP · consumidor · MongoDB" {
+    class: implementado
     top: 330
     left: 0
   }
@@ -124,7 +124,7 @@ sd: Sistemas Distribuídos {
     top: 110
     left: 0
   }
-  aceite: "Predição Python offline\nProbabilidade de aceite" {
+  aceite: "Serviço de inferência\nProbabilidade de aceite" {
     class: implementado
     top: 220
     left: 0
@@ -136,7 +136,7 @@ sd: Sistemas Distribuídos {
   }
   comercial -> inferencia: {class: fluxo}
   inferencia -> aceite: {class: fluxo}
-  aceite -> gateway: {class: previsto}
+  aceite -> gateway: {class: fluxo}
 }
 
 os: Otimização de Sistemas {

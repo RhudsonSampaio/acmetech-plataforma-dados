@@ -1,0 +1,32 @@
+{
+  "perfil": "desenvolvimento",
+  "config_sha256": "0de1ad0384d741926a2bd0f85589e67f8e8a3f5adea4c4a472671023f19ce567",
+  "arquivos": [
+    {
+      "origem": "cotacoes-0000.parquet",
+      "destino": "instancia=0000/cotacoes.parquet",
+      "sha256": "8f612cece5f8c149c3871e9689bb685f5724ccd270ce9196186b953809c1d877",
+      "linhas": 10000
+    },
+    {
+      "origem": "clientes.parquet",
+      "destino": "clientes.parquet",
+      "sha256": "2c7761e4f67ac9f573c555306446022915b4b229ecf0e503dbc7233d27733f4b"
+    },
+    {
+      "origem": "configuracao.json",
+      "destino": "configuracao.json",
+      "sha256": "2fe2eab0cef6b764a593c152b38be652e18eb40c37d1b107eed8aadf6fb3bee8"
+    },
+    {
+      "origem": "manifesto.json",
+      "destino": "manifesto.json",
+      "sha256": "7621e3590fde2ac688dc92860b275ded2dd2eb0ed8e2cf21dbbe28db686275cf"
+    }
+  ],
+  "dataset_id": "581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124",
+  "prefixo": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/",
+  "linhas": 10000,
+  "instancias_independentes": 1,
+  "replicas_nao_somam_demanda": true
+}

@@ -1,0 +1,174 @@
+{
+  "executado_em": "2026-12-04T17:48:54.559422+00:00",
+  "base_git": "f6b3c93bb6fcc76d9f10a08718f03ec606a0c3fd",
+  "plataforma": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+  "cpus_logicas": 12,
+  "memoria_total_gib_aproximada": 31,
+  "docker": "26.1.5+dfsg1",
+  "compose": "2.26.1-4",
+  "imagens": {
+    "acmetech-sd:checkpoint-2": {
+      "id": "sha256:d3cde9489f8f1ffc46d890173ec460021619fbba3b2d4b10ada6f579c7863d83",
+      "digests": []
+    },
+    "apache/kafka:3.9.0": {
+      "id": "sha256:2956061ba5d3388af8eb3148200f385ccba13ef75bc0eb6dcca5827ebd2d36d4",
+      "digests": [
+        "apache/kafka@sha256:fbc7d7c428e3755cf36518d4976596002477e4c052d1f80b5b9eafd06d0fff2f"
+      ]
+    },
+    "provectuslabs/kafka-ui:v0.7.2": {
+      "id": "sha256:99307ab28a49d7bfa4102e3f4961eccb607c7ad9a3aa83c604b14705e6ff0896",
+      "digests": [
+        "provectuslabs/kafka-ui@sha256:8f2ff02d64b0a7a2b71b6b3b3148b85f66d00ec20ad40c30bdcd415d46d31818"
+      ]
+    }
+  },
+  "codigo_sha256": {
+    "sd/mensageria.py": "a6552508bf2bcc1e0f13f960b82c1ba9f697918efbbec46a0e45f009785387ce",
+    "sd/repositorio.py": "baff8f86b169748840c76494035b9cffe4a91162089dec641bd9f48b9685f0ee",
+    "sd/__init__.py": "6b4947c90f9cff6982689ddee0465582ef5abb2d9e06ade96c69484bde49cf87",
+    "sd/configuracao.py": "6de754f06f2604f377a9e6f8090382d8dc292bb05243dc749828faaa82149274",
+    "sd/swagger.py": "018359b701354cb7e43068ae917fde2ff4e5209d480d5ceefbcb00e02886dee4",
+    "sd/consumidor.py": "7c012823922bcb550b9b57bc01d990e3c65f6cf3c01d5bf9d297c0f5c0c62c45",
+    "sd/contratos.py": "884e87c178d1ec58d2b68d0f3bb31a737c2ea7932df0e9697359e47766f85817",
+    "sd/inferencia.py": "b45d4f642c5f4dff3099945df042be1237301c59528913dfab8e170641fa94cd",
+    "sd/publicar_comercial.py": "a62b3130f378828abba39864ae64ed380d5598e3bf56dbdf9a1ee1a5e56c24db",
+    "sd/http.py": "7b80646bc9098ba3555037de9f8fd44c2b1dcb4ec880446e32d38f67482118bc",
+    "sd/gateway.py": "689aa5d76d3750225d67816bb542919f905e54e6916fbb757e1fcd95f35eabf6",
+    "scripts/__init__.py": "61b6b813e3c12015ac748f34509aba2b2ae0b2e261e05d53ce1e6a3843ba0866",
+    "scripts/integrar_sd.py": "841e61742acf6c3f7bed8f739442c75e3a3ee6a2b8891bbf572982ba1a82933f",
+    "scripts/validar_falhas_sd.py": "43c60c7278b23f6c594394402656d9662e5e9c48471cf0d89e1acd20ebbe0e2e",
+    "scripts/demonstrar_sd.py": "944d1af85f30ce431546701041eeba6055cec3dfcbf787b355c6a5c98454426e",
+    "tests/test_sd.py": "e9d436154e36453fe6c6cfa5032b82b325f87c620ececbceb8d42896fe840201"
+  },
+  "servicos": [
+    {
+      "Service": "consumidor",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "gateway",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "inferencia",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "ingestao",
+      "State": "exited",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "kafka",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "kafka-ui",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "mongo-express",
+      "State": "running",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "mongodb",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    },
+    {
+      "Service": "kafka-init",
+      "State": "exited",
+      "Health": "",
+      "ExitCode": 0
+    },
+    {
+      "Service": "seaweedfs",
+      "State": "running",
+      "Health": "healthy",
+      "ExitCode": 0
+    }
+  ],
+  "modelo_id": "aceite-1.0.0-3e8331132154",
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "modelo_e_codigo_comercial_preservados": true,
+  "unitarios": {
+    "comando": "make testar-sd",
+    "aprovados": 53,
+    "duracao_segundos": 2.28,
+    "junit": "junit-sd.xml",
+    "avisos": 1,
+    "aviso": "Depreciação de BlockingPortal em Starlette/TestClient com AnyIO; sem falha funcional."
+  },
+  "fundacao_original": {
+    "comando": "make testar",
+    "aprovados": 1,
+    "duracao_segundos": 1.43
+  },
+  "integracao": {
+    "comando": "make integrar-sd",
+    "evidencia": "integracao-sd.json",
+    "aprovada": true
+  },
+  "demonstracao": {
+    "comando": "make demo-sd",
+    "evidencia": "demo-sd.json",
+    "aprovada": true
+  },
+  "falhas": {
+    "comando": "make validar-falhas-sd PYTHON_SD=/tmp/acmetech-sd-venv/bin/python",
+    "evidencia": "falhas-sd.json",
+    "aprovadas": [
+      "inferencia",
+      "consumidor",
+      "kafka",
+      "mongodb"
+    ]
+  },
+  "publicacao_comercial": {
+    "comandos": [
+      "make publicar-comercial PERFIL_COMERCIAL=desenvolvimento",
+      "make publicar-comercial PERFIL_COMERCIAL=experimental"
+    ],
+    "linhas": [
+      10000,
+      500000
+    ],
+    "instancias": [
+      1,
+      50
+    ],
+    "reconciliacao_sha256": true
+  },
+  "diagramas": {
+    "motor": "TALA",
+    "d2": "0.9.0",
+    "regenerados": true,
+    "inspecao_visual": [
+      "arquitetura.svg",
+      "implantacao.svg"
+    ],
+    "fundacao_preservada": true
+  },
+  "limitacoes": [
+    "Host compartilhado e broker único; sem HA física.",
+    "Métricas descritivas, sem aquecimento formal.",
+    "Timeout 504 verificado por teste unitário, não por atraso real.",
+    "Sem Spark, Airflow, Kubernetes, solver ou interface final."
+  ]
+}

@@ -102,8 +102,8 @@ origens: Produtores IoT independentes · propostos {
   }
 }
 
-kafka: "Kafka · mensageria local\nTelemetria e lotes comerciais" {
-  class: pendente
+kafka: "Kafka · KRaft local\nLotes comerciais" {
+  class: implementado
   top: 280
   left: 336
 }
@@ -127,12 +127,12 @@ local: Local · dados e serviços {
     top: 110
     left: 0
   }
-  modelo: "Modelo de aceite\nPipeline Python offline" {
+  modelo: "Gateway · inferência · consumidor\nPipeline experimental preservado" {
     class: implementado
     top: 220
     left: 0
   }
-  servicos: "Inferência · otimização · web\nInterface via localhost" {
+  servicos: "Otimização · interface web\nPrecificação futura" {
     class: pendente
     top: 330
     left: 0
@@ -185,7 +185,7 @@ operacao: "Makefile · GitHub\nOperação e versionamento" {
 origens.matriz -> kafka: {class: previsto}
 origens.filial01 -> kafka: {class: previsto}
 origens.filial02 -> kafka: {class: previsto}
-kafka -> local: {class: previsto}
+kafka -> local: {class: fluxo}
 local -> distribuicao: {class: previsto}
 
 legenda: {

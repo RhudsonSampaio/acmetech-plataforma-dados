@@ -2,7 +2,7 @@
 
 ## Escopo e situação
 
-Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação de ID e o gerador/modelo comercial offline de SD; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
+Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação de ID e os serviços do Checkpoint 2 de SD, além do gerador/modelo comercial; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
 
 ## Evolução conceitual da modelagem
 
@@ -66,18 +66,19 @@ Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três m
 - [ ] Registrar na documentação de cada marco as versões, resultados, limitações e pendências efetivamente observadas.
 - [ ] Após domingo, concentrar o planejamento nas submissões, apresentações, estudos e eventuais correções, preservando os marcos oficiais.
 
-Esta revisão registra o planejamento; não cria tags, não altera entregas históricas e não comprova que a meta integrada foi cumprida. Se houver pendência em 06/12, registrá-la explicitamente, sem reduzir o escopo ou marcar requisitos como concluídos.
+O planejamento não altera entregas históricas e não comprova que a meta integrada foi cumprida. Se houver pendência em 06/12, registrá-la explicitamente, sem reduzir o escopo ou marcar requisitos como concluídos.
 
 ## Arquitetura distribuída, portabilidade e implantação local
 
-Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de implantação](diagramas/implantacao.svg) separa a Fundação e o modelo offline existentes dos componentes locais pendentes. Não se exige host físico por fábrica. AWS e outras infraestruturas externas ficam fora desta versão acadêmica; a portabilidade futura é preservada.
+Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de implantação](diagramas/implantacao.svg) separa a Fundação, o modelo e os serviços comerciais de SD existentes dos componentes locais pendentes. Não se exige host físico por fábrica. AWS e outras infraestruturas externas ficam fora desta versão acadêmica; a portabilidade futura é preservada.
 
 - [x] Documentar produtores independentes, centralização analítica/comercial e execução integralmente local.
 - [x] Registrar componentes, persistência, portabilidade e critérios de validação no ADR e no diagrama.
 - [ ] Implementar produtores IoT por unidade, com identificação de fábrica, máquina, origem e evento; preservar o cadastro original.
-- [ ] Implementar Kafka local com tópicos, chaves, esquemas, grupos, correlação, confirmações e recuperação para telemetria e lotes comerciais.
+- [x] Implementar Kafka/KRaft local para lotes comerciais, com contratos, correlação, confirmação após persistência, reentrega e recuperação validados no Checkpoint 2.
+- [ ] Implementar tópicos e contratos próprios de telemetria industrial; Kafka comercial não conclui o streaming de ID.
 - [ ] Containerizar os serviços restantes e versionar dependências/imagens; externalizar configuração e credenciais, sem segredos no código.
-- [ ] Validar leitura/escrita, listagem e autenticação S3 no SeaweedFS, mantendo formatos e contratos portáveis.
+- [x] Publicar e reconciliar dados comerciais Parquet/manifestos no SeaweedFS por perfil/versão/instância, usando API S3; Silver/Gold e portabilidade fora do ambiente atual permanecem pendentes.
 - [ ] Definir volumes, offsets, backups, restauração e retenção; verificar idempotência após falhas.
 - [ ] Implantar Kubernetes local com kind e HPA; dimensionar nós/réplicas à CPU, memória e disco e registrar a topologia efetiva.
 - [ ] Executar ensaios de escalabilidade, latência, interrupção de produtor e recuperação de consumidor/nó/broker.
@@ -95,7 +96,7 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 
 | Operação disponível | Comando | Condição |
 | --- | --- | --- |
-| Construir e subir a Fundação | `make subir` | Docker Compose e `.env` preparados |
+| Construir e subir Fundação e SD | `make subir` | Docker Compose e `.env` preparados |
 | Encerrar preservando volumes | `make parar` | Docker Compose disponível |
 | Reset com exclusão de volumes | `make derrubar` | Exportar previamente dados/evidências necessários |
 | Logs e interfaces configuradas | `make logs`, `make interfaces` | Logs exigem serviços em execução; interfaces apenas lista URLs |
@@ -103,6 +104,9 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 | Gerar dados comerciais | `make gerar-comercial` | Ambiente Python de SD e diretório de saída novo |
 | Treinar e avaliar modelo | `make treinar-comercial` | Dados gerados; avaliação e baseline fazem parte do treinamento |
 | Testes da Fundação / suíte local | `make testar`, `make testar-comercial` | Container da Fundação / ambiente Python de SD |
+| Testes de SD e integração real | `make testar-sd`, `make integrar-sd` | Imagem SD construída; integração exige serviços saudáveis |
+| Demonstração e falhas de SD | `make demo-sd`, `make validar-falhas-sd` | Falhas exigem ambiente Python de SD no host e sessão exclusiva |
+| Publicação comercial no lakehouse | `make publicar-comercial` | Base local gerada e SeaweedFS saudável |
 | Regenerar SVGs | `make diagramas` | D2 0.9+ com TALA |
 
 Evolução dos comandos, sem criar alvos fictícios:
@@ -111,7 +115,8 @@ Evolução dos comandos, sem criar alvos fictícios:
 - [ ] Adicionar execução da otimização após solver e verificações de viabilidade disponíveis.
 - [ ] Adicionar implantação/remoção kind após manifestos, persistência, HPA e recuperação testados.
 - [ ] Adicionar operação de Prometheus/Grafana e novas interfaces após configuração e evidências disponíveis.
-- [ ] Adicionar demonstrações por ID, SD, OS e integração após roteiros reproduzíveis e critérios de aceite atendidos.
+- [x] Disponibilizar demonstração e integração real do Checkpoint 2 de SD, com evidências de latência, equivalência de probabilidades, reentrega, falhas e interfaces.
+- [ ] Adicionar demonstrações de ID, OS e integração final após validação dos respectivos requisitos.
 
 **Critério de inclusão:** alvo executa funcionalidade existente, documenta pré-requisitos, propaga falhas e aparece em `make help`. Validar os comandos do roteiro de cada entrega e guardar resultados junto à documentação do marco.
 
@@ -140,16 +145,21 @@ Evolução dos comandos, sem criar alvos fictícios:
 
 ## SD — Checkpoint 2, 04/12
 
-**Primeira etapa validada:** geração comercial Parquet e configuração v1, histórico causal, Pipeline/ColumnTransformer/OneHotEncoder/LogisticRegression, cortes temporais 70/15/15 com purga, baseline, recortes, calibração, seleção do indicador Key Account e monotonicidade. [Execução e resultados](resultados/aceite-v1.md): 10 mil/500 mil cotações, 27 testes aprovados. Perfil de 5 milhões não executado. A referência da matriz não comprova capacidade industrial e as filiais permanecem sem validação.
+**Validado localmente em 04/12/2026.** [Entrega e reprodução](entregas/checkpoint-2.md), [integração real](entregas/integracao-sd.json), [falhas](entregas/falhas-sd.json) e [guia técnico](estudos/README.md). A evidência comercial anterior permanece em [aceite-v1](resultados/aceite-v1.md), sem retreinamento. O perfil de 5 milhões não foi executado.
 
-- [x] Implementar contrato Python de predição, persistência e versionamento da regressão logística offline; contrato de rede permanece pendente.
-- [ ] Disponibilizar Compose com gateway, serviço de inferência, Kafka e consumidor de lotes.
-- [ ] Expor inferência síncrona pelo gateway.
-- [ ] Implementar submissão e consulta de resultados de lotes assíncronos via Kafka.
+- [x] Implementar contrato Python/HTTP e servir o pipeline experimental com verificação de integridade/metadados/dependências.
+- [x] Disponibilizar Compose com gateway FastAPI, inferência independente, Kafka/KRaft e consumidor de lotes.
+- [x] Expor inferência síncrona, Swagger local, health checks, validação de fábrica/atributos e tratamento de timeout/indisponibilidade.
+- [x] Implementar submissão/consulta de lotes e persistir estados/resultados no MongoDB, com correlação e outbox.
+- [x] Validar reentrega real Kafka sem duplicação lógica e confirmação posterior à persistência.
+- [x] Medir latência síncrona e tempo do lote, equivalência de probabilidades e retomada de inferência/consumidor/Kafka/MongoDB.
+- [x] Preservar interfaces da Fundação e acrescentar Kafka UI; validar resposta HTTP das interfaces administrativas.
+- [x] Publicar os Parquets comerciais de 10 mil/500 mil cotações com manifesto, versão e instâncias independentes no SeaweedFS.
+- [x] Disponibilizar comandos Make, guia progressivo e documentação específica com evidências reais.
 
-**Dependências:** dados de treinamento e variável de aceite definidos, modelo disponível, esquema de mensagens e identificadores de requisição/lote acordados. A infraestrutura Compose da Fundação pode servir de base, mas ainda não contém os serviços de SD.
+**Dependências atendidas:** pipeline experimental versionado, contrato comercial, MongoDB, Kafka e serviço de inferência. **Limites:** broker único, um host, dados sintéticos, sem alta disponibilidade física; a expansão industrial não está validada. A tag `checkpoint-2` identifica o commit desta entrega após validação; publicação depende do acesso ao GitHub. Não modifica `entrega-1`.
 
-**Critérios de validação:** iniciar a composição; obter probabilidade no intervalo `[0, 1]` para entrada válida; rejeitar entrada inválida; submeter lote e correlacionar entradas e resultados; demonstrar tratamento de reentrega de mensagens e registrar latência síncrona e tempo de processamento do lote.
+**Critérios de validação:** executar `make testar`, `make testar-sd`, `make integrar-sd`, `make demo-sd` e o roteiro separado de falhas, guardando JSONs e configuração utilizada. Requisitos de Kubernetes/HPA, segurança ampliada e observabilidade da entrega final permanecem desmarcados.
 
 ## ID — Entrega 2, 08/12
 

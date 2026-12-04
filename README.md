@@ -12,20 +12,20 @@ O repositório integra três disciplinas em torno de um problema de precificaç�
 - **Sistemas Distribuídos (SD):** expõe uma regressão logística para estimar a probabilidade de aceite das cotações.
 - **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual por fábrica e recurso.
 
-Hoje o repositório implementa a **Fundação de ID**: telemetria IoT simulada de 3 máquinas (4 sensores por máquina), catálogo operacional e ingestão na Bronze do lakehouse (`Bronze -> Silver -> Gold`). Também já há geração comercial sintética e regressão logística de aceite treinada e avaliada offline em SD. A integração por gateway/Kafka e as demais etapas seguem pendentes — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
+Hoje o repositório implementa a **Fundação de ID**: telemetria IoT simulada de 3 máquinas (4 sensores por máquina), catálogo operacional e ingestão na Bronze do lakehouse (`Bronze -> Silver -> Gold`). SD já reúne geração comercial sintética, regressão logística validada, gateway FastAPI, inferência síncrona e lotes assíncronos via Kafka, com estados e resultados no MongoDB. As demais etapas seguem pendentes — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
 
 A expansão física das unidades ainda é planejada. O cenário comercial já pode ser gerado offline, com desenvolvimento e experimental executados; o perfil de 5 milhões ainda não foi executado. Os três SKUs e as três máquinas originais serão preservados, e o parque industrial crescerá de forma parametrizável, com diferenças de produtividade, eficiência, tarifas e custos. Isso não muda o escopo da Fundação já entregue.
 
 ## Arquitetura Integrada
 
-![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. A expansão fabril permanece planejada; geração e predição comercial offline estão implementadas. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
+![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. A expansão fabril permanece planejada; geração comercial, gateway, inferência e lotes Kafka estão implementados. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
 
 Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para gerar o SVG de novo, instale o [D2 0.9+](https://d2lang.com/releases/0.9.0/) (com TALA) e rode `make diagramas` (se o binário estiver fora do `PATH`, use `make diagramas D2=/caminho/para/d2`).
 
 A cada nova entrega, atualize o `.d2`, gere o SVG novamente e ajuste o [roadmap](docs/roadmap.md) no mesmo commit. O diagrama traz a visão conceitual; o detalhamento fica na documentação de cada disciplina.
 
 - **Legenda:** verde com borda contínua = implementado; neutro tracejado = pendente. Setas contínuas indicam fluxos ativos; tracejadas, integrações previstas.
-- **Execução atual:** o Compose sobe só a Fundação de ID (os serviços de rede de SD ainda estão pendentes).
+- **Execução atual:** o Compose sobe a Fundação de ID e os serviços do Checkpoint 2 de SD, preservando os volumes na parada normal.
 - **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo e a capacidade residual da fábrica de atendimento vindos de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
 
 ## Modelo de Aceite Comercial (SD)
@@ -34,13 +34,17 @@ A primeira etapa do Checkpoint 2 já gera clientes e cotações sintéticas em P
 
 No teste experimental, o modelo obteve log loss de **0,633460**, Brier de **0,221715** e ROC-AUC de **0,689341**, com zero violações da relação inversa ao preço na verificação realizada. O indicador Key Account foi avaliado, mas não foi incluído no artefato experimental pelo critério da validação. Esses resultados são sintéticos; não validam capacidade das filiais nem desempenho comercial real.
 
-Código: [comercial](comercial/). Configuração: [comercial-v1.json](configs/comercial-v1.json). Pipeline: [aceite-v1](modelos/aceite-v1/). Os [comandos de reprodução e resultados](docs/resultados/aceite-v1.md) detalham a instalação das dependências, os 27 testes aprovados, a calibração e as limitações. Com o ambiente preparado, use `make gerar-comercial`, `make treinar-comercial` e `make testar-comercial`, informando `PYTHON_COMERCIAL` se necessário. A predição está disponível como função Python, ainda sem gateway, API ou Kafka.
+Código: [comercial](comercial/). Configuração: [comercial-v1.json](configs/comercial-v1.json). Pipeline: [aceite-v1](modelos/aceite-v1/). Os [comandos de reprodução e resultados](docs/resultados/aceite-v1.md) detalham a instalação das dependências, os 27 testes aprovados, a calibração e as limitações. Com o ambiente preparado, use `make gerar-comercial`, `make treinar-comercial` e `make testar-comercial`, informando `PYTHON_COMERCIAL` se necessário. O mesmo pipeline é servido por FastAPI, sem retreinamento, e acessado pelo gateway nos fluxos síncrono e assíncrono.
+
+O [Checkpoint 2 de SD](docs/entregas/checkpoint-2.md) reúne contrato HTTP, lotes persistidos, reentrega sem duplicação lógica, testes reais de indisponibilidade e métricas. Use `make testar-sd`, `make integrar-sd` e `make demo-sd`. O Swagger fica em `http://localhost:8080/docs` e a Kafka UI em `http://localhost:8082`. As bases comerciais de desenvolvimento e experimental já foram publicadas no SeaweedFS, com manifesto, hashes e instâncias independentes.
+
+O [guia técnico progressivo](docs/estudos/README.md) explica as tecnologias implementadas, o código, os roteiros práticos e as perguntas para apresentação. Spark, Airflow, Kubernetes, otimização e interface final de precificação continuam nas próximas etapas.
 
 ## Implantação e Portabilidade
 
 A proposta é ter produtores IoT independentes na matriz e nas duas filiais, comunicando-se por Kafka com o processamento analítico e a precificação centralizados. Essa separação é lógica; não exige uma máquina física por fábrica. O desenvolvimento segue local, com Compose e kind multinó quando os recursos permitirem.
 
-A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação e o modelo offline já existem; os demais componentes continuam pendentes.
+A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação, o modelo, gateway, inferência, Kafka e consumidor de lotes já existem; Spark, Airflow, kind, observabilidade e interface final continuam pendentes.
 
 O Makefile centraliza a operação, e o GitHub mantém o versionamento. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
 
@@ -48,7 +52,7 @@ O Makefile centraliza a operação, e o GitHub mantém o versionamento. Não hav
 
 Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) consolida a execução local, a persistência e a portabilidade. O nome histórico do arquivo foi preservado; a estratégia AWS foi substituída.
 
-Use `make help` para consultar os comandos disponíveis. Novos alvos de pipelines, otimização, kind, observabilidade e demonstrações por disciplina serão incorporados conforme cada componente for implementado e validado; ainda não estão disponíveis.
+Use `make help` para consultar os comandos disponíveis. Os alvos de SD já cobrem testes, demonstração, falhas e publicação comercial; comandos de Spark/Airflow, otimização, kind e observabilidade serão incorporados conforme validação.
 
 ## Entregas e Documentação
 
@@ -56,7 +60,7 @@ Use `make help` para consultar os comandos disponíveis. Novos alvos de pipeline
 | :--- | :--- | :--- | :--- |
 | 21/11/2026 | SD | Checkpoint 1 | Entregue (conforme cronograma) |
 | 24/11/2026 | ID | Entrega 1 — Fundação | Entregue |
-| 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Parcial: gerador/modelo offline validados; gateway/Kafka pendentes |
+| 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | [Validado localmente](docs/entregas/checkpoint-2.md) |
 | 06/12/2026 | OS | Trabalho final e artigo científico | Pendente |
 | 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | Pendente |
 | 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
@@ -66,6 +70,8 @@ O prazo interno pretendido é **06/12/2026 (domingo)** para concluir a versão f
 
 Documentação do projeto:
 
+- [Checkpoint 2 de SD: reprodução, demonstração e evidências](docs/entregas/checkpoint-2.md)
+- [Guia técnico progressivo](docs/estudos/README.md)
 - [Geração comercial e modelo de aceite: execução e resultados](docs/resultados/aceite-v1.md)
 - [Modelagem matemática e metodologia experimental](docs/modelagem-e-metodologia.md)
 - [Roadmap (checklists, dependências e critérios de validação)](docs/roadmap.md)
@@ -124,6 +130,8 @@ Fonte: [fundacao.d2](docs/diagramas/fundacao.d2) (`make diagramas` atualiza os d
 
 Consulte `make interfaces`. Com os containers em execução (`make subir`), acesse:
 
+* **Gateway / Swagger UI:** http://localhost:8080/docs
+* **Kafka UI:** http://localhost:8082
 * **SeaweedFS Filer UI (buckets e arquivos Parquet):** http://localhost:8888
 * **SeaweedFS Master UI (cluster e volumes):** http://localhost:9333
 * **Mongo Express (coleções `maquinas` e `custos_sku`):** http://localhost:8081

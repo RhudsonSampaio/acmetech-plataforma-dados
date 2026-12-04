@@ -1,9 +1,12 @@
-# Runbook Operacional — Fundação AcmeTech (Entrega 1)
+# Runbook Operacional — Fundação e Checkpoint 2 de SD
 
 ## 1. Pré-requisitos
 * Docker e Docker Compose v2 instalados (com acesso ao daemon sem `sudo` via grupo `docker`).
 * `make` instalado.
 * Portas livres na máquina local:
+  * `8080` — gateway/Swagger de SD
+  * `8082` — Kafka UI
+  * `19092` — Kafka para clientes do host
   * `27017` — MongoDB
   * `8081` — Mongo Express (interface web do MongoDB)
   * `8333` — API S3 do SeaweedFS
@@ -17,7 +20,7 @@ Use `make help` para consultar os comandos disponíveis e `make interfaces` para
    ```bash
    cp -n .env.example .env
    ```
-2. Construir a imagem de pipelines e subir MongoDB, SeaweedFS, Mongo Express e a ingestão inicial:
+2. Construir as imagens e subir MongoDB, SeaweedFS, Mongo Express, ingestão inicial e os serviços de SD:
    ```bash
    make subir
    ```
@@ -63,7 +66,7 @@ Use `make help` para consultar os comandos disponíveis e `make interfaces` para
   ```bash
   make parar
   ```
-* **Encerrar e apagar todos os volumes locais (`dados_mongo` e `dados_seaweedfs`):**
+* **Encerrar e apagar todos os volumes locais (`dados_mongo`, `dados_seaweedfs` e `dados_kafka`):**
   ```bash
   make derrubar
   ```
@@ -72,3 +75,21 @@ Use `make help` para consultar os comandos disponíveis e `make interfaces` para
 * **`permission denied` em `/var/run/docker.sock`:** adicione seu usuário ao grupo `docker` (`sudo usermod -aG docker "$USER"`) e recarregue a sessão com `newgrp docker` ou abrindo um novo terminal.
 * **`acmetech-seaweedfs is unhealthy`:** consulte `docker logs acmetech-seaweedfs` e verifique se as portas `8333`, `8888` e `9333` estão livres no host.
 * **Erro de autenticação S3:** confirme que `CHAVE_ACESSO_S3` e `CHAVE_SECRETA_S3` no `.env` correspondem às credenciais configuradas em `infra/seaweedfs/s3.json`.
+
+## 6. Checkpoint 2 — operação de SD
+
+`make subir` combina `docker-compose.yml` e `docker-compose.sd.yml`. Aguarde `http://localhost:8080/health/ready` retornar 200; processos iniciais (`ingestao` e `kafka-init`) podem terminar com código zero. Consulte `make logs SERVICO_LOG=gateway`, `inferencia`, `consumidor` ou `kafka` para diagnosticar dependências. Não use `--remove-orphans` para apagar componentes de SD ao operar a Fundação.
+
+- Gateway/Swagger: http://localhost:8080/docs; OpenAPI: http://localhost:8080/openapi.json. Assets servidos localmente.
+- Kafka UI: http://localhost:8082. Broker para clientes do host: `localhost:19092`; nos containers: `kafka:9092`.
+- `make testar-sd`: todos os testes na imagem SD, incluindo a Fundação e a etapa comercial anterior.
+- `make integrar-sd`: HTTP, MongoDB e Kafka reais, reentrega e interfaces. Exige serviços saudáveis.
+- `make demo-sd`: inferência síncrona, lote, equivalência de probabilidades e métricas locais.
+- `make publicar-comercial PERFIL_COMERCIAL=desenvolvimento` ou `experimental`: publica base existente em `artefatos/comercial/<perfil>` no SeaweedFS, sem treinamento ou geração adicional.
+- `make validar-falhas-sd PYTHON_SD=.venv-sd/bin/python`: roteiro de parada/retomada pelo host com dependências de `sd/requirements-lock.txt`; use sessão exclusiva. Restaura serviços sem excluir volumes.
+
+Use o Swagger para `POST /v1/inferencias`, `POST /v1/lotes`, `GET /v1/lotes/{lote_id}` e reprocessamento de lotes falhos. Repetir o UUID de lote exige o mesmo conteúdo. Com Kafka indisponível, a outbox persistida aguarda publicação; com MongoDB indisponível, novas submissões retornam 503. O fluxo síncrono depende da inferência, não do MongoDB/Kafka. Readiness agregada pode retornar 503 sem impedir operações que não usam a dependência falha.
+
+Se uma API retornar 503, consulte health/logs da dependência. Timeout retorna 504; não tratar erro de infraestrutura como recusa comercial. Modelo adulterado ou bibliotecas incompatíveis impedem readiness da inferência. Não retreine para resolver uma falha de rede: confira imagem, configuração e artefato versionado.
+
+[Entrega específica](entregas/checkpoint-2.md), [evidências de integração](entregas/integracao-sd.json) e [guia de estudos](estudos/README.md) detalham contratos, comandos, estados, limitações e preparação para apresentação.

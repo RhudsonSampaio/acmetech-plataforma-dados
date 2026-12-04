@@ -9,10 +9,10 @@ Disponibilizar uma regressão logística para estimar a probabilidade de aceite 
 | Marco | Escopo | Situação |
 | --- | --- | --- |
 | 21/11/2026 — Checkpoint 1 | Marco acadêmico inicial | Entregue conforme cronograma informado; artefatos não identificados no repositório |
-| 04/12/2026 — Checkpoint 2 | Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Parcial: gerador e modelo offline validados; integração pendente |
+| 04/12/2026 — Checkpoint 2 | Compose, gateway, inferência síncrona e lote assíncrono via Kafka | [Validado localmente](../entregas/checkpoint-2.md) |
 | 14/12/2026 — Entrega final | Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
 
-Definir contratos de inferência, identificar requisições e lotes, versionar o modelo e permitir consulta ou recuperação dos resultados assíncronos. O desfecho será o aceite binário da cotação; preço relativo, quantidade, SKU, segmento e histórico anterior são atributos candidatos. A configuração v1 e o pipeline offline estão implementados; contratos de rede, parâmetros industriais definitivos e integração permanecem pendentes.
+Definir contratos de inferência, identificar requisições e lotes, versionar o modelo e permitir consulta ou recuperação dos resultados assíncronos. O desfecho será o aceite binário da cotação; preço relativo, quantidade, SKU, segmento e histórico anterior são atributos candidatos. A configuração v1 e o pipeline offline estão implementados; contratos de rede e lotes comerciais estão validados no Checkpoint 2; parâmetros industriais definitivos e integração com OS permanecem pendentes.
 
 ## Cenário comercial ampliado — planejado
 
@@ -20,7 +20,7 @@ A precificação será centralizada para matriz, Filial 01 e Filial 02. O servi�
 
 Os perfis de 10 mil, 500 mil e 5 milhões de cotações servirão a desenvolvimento, experimentação e escalabilidade. Medir tempo, vazão e consumo de recursos separadamente da plausibilidade industrial; lotes reproduzidos para carga não representam vendas adicionais. Avaliar calibração e discriminação por segmento e Key Account, preservando cortes temporais e histórico anterior à cotação.
 
-O gerador comercial ampliado foi implementado com Parquet e configuração reproduzível; os perfis de 10 mil e 500 mil foram executados. O de 5 milhões está configurado, sem execução. Os contratos de rede e a expansão industrial continuam pendentes. A expansão não modifica retroativamente o Checkpoint 1 ou os demais marcos acadêmicos.
+O gerador comercial ampliado foi implementado com Parquet e configuração reproduzível; os perfis de 10 mil e 500 mil foram executados. O de 5 milhões está configurado, sem execução. O contrato HTTP, o tópico comercial e o consumidor estão implementados; expansão industrial e telemetria Kafka continuam pendentes. A expansão não modifica retroativamente o Checkpoint 1 ou os demais marcos acadêmicos.
 
 ## Conceitos teóricos
 
@@ -39,32 +39,38 @@ Executar a plataforma integralmente local: Compose para os serviços e Kubernete
 
 Preservar o Checkpoint 2 de 04/12 e a entrega final de 14/12. A meta interna é concluir a versão final integrada em 06/12/2026, incluindo requisitos tecnológicos e científicos. Planejar ensaios de vazão/latência, parada de produtor, reinício de consumidor e falhas de pod/nó/broker. Reportar lag, perdas, duplicatas, persistência e recuperação; nós kind no mesmo host e broker único não comprovam alta disponibilidade física. Prometheus e Grafana deverão sustentar a observabilidade, junto a logs e rastros.
 
-Containerizar/versionar serviços, externalizar configurações/credenciais e definir volumes e restauração. A validação final inclui armazenamento, pipelines, inferência, otimização e interface de precificação via localhost. Centralizar comandos no Makefile e ampliar `make help` conforme implementações validadas; alvos kind e demonstrações ainda não existem. Preservar etapas intermediárias com tags, documentação, testes e evidências. Após domingo, priorizar submissões, apresentações, estudos e correções, mantendo pendências explícitas.
+Containerizar/versionar serviços, externalizar configurações/credenciais e definir volumes e restauração. A validação final inclui armazenamento, pipelines, inferência, otimização e interface de precificação via localhost. Centralizar comandos no Makefile e ampliar `make help` conforme implementações validadas; alvos kind ainda não existem; `make demo-sd` e `make integrar-sd` demonstram este checkpoint. Preservar etapas intermediárias com tags, documentação, testes e evidências. Após domingo, priorizar submissões, apresentações, estudos e correções, mantendo pendências explícitas.
 
 ## Implementação existente
 
-O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID e foi preservado. O novo modelo está disponível fora do Compose como pipeline Python offline; gateway, Kafka e consumidor de lotes continuam pendentes.
+O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID e foi preservado. O Compose adicional de SD executa gateway, inferência, consumidor, Kafka/KRaft e Kafka UI. O pipeline offline também continua disponível, sem retreinamento.
 
-Não foram identificados serviços de inferência, manifestos Kubernetes, configuração de HPA ou mecanismos de observabilidade distribuída. As interfaces Mongo Express e SeaweedFS permitem inspeção local, sem substituir a observabilidade prevista para SD.
+Gateway e inferência são serviços independentes com health checks; manifestos Kubernetes, HPA e observabilidade distribuída continuam pendentes. As interfaces Mongo Express e SeaweedFS permitem inspeção local, sem substituir a observabilidade prevista para SD.
 
 ### Primeira etapa do Checkpoint 2 — validada offline
 
 - Gerador em [comercial/gerar.py](../../comercial/gerar.py), com 5.000 clientes, cinco segmentos, 36 meses, elegibilidade fabril e hipóteses versionadas; sem alterar o catálogo original.
 - Histórico temporal auditável em [historico.py](../../comercial/historico.py), com desfechos estritamente anteriores e instâncias isoladas.
 - Pipeline/contrato em [modelo.py](../../comercial/modelo.py) e treinamento em [treinar.py](../../comercial/treinar.py): separação temporal com purga, preprocessing somente no treino, comparação com baseline, Key Account avaliado na validação, calibração e monotonicidade.
-- [Artefato experimental](../../modelos/aceite-v1/) versionado e bases grandes ignoradas pelo Git. Predição disponível como função Python; não há endpoint HTTP.
+- [Artefato experimental](../../modelos/aceite-v1/) versionado e bases grandes ignoradas pelo Git. Predição disponível como função Python e, no checkpoint integrado, serviço HTTP independente.
 - Perfis de desenvolvimento/experimental executados e 27 testes aprovados, incluindo a Fundação. [Comandos, parâmetros, resultados e limitações](../resultados/aceite-v1.md).
 
-No teste experimental, log loss 0,633460, Brier 0,221715 e ROC-AUC 0,689341, contra 0,691176/0,249013/0,500000 do baseline. O modelo foi selecionado sem o indicador Key Account; histórico anterior continua presente. Não houve violações da monotonicidade verificada. Resultados sintéticos não comprovam desempenho comercial real nem conclusão do gateway/Kafka.
+No teste experimental, log loss 0,633460, Brier 0,221715 e ROC-AUC 0,689341, contra 0,691176/0,249013/0,500000 do baseline. O modelo foi selecionado sem o indicador Key Account; histórico anterior continua presente. Não houve violações da monotonicidade verificada. Essas métricas sintéticas não comprovam desempenho comercial real; a validação de gateway/Kafka está registrada separadamente no Checkpoint 2.
+
+### Checkpoint 2 — integração validada
+
+[Entrega](../entregas/checkpoint-2.md): inferência e gateway FastAPI independentes, Swagger local, Kafka 3.9.0 em KRaft, consumidor e Kafka UI. Lotes usam outbox MongoDB, identificação por UUID/hash, posse com token, persistência antes do commit, deduplicação e quarentena. O contrato recebe preços candidato/referência e fábrica previamente atribuída; não escolhe a unidade nem otimiza preço.
+
+`make testar-sd` executa todos os testes; `make integrar-sd` compara fluxos, verifica offsets e interfaces; `make demo-sd` mede latência/lote. O roteiro separado de falhas interrompe e restaura serviços sem apagar volumes. Bases comerciais estão publicadas no SeaweedFS por versão, perfil e instância. O [guia de estudos](../estudos/README.md) explica teoria oficial, arquivos, exercícios e perguntas. Broker único não demonstra alta disponibilidade; tópicos industriais, Kubernetes/HPA e Prometheus/Grafana permanecem futuros.
 
 ## Próximas etapas
 
 1. Ampliar validação dos cenários comerciais e industriais, preservando os testes de reprodução e ausência de vazamento do pipeline offline já implementado.
 2. Acompanhar calibração e sensibilidade ao preço em novas versões, mantendo seleção por validação e teste reservado; avaliar generalização além dos clientes e hipóteses atuais.
-3. Especificar contrato com cotação, cliente/segmento/Key Account, fábrica de atendimento fixa, preço candidato, contexto, probabilidade em `[0, 1]`, versão do modelo e identificação da requisição.
-4. Implementar gateway e inferência síncrona, incluindo validação de entradas e tratamento de indisponibilidade.
-5. Implementar Kafka e processamento assíncrono de lotes com correlação de resultados, controle de reentrega e tratamento de falhas.
-6. Disponibilizar Compose dos serviços de SD e demonstrar ambos os fluxos no Checkpoint 2.
+3. Evoluir o contrato HTTP validado para integração com OS, preservando fábrica fixa, preço/contexto e versão do modelo.
+4. Ampliar proteção e limites operacionais do gateway/inferência já implementados, conforme requisitos da entrega final.
+5. Ampliar experimentos Kafka, retenção/recuperação e dimensionamento; definir tópicos industriais próprios sem misturar contratos.
+6. Preservar o Checkpoint 2 validado, seus comandos Make, testes, evidências e tag, sem alterar os marcos anteriores.
 7. Implantar em Kubernetes, configurar HPA e validar comportamento sob carga e falhas.
 8. Incorporar segurança e observabilidade; definir e medir metas de latência, vazão e disponibilidade.
 9. Integrar a inferência com OS para avaliação de preços candidatos; acordar limites de chamadas e estratégia de uso em experimentos.

@@ -1,0 +1,24 @@
+{
+  "inferencia": {
+    "http_indisponivel": 503,
+    "lote_id": "552a4e14-6cc5-457d-950e-84dc7ea187b2",
+    "tentativas": 2,
+    "recuperacao_ms": 1884.7416659991723
+  },
+  "consumidor": {
+    "estado_antes_retomada": "na_fila",
+    "lote_id": "7d73e76f-09a0-4fb9-9789-a85ecf7a1047",
+    "status_final": "concluido"
+  },
+  "kafka": {
+    "outbox_persistida": true,
+    "lote_id": "c08d9904-22ea-4f5c-a0fb-033a5c10c3ef",
+    "status_final": "concluido",
+    "inferencia_sincrona_sem_kafka_http": 200
+  },
+  "mongodb": {
+    "submissao_indisponivel_http": 503,
+    "resultado_preservado": true,
+    "inferencia_sincrona_sem_mongo_http": 200
+  }
+}

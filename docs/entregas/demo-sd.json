@@ -1,0 +1,17 @@
+{
+  "modelo_id": "aceite-1.0.0-3e8331132154",
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "lote_id": "fb225c9c-4b2d-4810-bfb2-3624fe0b3390",
+  "cotacoes_lote": 20,
+  "requisicoes_sincronas": 20,
+  "latencia_sincrona_ms": {
+    "mediana": 11.170816002049833,
+    "p95": 57.72899564981344,
+    "p99": 58.35054873183253
+  },
+  "lote_ponta_a_ponta_ms": 811.4560159992834,
+  "tempo_trabalhador_antes_persistencia_ms": 8.5268780021579,
+  "comparacoes_consistencia": 20,
+  "diferenca_maxima_probabilidades": 5.551115123125783e-17,
+  "entrada_invalida_http": 422
+}
