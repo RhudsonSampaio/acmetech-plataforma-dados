@@ -2,17 +2,23 @@
 
 A AcmeTech é uma indústria B2B fictícia de insumos químicos e poliméricos usada como cenário deste projeto. A operação trabalha com três linhas fornecidas para processos produtivos de outras indústrias: resina base (`SKU-100`), composto polimérico (`SKU-200`) e solvente técnico (`SKU-300`). Entre suas aplicações fictícias, esses insumos podem integrar engenhocas destinadas à captura de aves de pernas ligeiras, cuja eficácia permanece sujeita a validação experimental.
 
+O cenário em expansão prevê três unidades fabris: a matriz atende resinas, polímeros e solventes; a Filial 01, resinas e polímeros; e a Filial 02, polímeros e solventes. A precificação fica centralizada, com a fábrica de atendimento definida antes da otimização. O preço segue como decisão; a escolha da fábrica não entra no solver nesta versão.
+
+Na estrutura comercial proposta, a ACME Corporation é o principal cliente (Key Account), com participação de aproximadamente 20% no faturamento como hipótese experimental. O gerador deverá trabalhar com 5.000 clientes, cinco segmentos e 36 meses de histórico: 10 mil cotações para desenvolvimento, 500 mil para experimentação e 5 milhões para testes de escalabilidade. Esses volumes medem também a carga computacional; quantidades, compras e aceites precisam ser calibrados à capacidade de cada unidade, sem transformar repetições de teste em demanda industrial.
+
 O repositório integra três disciplinas em torno de um problema de precificação B2B:
 
 - **Integração de Dados (ID):** estima o custo dos produtos a partir da telemetria de chão de fábrica e do cadastro operacional.
 - **Sistemas Distribuídos (SD):** expõe uma regressão logística para estimar a probabilidade de aceite das cotações.
-- **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual.
+- **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual por fábrica e recurso.
 
 Hoje o repositório implementa a **Fundação de ID**: telemetria IoT simulada de 3 máquinas (4 sensores por máquina), catálogo operacional e ingestão na Bronze do lakehouse (`Bronze -> Silver -> Gold`). O restante entra nas próximas etapas — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
 
+A expansão das unidades e do cenário comercial ainda é planejada. Os três SKUs e as três máquinas originais serão preservados, e o parque industrial crescerá de forma parametrizável, com diferenças de produtividade, eficiência, tarifas e custos. Isso não muda o escopo da Fundação já entregue.
+
 ## Arquitetura Integrada
 
-![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
+![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. A expansão fabril e comercial permanece planejada. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
 
 Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para gerar o SVG de novo, instale o [D2 0.9+](https://d2lang.com/releases/0.9.0/) (com TALA) e rode `make diagramas` (se o binário estiver fora do `PATH`, use `make diagramas D2=/caminho/para/d2`).
 
@@ -20,7 +26,7 @@ A cada nova entrega, atualize o `.d2`, gere o SVG novamente e ajuste o [roadmap]
 
 - **Legenda:** verde com borda contínua = implementado; neutro tracejado = pendente. Setas contínuas indicam fluxos ativos; tracejadas, integrações previstas.
 - **Execução atual:** o Compose sobe só a Fundação de ID (os serviços de SD ainda estão pendentes).
-- **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo vindo de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
+- **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo e a capacidade residual da fábrica de atendimento vindos de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
 
 ## Entregas e Documentação
 

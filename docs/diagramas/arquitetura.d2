@@ -20,7 +20,7 @@ classes: {
       bold: true
     }
     width: 456
-    height: 408
+    height: 518
   }
   pendente: {
     width: 336
@@ -80,7 +80,7 @@ id: Integração de Dados II {
     stroke: "#6E9BCA"
     font-color: "#245383"
   }
-  fontes: Catálogo e telemetria {
+  fontes: "Catálogo e telemetria\nFundação · 3 máquinas" {
     class: implementado
     top: 0
     left: 0
@@ -90,13 +90,19 @@ id: Integração de Dados II {
     top: 110
     left: 0
   }
-  custo: "Silver e Gold\nEstimativa de custo" {
+  custo: "Silver e Gold\nCustos e capacidade" {
+    class: pendente
+    top: 330
+    left: 0
+  }
+  expansao: "Dados da matriz e duas filiais\nExpansão parametrizável" {
     class: pendente
     top: 220
     left: 0
   }
   fontes -> bronze: {class: fluxo}
-  bronze -> custo: {class: previsto}
+  bronze -> expansao: {class: previsto}
+  expansao -> custo: {class: previsto}
 }
 
 sd: Sistemas Distribuídos {
@@ -110,26 +116,32 @@ sd: Sistemas Distribuídos {
   }
   gateway: "Gateway\nSíncrono e lote via Kafka" {
     class: pendente
-    top: 0
+    top: 110
     left: 0
   }
   inferencia: Regressão logística {
     class: pendente
-    top: 110
+    top: 220
     left: 0
   }
   aceite: Probabilidade de aceite {
     class: pendente
-    top: 220
+    top: 330
     left: 0
   }
+  comercial: "Clientes e histórico sintético\nGerador parametrizável" {
+    class: pendente
+    top: 0
+    left: 0
+  }
+  comercial -> gateway: {class: previsto}
   gateway -> inferencia: {class: previsto}
   inferencia -> aceite: {class: previsto}
 }
 
 os: Otimização de Sistemas {
   class: bloco
-  top: 528
+  top: 638
   left: 276
   height: 298
   style: {
@@ -137,12 +149,12 @@ os: Otimização de Sistemas {
     stroke: "#C69A4C"
     font-color: "#845F21"
   }
-  entradas: "Custo e probabilidade\nde aceite" {
+  entradas: "Custo, capacidade e aceite\nFábrica de atendimento fixa" {
     class: pendente
     top: 0
     left: 0
   }
-  preco: "Margem esperada máxima\nRestrições de preço" {
+  preco: "Precificação centralizada\nPreço como decisão" {
     class: pendente
     top: 110
     left: 0

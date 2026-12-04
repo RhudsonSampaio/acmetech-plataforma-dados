@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Consolidar telemetria industrial, catálogo operacional e custos diretos para produzir uma estimativa de custo por SKU. As estimativas de custo e capacidade residual alimentarão a precificação conjunta de uma carteira de cotações, com rastreabilidade da origem e do período dos dados. A fundamentação está em [Modelagem e metodologia experimental](../modelagem-e-metodologia.md).
+Consolidar telemetria industrial, catálogo operacional e custos diretos para produzir uma estimativa de custo por SKU, unidade fabril e recurso produtivo. As estimativas de custo e capacidade residual alimentarão a precificação conjunta de uma carteira de cotações, com rastreabilidade da origem e do período dos dados. A fundamentação está em [Modelagem e metodologia experimental](../modelagem-e-metodologia.md).
 
 ## Requisitos e entregas
 
@@ -13,6 +13,14 @@ Consolidar telemetria industrial, catálogo operacional e custos diretos para pr
 | 17/12/2026 — Entrega 3 | Streaming, alertas, API externa e qualidade | Pendente |
 
 Preservar os dados brutos, aplicar regras de qualidade nas transformações, associar medições aos metadados operacionais e publicar custos com unidades e período de referência definidos. A API externa e a fonte de streaming ainda precisam ser especificadas.
+
+## Expansão industrial e comercial planejada
+
+A matriz atenderá resinas, polímeros e solventes; a Filial 01, resinas e polímeros; e a Filial 02, polímeros e solventes. Preservar os três SKUs e M-01/M-02/M-03; sua associação conceitual à matriz e a criação parametrizável de novos recursos ainda não estão implementadas. Produtividade, eficiência, tarifa, custos e capacidade deverão ser identificados por fábrica/recurso, com elegibilidade e roteiros fixos por SKU.
+
+A geração proposta cobre 5.000 clientes, cinco segmentos e 36 meses, com perfis de 10 mil, 500 mil e 5 milhões de cotações. A ACME Corporation integra a base como Key Account; participação próxima de 20% do faturamento é hipótese experimental, sem ajuste obrigatório dos resultados. Calibrar frequências, quantidades e aceites com o parque industrial, separando réplicas de carga computacional da demanda econômica.
+
+Essa evolução não altera o escopo da Entrega 1, os dados cadastrados ou as datas acadêmicas. O diagrama da Fundação continua documentando as três máquinas e a ingestão existentes.
 
 ## Conceitos teóricos
 
@@ -41,8 +49,10 @@ O catálogo contém parâmetros de custo; a estimativa consolidada ainda não fo
 4. Implementar Gold com CPV e custo incremental separados, apropriação de CIF por capacidade normal e exposição cambial dos insumos; validar uma amostra contra cálculo manual.
 5. Criar DAGs Airflow e dashboard, verificando reexecução e consistência com Gold.
 6. Implementar streaming, alertas, API externa e verificações automatizadas de qualidade.
-7. Publicar para OS contrato de custo e capacidade com SKU/máquina, unidade monetária, horizonte, versão e qualidade; estimar capacidade efetiva por produtividade, horas e eficiência e descontar a demanda regular prevista.
+7. Publicar para OS contrato de custo e capacidade com SKU/fábrica/recurso, unidade monetária, horizonte, versão e qualidade; estimar capacidade efetiva por produtividade, horas e eficiência e descontar a demanda regular prevista.
 8. Implementar fonte externa simulada de demanda regular, excluindo a carteira em otimização para evitar dupla contagem; tratar déficits explicitamente. Não se exige forecasting próprio; XGBoost permanece opcional.
-9. Implementar geração sintética reproduzível dos dados adicionais, com sementes e premissas registradas, preservando os três SKUs e máquinas.
+9. Implementar geração sintética reproduzível nos três perfis propostos, com sementes, instâncias e premissas registradas; preservar os três SKUs e máquinas e parametrizar a expansão.
+10. Apurar CPV e custo incremental por SKU/fábrica, com parcelas por recurso e rateio normal; converter carga regular e da carteira para horas quando produtos heterogêneos compartilharem recursos.
+11. Validar fábrica de atendimento e roteiro previamente definidos para cada cotação; não transferir automaticamente demanda para outra unidade diante de déficit.
 
 Dependências e critérios de aceite detalhados no [roadmap](../roadmap.md).

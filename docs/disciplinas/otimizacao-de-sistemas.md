@@ -12,21 +12,28 @@ A modelagem deve explicitar variáveis de decisão, unidades, função objetivo,
 
 ## Conceitos teóricos
 
-A formulação preliminar passa de uma cotação isolada para preços simultâneos de uma carteira de quantidades fixas:
+A formulação mantém preços simultâneos como únicas variáveis de decisão, com fábrica de atendimento $f_i$ e roteiro de cada cotação definidos previamente:
 
 $$
-\max_{\mathbf p}\sum_{i=1}^{n}q_i(p_i-c_i)\widehat P_i(p_i,x_i),
-\qquad
-\sum_{i\in I_m}q_i\widehat P_i(p_i,x_i)\leq C_{residual,m},\quad\forall m.
+\max_{\mathbf p}\sum_{i=1}^{n}q_i(p_i-c_{s_i,f_i})\widehat P_i(p_i,x_i),
 $$
 
-$c_i$ é o custo incremental relevante, distinto do CPV contábil. $I_m$ agrupa as cotações de uma mesma máquina; capacidade e demanda devem usar a mesma unidade e horizonte. A restrição é em expectativa e não garante atendimento em todas as realizações de aceite. Déficits e carteiras inviáveis devem ser reportados explicitamente.
+$$
+\sum_{i\in I_{f,m}}\tau_{i,f,m}q_i\widehat P_i(p_i,x_i)
+\leq B_{residual,f,m},\quad\forall f,\quad\forall m\in M_f.
+$$
+
+$c_{s_i,f_i}$ é o custo incremental do SKU na fábrica atribuída, distinto do CPV; $I_{f,m}$ agrupa cotações que utilizam um recurso da fábrica, e $\tau$ representa horas por unidade. A restrição em horas permite produtos heterogêneos; no caso homogêneo, equivale à representação anterior em unidades de produto. Capacidade e demanda devem compartilhar horizonte e unidade de medida. A capacidade continua restrita em expectativa, sem garantia de atendimento em todas as realizações.
+
+A precificação comercial será centralizada. Matriz: resinas, polímeros e solventes; Filial 01: resinas e polímeros; Filial 02: polímeros e solventes. A expansão do parque será parametrizável, preservando SKUs e máquinas originais. Diferenças de produtividade, eficiência, tarifas e custos serão parâmetros das instâncias. Não haverá otimização conjunta da escolha da fábrica e do preço; capacidade ociosa em outra unidade não compensará automaticamente um gargalo local.
+
+O cenário comercial propõe 5.000 clientes, cinco segmentos e 36 meses; a ACME Corporation será o principal cliente com hipótese de participação próxima de 20% no faturamento. Essa participação será medida, não imposta como restrição ou resultado. Os perfis de 10 mil, 500 mil e 5 milhões de cotações são escalas do gerador; cada experimento deverá informar o tamanho da carteira otimizada e separar carga computacional de demanda industrial plausível.
 
 - **CPV e custo relevante:** CIF fixo será apropriado pela capacidade normal para análise contábil; capacidade residual não é denominador do CPV, e custo fixo apropriado não é automaticamente variável evitável.
 - **Restrições comerciais:** limites de preço e margem mínima sobre receita devem identificar a base de custo do piso. Para base `b` e margem `m`, a condição é `(p - b) / p >= m`, com `p > 0`; markup sobre custo utiliza outro denominador.
 - **Programação não linear:** formulação candidata a representar contribuição e probabilidade dependente do preço, acopladas pelas restrições produtivas; concavidade global não está demonstrada.
 - **Métodos de gradiente:** exigem avaliar derivadas, inicialização e tratamento das restrições. Gradiente projetado depende da projeção no conjunto viável completo, que pode ser não convexo; limitar cada preço isoladamente não assegura capacidade.
-- **Experimentos:** comparar markup fixo, otimização individual e conjunta em cenários de ociosidade, saturação, câmbio e incerteza da demanda, registrando viabilidade, contribuição, utilização esperada, tempo e sensibilidade.
+- **Experimentos:** comparar markup fixo, otimização individual e conjunta em cenários de custos entre fábricas, gargalos, concentração comercial, ociosidade, câmbio e incerteza da demanda, registrando viabilidade, contribuição, utilização esperada, tempo e sensibilidade.
 
 Programação não linear é uma classe de formulação; gradiente projetado é um possível método de solução. A escolha permanece em aberto, sem garantia de ótimo global ou resultados experimentais declarados.
 
@@ -34,16 +41,17 @@ Programação não linear é uma classe de formulação; gradiente projetado é 
 
 Não há motor de otimização nem experimentos de OS no repositório. O [catálogo de ID](../../pipelines/popular_catalogo.py) disponibiliza custos sintéticos de material e mão de obra por SKU, associação com máquinas e `margem_minima_pct`.
 
-Esses parâmetros ainda não constituem custo unitário consolidado. O cálculo energético de ID e o serviço de probabilidade de SD estão pendentes. A modelagem preliminar interpreta `margem_minima_pct` como margem sobre receita, com base de custo do piso explicitada separadamente; essa hipótese deverá ser validada antes da implementação. Horas, eficiência, demanda regular e capacidade residual ainda não estão implementadas.
+Esses parâmetros ainda não constituem custo unitário consolidado. O cálculo energético de ID e o serviço de probabilidade de SD estão pendentes. A modelagem preliminar interpreta `margem_minima_pct` como margem sobre receita, com base de custo do piso explicitada separadamente; essa hipótese deverá ser validada antes da implementação. Horas, eficiência, demanda regular, capacidade residual por fábrica/recurso e cadastro das filiais ainda não estão implementados. Essa evolução não altera retroativamente a Fundação ou os marcos acadêmicos.
 
 ## Próximas etapas
 
 1. Confirmar prazo, escopo dos experimentos e estrutura do artigo científico.
 2. Validar a formulação preliminar da carteira, unidades, horizonte, custo incremental, base da margem e capacidade em expectativa; definir tratamento operacional da inviabilidade.
-3. Acordar contratos com ID e SD, incluindo CPV, custo incremental, capacidade residual, demanda regular externa simulada, exposição cambial, versões e tratamento de entradas indisponíveis.
+3. Acordar contratos com ID e SD, incluindo fábrica atribuída, roteiro, carga técnica, CPV, custo incremental e capacidade residual por unidade/recurso, demanda regular, câmbio e versões.
 4. Avaliar a formulação não linear e a aplicabilidade de gradiente projetado; justificar a escolha antes da implementação.
 5. Implementar o método selecionado e registrar parâmetros, sementes quando aplicáveis e versões de dados e modelo.
 6. Comparar markup fixo, otimização individual e conjunta sob as mesmas carteiras; usar busca em grade em casos pequenos e medir contribuição, viabilidade, utilização esperada, tempo e sensibilidade, incluindo sobrecarga em simulações.
-7. Demonstrar uma recomendação rastreável e relatar hipóteses, resultados e limitações no artigo.
+7. Demonstrar uma recomendação centralizada e rastreável por fábrica/recurso, com diagnóstico de déficit e sem seleção automática de unidade; relatar hipóteses, resultados e limitações no artigo.
+8. Comparar diferenças de custos entre fábricas, gargalos produtivos e concentração na ACME Corporation, mantendo a atribuição de atendimento fixa em cada instância e reportando o faturamento realizado.
 
 Dependências e critérios de validação no [roadmap](../roadmap.md).

@@ -6,7 +6,7 @@ Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram i
 
 ## Evolução conceitual da modelagem
 
-Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md). O escopo evolui para precificação simultânea de uma carteira, com custo incremental, probabilidade de aceite e capacidade residual por máquina. O cronograma acadêmico permanece inalterado.
+Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md). O escopo evolui para precificação simultânea de uma carteira, com custo incremental, probabilidade de aceite e capacidade residual por fábrica/recurso. O cronograma acadêmico permanece inalterado.
 
 - [x] Consolidar fundamentação preliminar, notação, hipóteses e protocolo experimental em documento próprio.
 - [x] Documentar CPV versus custo incremental, CIF pela capacidade normal, exposição cambial e capacidade em expectativa.
@@ -14,7 +14,7 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 - [ ] Implementar geração sintética reproduzível, com sementes, configuração e separação temporal registradas.
 - [ ] Implementar fonte externa simulada de demanda regular, excluindo as cotações em otimização; forecasting próprio não é requisito e XGBoost permanece opcional.
 - [ ] Consolidar CPV e custo incremental separadamente, com cenários cambiais e classificação de evitabilidade.
-- [ ] Calcular capacidade nominal, efetiva e residual por máquina; manter capacidade normal como referência do rateio e reportar déficits.
+- [ ] Calcular capacidade nominal, efetiva e residual por fábrica/recurso; manter capacidade normal como referência do rateio e reportar déficits.
 - [ ] Treinar e avaliar regressão logística multivariada, verificar sensibilidade negativa ao preço e prevenir vazamento temporal.
 - [ ] Validar conjunto viável e comparar métodos de solução antes da escolha definitiva, incluindo análise da projeção se gradiente projetado for considerado.
 - [ ] Executar comparação de markup fixo, otimização individual e conjunta em cenários de capacidade, câmbio e incerteza da demanda.
@@ -22,6 +22,30 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 **Entregas previstas:** geradores e contratos versionados; base de custos e capacidade; modelo probabilístico avaliado; solver justificado; relatório experimental e artigo. A documentação conceitual não altera o status de implementação dos componentes ou diagramas.
 
 **Critérios de validação:** reproduzir as entradas por configuração e semente; reconciliar custos com cálculo manual; verificar demanda sem dupla contagem, unidades e déficits; medir log loss, Brier Score, ROC-AUC e calibração; conferir margens, limites e capacidade nas soluções; medir contribuição, utilização, tempo e sensibilidade; estimar sobrecarga simulada sem apresentá-la como garantia de atendimento. Não há resultados executados nesta etapa.
+
+## Expansão planejada da Fundação e do cenário comercial
+
+Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três máquinas originais, os três SKUs e o diagrama da Fundação permanecem como entregues. A associação conceitual das máquinas à matriz ainda requer implementação. As filiais e seus recursos não constam como infraestrutura disponível. Nenhuma data ou tag acadêmica é alterada.
+
+| Unidade planejada | Produtos elegíveis |
+| --- | --- |
+| Matriz | Resinas (SKU-100), polímeros (SKU-200) e solventes (SKU-300) |
+| Filial 01 | Resinas (SKU-100) e polímeros (SKU-200) |
+| Filial 02 | Polímeros (SKU-200) e solventes (SKU-300) |
+
+- [x] Documentar fábricas, atendimento previamente fixado, precificação centralizada e perfis do gerador como hipóteses propostas.
+- [ ] Parametrizar novos recursos sem substituir os três SKUs ou M-01/M-02/M-03; validar elegibilidade e roteiro por fábrica.
+- [ ] Parametrizar produtividade, eficiência, horas, tarifas e custos por unidade/recurso; calcular CPV e custo incremental com bases de rateio próprias.
+- [ ] Calcular carga regular e capacidade residual por fábrica/recurso, em unidades compatíveis ou horas, sem compensação automática entre unidades.
+- [ ] Implementar base de 5.000 clientes, cinco segmentos e 36 meses; incluir ACME Corporation como Key Account com hipótese aproximada de 20% do faturamento.
+- [ ] Implementar perfis de 10 mil cotações para desenvolvimento, 500 mil para experimentação e 5 milhões para escalabilidade, com configuração e sementes versionadas.
+- [ ] Calibrar quantidades, frequência e aceite à capacidade de cada período; identificar réplicas de teste para não somar carga computacional à demanda industrial.
+- [ ] Congelar fábrica e roteiro antes do solver; manter somente preços como decisão, sem escolha conjunta fábrica–preço.
+- [ ] Executar cenários de diferenças de custos fabris, gargalos e concentração comercial; registrar a participação realizada da ACME sem impor o valor de 20%.
+
+**Dependências:** contratos por fábrica/recurso, parque industrial configurado, custos/tempos técnicos e gerador comercial reproduzível. **Entregas:** configuração e mapeamento de atendimento, bases rastreáveis, diagrama integrado atualizado e relatórios econômicos e computacionais separados.
+
+**Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. A implementação e os experimentos permanecem pendentes.
 
 ## Cronograma e dependências
 
@@ -100,15 +124,15 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 - [ ] Executar experimentos reproduzíveis e análise de sensibilidade.
 - [ ] Redigir artigo científico com modelo, método, resultados e limitações.
 
-**Dependências:** CPV e custo incremental por SKU/período em ID, demanda regular externa simulada e capacidade residual por máquina, inferência condicionada ao preço em SD, dados e modelo versionados, limites de preço e base da margem sobre receita acordados.
+**Dependências:** CPV e custo incremental por SKU/período em ID, demanda regular externa simulada e capacidade residual por fábrica/recurso, atendimento previamente fixado, inferência condicionada ao preço em SD, dados e modelo versionados, limites de preço e base da margem sobre receita acordados.
 
 **Critérios de validação:** comparar com preços de referência e busca em grade em casos controlados; verificar viabilidade das soluções, ganho esperado e critério de parada; reportar tempo, sensibilidade e limitações. Não há decisão definitiva sobre formulação ou algoritmo.
 
 ## Integração entre disciplinas
 
-- [ ] Acordar contrato de custo e capacidade: SKU/máquina, CPV, custo incremental em BRL, exposição cambial, horizonte, capacidade normal/efetiva/residual, demanda regular, versão e qualidade.
-- [ ] Acordar contrato de inferência: preço candidato, contexto, probabilidade de aceite e versão do modelo.
-- [ ] Acordar contrato da otimização: carteira, restrições por máquina, preços recomendados, contribuição esperada, diagnóstico de inviabilidade e versões das entradas.
+- [ ] Acordar contrato de custo e capacidade: SKU/fábrica/recurso, roteiro fixo, horas técnicas por unidade, CPV, custo incremental em BRL, exposição cambial, horizonte, capacidade normal/efetiva/residual, demanda regular, versão e qualidade.
+- [ ] Acordar contrato de inferência: cotação, cliente/segmento/Key Account, fábrica atribuída, preço candidato, contexto, probabilidade de aceite e versão do modelo.
+- [ ] Acordar contrato da otimização: carteira com atendimento fixo, restrições por fábrica/recurso, preços centralizados recomendados, contribuição esperada, diagnóstico de inviabilidade e versões das entradas.
 - [ ] Demonstrar fluxo ID → OS → SD → OS com rastreabilidade de uma recomendação.
 
 **Critério de validação:** reconstruir uma recomendação a partir do custo, modelo e restrições utilizados, com unidades compatíveis e entradas inválidas ou indisponíveis tratadas explicitamente.

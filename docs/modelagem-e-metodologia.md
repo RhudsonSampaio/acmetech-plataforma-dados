@@ -6,7 +6,9 @@ O problema consiste na precificação simultânea de uma carteira de cotações 
 
 Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. Esta fundamentação é preliminar: não representa modelo treinado, algoritmo implementado ou experimento executado.
 
-A unidade decisória é uma cotação de um SKU, com quantidade fixa e aceite integral ou recusa. Considera-se um horizonte produtivo comum previamente definido, com início, fim e duração registrados. Preços e custos são expressos em BRL por unidade de produto, na mesma base de tributos e descontos, a especificar. Capacidade e demanda devem se referir à mesma máquina, unidade e horizonte.
+A unidade decisória é uma cotação de um SKU, com quantidade fixa e aceite integral ou recusa. Considera-se um horizonte produtivo comum previamente definido, com início, fim e duração registrados. Preços e custos são expressos em BRL por unidade de produto, na mesma base de tributos e descontos, a especificar. Capacidade e demanda devem se referir à mesma unidade fabril, recurso produtivo, unidade de medida e horizonte.
+
+A precificação comercial será centralizada para a matriz e as duas filiais. A unidade de atendimento de cada cotação será definida e validada antes da otimização; o preço continuará sendo a única variável de decisão. Não se otimizará conjuntamente a escolha da fábrica e do preço nesta versão.
 
 A carteira é congelada em um instante de decisão. Não se pressupõem parcelamento do aceite, roteamento alternativo, competição entre propostas do mesmo cliente ou reagendamento entre períodos. Esses mecanismos exigiriam extensões da formulação.
 
@@ -14,7 +16,7 @@ A carteira é congelada em um instante de decisão. Não se pressupõem parcelam
 
 ### 2.1. Cadastro preservado
 
-Os dados abaixo correspondem ao [catálogo existente](../pipelines/popular_catalogo.py), sem alterações de SKU, máquina ou parâmetros cadastrados. São valores sintéticos do protótipo, não estimativas industriais validadas.
+Os dados abaixo correspondem ao [catálogo existente](../pipelines/popular_catalogo.py), sem alterações de SKU, máquina ou parâmetros cadastrados. São valores sintéticos do protótipo, não estimativas industriais validadas. A Entrega 1 permanece limitada às três máquinas e aos três SKUs originais; a expansão das unidades é planejada e não altera retroativamente essa entrega.
 
 | SKU | Produto | Máquina | Produtividade nominal (unid./h) | Material (BRL/unid.) | MOD cadastrada (BRL/unid.) | Margem cadastrada |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -30,17 +32,18 @@ Os nomes matemáticos são conceituais; não definem alterações de esquema nes
 
 | Dado | Representação | Unidade ou domínio | Disponibilidade e uso previstos |
 | --- | --- | --- | --- |
-| Identificador, SKU e máquina | ID da cotação, SKU, máquina | Chaves cadastrais | Rastreabilidade e associação produtiva; SKU/máquina já cadastrados |
+| Identificador, SKU e recurso | ID da cotação, SKU, unidade fabril e máquina/recurso | Chaves cadastrais e identificadores planejados | Rastreabilidade; unidades fabris e novos recursos ainda não cadastrados |
+| Unidade de atendimento | $f_i$ | Matriz, Filial 01 ou Filial 02 | Parâmetro definido antes da otimização, compatível com o SKU |
+| Cliente e segmento | $k_i$, $g_i$ | 5.000 clientes e cinco segmentos no cenário proposto | Identificação estável, com ACME Corporation incluída na base |
 | Quantidade cotada | $q_i$ | Unidades do SKU, positiva | Conhecida na emissão; parâmetro fixo |
 | Preço unitário ofertado | $p_i$ | BRL/unidade, positivo | Atributo histórico e variável de decisão para novas cotações |
-| Segmento do cliente | $s_i$ | Categoria | Conhecido antes da emissão; atributo candidato |
 | Histórico de aceite anterior | $h_i$ | Taxa em $[0,1]$ e contagem | Somente propostas com desfecho conhecido antes da cotação |
 | Referência de mercado | $p_i^{ref}$ | BRL/unidade, positiva | Fonte sintética com data de referência e regra de comparabilidade |
-| Exposição cambial dos insumos | $a_s$, $e_t$ | Fração importada em $[0,1]$; BRL/USD | Planejada por SKU e cenário; usada na estimativa de custo |
-| Demanda regular prevista | $\widehat D_{regular,m}$ | Unidades no horizonte por máquina | Fonte externa simulada, independente da carteira em otimização |
-| Capacidade nominal e efetiva | $C_{nominal,m}$, $C_{efetiva,m}$ | Unidades no horizonte | Derivadas de produtividade, horas e eficiência |
-| Capacidade normal | $Q_{normal,m}$ | Unidades na base temporal do rateio | Referência de produção normal para apropriação contábil |
-| Custos industriais | $CPV_{u,i}$, $c_i$ | BRL/unidade | CPV por absorção e custo incremental, identificados separadamente |
+| Exposição cambial dos insumos | $a_{s,f}$, $e_t$ | Fração importada em $[0,1]$; BRL/USD | Planejada por SKU/fábrica e cenário; usada na estimativa de custo |
+| Demanda regular prevista e carga | $\widehat D_{regular,s,f}$, $\widehat L_{regular,f,m}$ | Unidades do SKU por fábrica e horas por recurso no horizonte | Fonte externa simulada, independente da carteira em otimização |
+| Capacidade nominal e efetiva | $C_{nominal,f,m}$, $C_{efetiva,f,m}$, $B_{efetiva,f,m}$ | Unidades homogêneas ou horas produtivas no horizonte | Derivadas de produtividade, horas e eficiência |
+| Capacidade normal | $Q_{normal,f,m}$ | Unidades na base temporal do rateio | Referência de produção normal para apropriação contábil |
+| Custos industriais | $CPV_{u,s,f}$, $c_{s,f}$, $c_i$ | BRL/unidade de produto | CPV e custo incremental por SKU/fábrica, com parcelas rastreáveis por recurso |
 | Aceite da cotação | $Y_i$ | $\{0,1\}$ | Variável resposta: 1 para aceite e 0 para recusa após desfecho |
 
 Cotações sem desfecho conhecido não devem ser rotuladas automaticamente como recusas. Registrar emissão, validade e data do desfecho. O histórico de clientes novos requer uma regra de inicialização estimada apenas no treinamento.
@@ -55,6 +58,46 @@ Além de um cenário compatível com a regressão logística, deverão ser previ
 
 O simulador de telemetria atual utiliza aleatoriedade sem semente configurável e probabilidade de anomalia fixa em `0.05`. A geração reproduzível descrita é um requisito futuro. Permanecem pendentes a validação da idempotência da Bronze e a parametrização da taxa de anomalias.
 
+### 2.4. Estrutura industrial proposta
+
+| Unidade fabril | Linhas previstas | SKUs elegíveis | Situação |
+| --- | --- | --- | --- |
+| Matriz | Resinas, polímeros e solventes | SKU-100, SKU-200 e SKU-300 | Associação conceitual das três máquinas originais à matriz; vínculo ainda não implementado |
+| Filial 01 | Resinas e polímeros | SKU-100 e SKU-200 | Recursos e capacidades a parametrizar |
+| Filial 02 | Polímeros e solventes | SKU-200 e SKU-300 | Recursos e capacidades a parametrizar |
+
+Os identificadores M-01, M-02 e M-03, seus parâmetros e os três SKUs serão preservados. Associá-los conceitualmente à matriz é uma hipótese da expansão, não uma alteração do cadastro atual. Novos equipamentos deverão receber identificadores próprios; não se presume que as filiais possuam cópias das máquinas ou capacidades já disponíveis.
+
+O parque industrial futuro será parametrizável por unidade, quantidade de recursos, elegibilidade de SKU e roteiro produtivo fixo. Produtividade, horas, eficiência, tarifas energéticas, matéria-prima, mão de obra e custos indiretos poderão variar entre fábricas e recursos. Seus valores ainda serão especificados. Não se deve inferir capacidade de uma filial apenas porque ela aparece no cenário.
+
+### 2.5. Estrutura comercial e escalas de dados
+
+A base comercial proposta contém **5.000 clientes, cinco segmentos e 36 meses de histórico sintético**. Os cinco segmentos serão categorias experimentais, com nomes e proporções a registrar na configuração; a condição de Key Account é um atributo adicional, não um sexto segmento. Clientes cadastrados podem permanecer inativos em parte dos períodos; não se exige compra mensal de todos eles.
+
+A **ACME Corporation** será o principal cliente, incluído entre os 5.000, com participação de aproximadamente **20% no faturamento como hipótese experimental**. Frequência de compra, quantidades e condições comerciais serão calibradas para representar esse cenário. A participação realizada dependerá de preços, mix e aceites; não será restrição obrigatória da otimização nem resultado a ser forçado após os experimentos.
+
+Para transações históricas sintéticas com desfecho observado, a concentração poderá ser medida por:
+
+$$
+S_{ACME}=
+\frac{\sum_{i:\,k_i=ACME}q_i p_iY_i}
+{\sum_i q_i p_iY_i}.
+$$
+
+A receita deverá cobrir o mesmo intervalo de 36 meses e a mesma base monetária. Incluir a receita regular quando representada por transações separadas, sem contar novamente pedidos originados de cotações aceitas. Denominador nulo torna a métrica não aplicável. Registrar desvio em relação à hipótese e participação dos demais clientes, sem ajustar artificialmente os resultados para obter exatamente 20%.
+
+| Perfil do gerador planejado | Volume de cotações | Finalidade |
+| --- | ---: | --- |
+| Desenvolvimento | 10.000 | Depuração, validação de contratos e experimentos pequenos |
+| Experimentação | 500.000 | Avaliação estatística e comparação de cenários |
+| Escalabilidade | 5.000.000 | Testes de armazenamento, processamento, inferência e vazão |
+
+Os volumes são parâmetros de geração, não implementações existentes. A janela comercial de referência será de 36 meses anteriores ao instante da decisão; datas de corte, atividade dos clientes e divisão em carteiras por horizonte serão registradas. O número de linhas do histórico não equivale ao número de variáveis de um único problema de otimização. Uma base de 5 milhões de cotações não implica otimizar simultaneamente 5 milhões de propostas.
+
+**Plausibilidade industrial:** calibrar conjuntamente quantidades, frequências de compra, taxas de aceite e demanda regular por fábrica/recurso/período. A carga esperada deve ser compatível com horas, produtividade e eficiência do parque parametrizado, salvo cenários explicitamente saturados ou inviáveis. Não se devem reduzir probabilidades após observar o teste para esconder sobrecarga.
+
+**Carga computacional:** quando o volume exceder uma operação plausível em 36 meses, gerar partições de cenário independentes ou reproduzir lotes identificados como carga de teste. Réplicas não são novas vendas da mesma indústria no mesmo período e não devem ser somadas à demanda ou ao faturamento econômico. Registrar perfil, instância, semente, horizonte e indicação de validação econômica de cada conjunto. Separar relatórios de desempenho computacional e resultados econômicos.
+
 ## 3. Modelagem de custos industriais
 
 ### 3.1. CPV unitário preliminar
@@ -62,34 +105,49 @@ O simulador de telemetria atual utiliza aleatoriedade sem semente configurável 
 Como aproximação unitária do custo industrial por absorção dos produtos vendidos, considera-se:
 
 $$
-CPV_u = MP_u + MOD_u + Energia_u + CIF_u.
+CPV_{u,s,f}=MP_{u,s,f}+\sum_{m\in R_{s,f}}\left(MOD_{u,s,f,m}+Energia_{u,s,f,m}+CIF_{u,s,f,m}\right).
 $$
 
-$MP_u$ representa matéria-prima; $MOD_u$, mão de obra direta; $Energia_u$, energia apropriada; e $CIF_u$, custos indiretos de fabricação. Cada parcela deve ter origem, período e critério de apropriação identificados, evitando incluir energia ou mão de obra novamente em CIF. Despesas comerciais e financeiras não são automaticamente custos de fabricação.
+$s$ identifica o SKU, $f$ a fábrica e $R_{s,f}$ o roteiro fixo de recursos. $MP_u$ representa matéria-prima; $MOD_u$, mão de obra direta; $Energia_u$, energia apropriada; e $CIF_u$, custos indiretos de fabricação. Cada parcela deve ter origem, período e critério de apropriação identificados, evitando incluir energia ou mão de obra novamente em CIF. Despesas comerciais e financeiras não são automaticamente custos de fabricação.
 
 A componente fixa dos custos indiretos será apropriada preliminarmente por:
 
 $$
-CIF_u = \frac{CIF_{fixo}}{Q_{normal}}, \qquad Q_{normal}>0.
+CIF_{u,s,f,m}=\frac{CIF_{fixo,f,m}}{Q_{normal,f,m}}, \qquad Q_{normal,f,m}>0.
 $$
 
 Numerador e denominador devem cobrir a mesma base temporal e centro de custo. A capacidade normal corresponde à produção média esperada em condições normais, considerando manutenção planejada. A ociosidade não justifica elevar o custo fixo unitário por redução arbitrária do denominador; custos fixos não alocados devem ser identificados separadamente. Essa distinção segue o tratamento de custos de transformação e capacidade normal dos parágrafos 12–13 da [NZ IAS 2, equivalente à IAS 2, publicada pelo XRB](https://standards.xrb.govt.nz/standards-navigator/nz-ias-2/).
 
-A fórmula isola CIF fixo como simplificação do projeto. Caso se incluam CIF variáveis, sua apropriação deverá ser definida separadamente. O vínculo atual de um SKU por máquina permite uma aproximação por centro; futuros produtos compartilhando recursos exigirão direcionadores de rateio coerentes.
+A fórmula de CIF por unidade aplica-se diretamente a um recurso dedicado a um SKU. Unidades equivalentes exigem fatores de conversão explícitos por produto. A fórmula isola CIF fixo como simplificação; CIF variáveis exigem apropriação separada. O vínculo atual de um SKU por máquina permite essa aproximação por centro. Para recursos compartilhados por produtos heterogêneos, poderá ser utilizado um direcionador em horas normais:
+
+$$
+CIF_{u,s,f,m}=\frac{CIF_{fixo,f,m}}{H_{normal,f,m}}\,\tau_{s,f,m},
+\qquad H_{normal,f,m}>0.
+$$
+
+$\tau_{s,f,m}$ é o tempo técnico em horas por unidade do SKU no recurso e $H_{normal,f,m}$ é a base normal de horas do rateio no período. A parcela resultante é medida em BRL/unidade de produto. O custo industrial final agregará as parcelas dos recursos do roteiro, sem repetir o custo integral da fábrica em cada máquina. Bases normais de rateio e capacidades residuais da decisão continuam distintas.
 
 ### 3.2. Energia e custo incremental
 
 A telemetria `consumo_kw` mede potência. A estimação energética deverá integrar potência no tempo, por exemplo:
 
 $$
-E_{m,t} \approx \sum_k P_{m,k}\Delta h_k,
+E_{f,m,t} \approx \sum_k P_{f,m,k}\Delta h_k,
 \qquad
-Energia_{u,m,t}=\frac{E_{m,t}\,T_{m,t}}{Q_{produzida,m,t}},
+Energia_{u,s,f,m,t}=\frac{E_{f,m,t}\,T_{f,m,t}}{Q_{produzida,s,f,m,t}},
 $$
 
-com $P$ em kW, $\Delta h$ em horas, $E$ em kWh, tarifa $T$ em BRL/kWh e produção positiva em unidades. Amostragem, lacunas, anomalias e alinhamento temporal precisam ser tratados. Produção nula impede a divisão e deve gerar tratamento de qualidade, não custo unitário arbitrário.
+com $P$ em kW, $\Delta h$ em horas, $E$ em kWh, tarifa $T$ em BRL/kWh e produção positiva em unidades. Amostragem, lacunas, anomalias e alinhamento temporal precisam ser tratados. A expressão energética pressupõe recurso dedicado ou rateio prévio da energia por SKU quando compartilhado. Tarifas e perfis de consumo poderão diferir entre fábricas e recursos. Produção nula impede a divisão e deve gerar tratamento de qualidade, não custo unitário arbitrário.
 
-O **CPV contábil** representa o custo apropriado por absorção. O **custo incremental relevante**, $c_i$, corresponde ao custo adicional decorrente do aceite da cotação no horizonte, com critério de evitabilidade documentado. Custos fixos já comprometidos, inclusive salários fixos e CIF apropriados, não são automaticamente variáveis evitáveis. Energia adicional, matéria-prima e eventuais horas extras devem ser avaliadas conforme suas hipóteses econômicas.
+O **CPV contábil** representa o custo apropriado por absorção. O **custo incremental relevante**, $c_{s,f}$, será apurado por SKU e fábrica, com parcelas identificadas por recurso do roteiro fixo. Para a cotação, $c_i=c_{s_i,f_i}$ corresponde ao custo adicional decorrente do aceite da cotação no horizonte, com critério de evitabilidade documentado. Custos fixos já comprometidos, inclusive salários fixos e CIF apropriados, não são automaticamente variáveis evitáveis. Energia adicional, matéria-prima e eventuais horas extras devem ser avaliadas conforme suas hipóteses econômicas.
+
+Uma decomposição rastreável do custo incremental será:
+
+$$
+c_{s,f}=MP^{inc}_{u,s,f}+\sum_{m\in R_{s,f}}c^{inc}_{u,s,f,m}.
+$$
+
+A parcela $c^{inc}_{u,s,f,m}$ reúne apenas custos adicionais atribuíveis ao recurso, como energia e mão de obra efetivamente incrementais, sem repetir matéria-prima ou CIF fixo já apropriado. O horizonte de evitabilidade e o critério de cada parcela deverão acompanhar os dados publicados.
 
 A função objetivo utilizará $c_i$, não o CPV integral por substituição automática. O CPV continuará disponível para análise contábil e definição de pisos comerciais. Custos adicionais por degraus, preparação de máquina ou horas extras podem invalidar a hipótese de $c_i$ unitário constante e exigem outra formulação. O valor otimizado não representa lucro líquido contábil.
 
@@ -98,12 +156,12 @@ A função objetivo utilizará $c_i$, não o CPV integral por substituição aut
 Como hipótese de sensibilidade, a parcela importada da matéria-prima de um SKU $s$ poderá ser atualizada por:
 
 $$
-MP_{u,s}(e_t)=MP_{u,s}^{0}
-\left[(1-a_s)+a_s\frac{e_t}{e_0}\right],
-\qquad 0\leq a_s\leq1,\quad e_t,e_0>0.
+MP_{u,s,f}(e_t)=MP_{u,s,f}^{0}
+\left[(1-a_{s,f})+a_{s,f}\frac{e_t}{e_0}\right],
+\qquad 0\leq a_{s,f}\leq1,\quad e_t,e_0>0.
 $$
 
-$a_s$ é a fração do custo-base exposta ao dólar; $e_t$ e $e_0$ são taxas em BRL/USD. A expressão pressupõe preço externo constante e repasse cambial proporcional apenas sobre essa parcela. Tributos, frete, estoques e proteção cambial não estão modelados implicitamente.
+$a_{s,f}$ é a fração do custo-base exposta ao dólar; $e_t$ e $e_0$ são taxas em BRL/USD. A expressão pressupõe preço externo constante e repasse cambial proporcional apenas sobre essa parcela. Tributos, frete, estoques e proteção cambial não estão modelados implicitamente.
 
 Serão avaliados cenários de apreciação, referência e depreciação cambial, com amplitudes a definir e registrar. Não se exige um modelo próprio de previsão do dólar. Na formulação inicial, cada cenário fixa o custo antes da otimização; uma combinação ponderada exigirá probabilidades de cenário justificadas.
 
@@ -111,30 +169,45 @@ Serão avaliados cenários de apreciação, referência e depreciação cambial,
 
 ### 4.1. Definições e unidades
 
-| Conceito | Definição operacional | Uso |
+| Conceito | Definição operacional por fábrica/recurso | Uso |
 | --- | --- | --- |
-| Nominal | Potencial teórico na produtividade nominal e nas horas programadas, antes das perdas: $C_{nominal}=rH$ | Referência física |
-| Efetiva | Produção factível após perdas representadas por eficiência: $C_{efetiva}=rH\eta$ | Orçamento produtivo do horizonte |
-| Normal | Produção média esperada sob condições normais em uma base temporal compatível com CIF fixo | Denominador de apropriação contábil |
-| Residual | Capacidade efetiva descontada da demanda regular prevista | Limite disponível para a carteira de cotações |
+| Nominal | Potencial teórico na produtividade nominal e nas horas programadas: $C_{nominal,f,m}=r_{f,m}H_{f,m}$ | Referência física em unidades homogêneas |
+| Efetiva | Produção após perdas: $C_{efetiva,f,m}=r_{f,m}H_{f,m}\eta_{f,m}$ | Orçamento produtivo do horizonte |
+| Normal | Produção média esperada sob condições normais, em unidades homogêneas/equivalentes ou horas normais | Denominador de apropriação contábil |
+| Residual | Capacidade efetiva descontada da carga regular prevista | Limite disponível para a carteira |
 
-Para cada máquina $m$ e período:
+Para recurso dedicado a um SKU, preserva-se a representação em unidades de produto:
 
 $$
-C_{efetiva,m}=r_m\,H_m\,\eta_m,
+C_{efetiva,f,m}=r_{f,m}\,H_{f,m}\,\eta_{f,m},
 \qquad
-C_{residual,m}=C_{efetiva,m}-\widehat D_{regular,m},
+C_{residual,f,m}=C_{efetiva,f,m}-\widehat D_{regular,f,m}.
 $$
 
-em que $r_m$ está em unidades/hora, $H_m$ em horas programadas e $\eta_m\in[0,1]$ é o fator de eficiência. Horas e eficiência ainda precisam ser especificadas; a produtividade nominal já consta no cadastro. Não se deve descontar duas vezes a mesma perda em $H_m$ e $\eta_m$. A capacidade residual **não será denominador do CPV**.
+$r_{f,m}$ está em unidades/hora, $H_{f,m}$ em horas programadas e $\eta_{f,m}\in[0,1]$ é a eficiência. Produtividade e eficiência podem diferir entre unidades. Não se deve descontar duas vezes a mesma perda em horas e eficiência, nem usar capacidade residual como denominador do CPV.
 
-A demanda regular prevista será inicialmente obtida de uma fonte externa simulada. Sua produção não requer desenvolver forecasting. O conjunto de cotações em otimização deve ser excluído dessa previsão, inclusive quando uma cotação mudar de estado para pedido firme entre execuções. Registrar a composição da previsão e o instante da carteira evita dupla contagem. XGBoost permanece como extensão opcional, sem compromisso de implementação.
+Para permitir produtos heterogêneos ou vários recursos no roteiro, a formulação da seção 6 adotará **horas produtivas equivalentes por fábrica/recurso**:
 
-### 4.2. Déficits e heterogeneidade
+$$
+B_{efetiva,f,m}=H_{f,m}\eta_{f,m},
+\qquad
+B_{residual,f,m}=B_{efetiva,f,m}-\widehat L_{regular,f,m},
+$$
 
-Se $C_{residual,m}<0$, há déficit anterior à carteira; ele deve ser registrado e encaminhado para decisão de capacidade ou compromissos, sem truncamento silencioso para zero. Se $C_{residual,m}=0$, uma carteira com quantidades positivas e probabilidades logísticas estritamente positivas pode ser inviável mesmo nos preços máximos.
+$$
+\widehat L_{regular,f,m}
+=\sum_{s:\,m\in R_{s,f}}\tau_{s,f,m}\widehat D_{regular,s,f}.
+$$
 
-A formulação inicial soma unidades apenas dentro de cada máquina, preservando o vínculo atual de um SKU por máquina. Não se somam unidades de SKUs distintos como se fossem intercambiáveis entre máquinas. Se uma máquina produzir itens com tempos diferentes, será necessário converter a restrição para horas ou unidades equivalentes, com coeficientes técnicos explícitos.
+$\widehat L_{regular,f,m}$ é a carga regular prevista em horas e $\widehat D_{regular,s,f}$ a demanda regular em unidades por SKU/fábrica. A elegibilidade e o roteiro são fixos. Para recurso homogêneo, $\tau_{s,f,m}=1/r_{f,m}$; nesse caso, $B_{residual,f,m}=C_{residual,f,m}/r_{f,m}$ quando $r_{f,m}>0$. A equivalência permite manter a Fundação como caso particular sem somar quantidades de produtos incompatíveis.
+
+A demanda regular será fornecida inicialmente por fonte externa simulada, sem exigir forecasting próprio. Sua fábrica de atendimento deverá estar definida antes do cálculo das cargas. Excluir todas as cotações da carteira em otimização e registrar alterações de estado para pedido firme, evitando dupla contagem. XGBoost permanece uma extensão opcional.
+
+### 4.2. Déficits, gargalos e atendimento fixo
+
+Se $B_{residual,f,m}<0$, há déficit anterior à carteira, que deve ser registrado sem truncamento silencioso. Se o residual for zero e houver carga esperada estritamente positiva, o problema poderá ser inviável mesmo nos preços máximos. Uma fábrica sem recurso elegível não poderá receber cotações de um SKU apenas por constar na estrutura industrial proposta.
+
+A atribuição de atendimento deverá validar SKU elegível, unidade, roteiro, tempos técnicos e horizonte. Um gargalo da Filial 01 não será compensado automaticamente pela capacidade da matriz ou da Filial 02. Cenários com outra atribuição serão instâncias distintas, definidas antes da otimização e comparadas com transparência; não haverá transferência, seleção de fábrica ou roteamento decidido pelo solver.
 
 ## 5. Modelagem preditiva do aceite
 
@@ -148,7 +221,7 @@ z_i=\beta_0+\beta_p\rho_i+\boldsymbol\beta_x^\top\phi(x_i),
 \widehat P_i(p_i,x_i)=\sigma(z_i)=\frac{1}{1+e^{-z_i}}.
 $$
 
-Quantidade, SKU, segmento e histórico de aceite são atributos candidatos; a referência de mercado permite comparar preços relativos. A exposição cambial atua inicialmente no custo; sua inclusão preditiva ou a da capacidade requer justificativa de informação disponível ao cliente e avaliação experimental. A regressão logística estima probabilidades condicionais por uma transformação sigmoide do preditor linear, conforme a [documentação oficial de modelos lineares do scikit-learn](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression).
+Quantidade, SKU, segmento e histórico de aceite são atributos candidatos; o atendimento fabril já fixado e o indicador de Key Account só serão incluídos se houver justificativa e validação. O identificador bruto de cliente não deverá funcionar como substituto indevido do histórico anterior; a referência de mercado permite comparar preços relativos. A exposição cambial atua inicialmente no custo; sua inclusão preditiva ou a da capacidade requer justificativa de informação disponível ao cliente e avaliação experimental. A regressão logística estima probabilidades condicionais por uma transformação sigmoide do preditor linear, conforme a [documentação oficial de modelos lineares do scikit-learn](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression).
 
 Variáveis categóricas deverão receber codificação apropriada, como one-hot com categoria de referência e tratamento de categorias desconhecidas. Imputação, transformação de quantidade, padronização e regularização serão avaliadas no conjunto de desenvolvimento. O pipeline de treinamento deverá ser o mesmo utilizado na inferência.
 
@@ -161,7 +234,7 @@ $$
 =\frac{\beta_p}{p_i^{ref}}\widehat P_i(1-\widehat P_i).
 $$
 
-Espera-se $\beta_p<0$. A propriedade deverá ser verificada pelo coeficiente estimado e por varreduras de preço no domínio comercial, por SKU e segmento. Interações ou outras transformações do preço exigirão verificar a derivada completa. A regressão logística irrestrita não impõe automaticamente esse sinal; sinal incompatível deve motivar diagnóstico, revisão de especificação ou estimação com restrições justificadas.
+Espera-se $\beta_p<0$. A propriedade deverá ser verificada pelo coeficiente estimado e por varreduras de preço no domínio comercial, por SKU, segmento e Key Account, com fábrica fixada. Interações ou outras transformações do preço exigirão verificar a derivada completa. A regressão logística irrestrita não impõe automaticamente esse sinal; sinal incompatível deve motivar diagnóstico, revisão de especificação ou estimação com restrições justificadas.
 
 Uma relação estimada em dados observacionais não demonstra elasticidade causal de preço. Mesmo em dados sintéticos, o otimizador não deve explorar preços fora do domínio de suporte avaliado sem reportar extrapolação.
 
@@ -169,43 +242,55 @@ Uma relação estimada em dados observacionais não demonstra elasticidade causa
 
 Separar treinamento, validação e teste por tempo de emissão, respeitando a disponibilidade do desfecho em cada corte. O histórico de aceite deverá usar apenas observações com resultado já conhecido; não poderá incorporar o próprio $Y_i$ ou informações futuras. Duplicatas e versões da mesma proposta não devem atravessar os cortes. Preprocessamento e seleção de atributos devem ser ajustados somente no treinamento; pipelines ajudam a preservar essa separação. Essas práticas seguem a [documentação oficial sobre vazamento de dados do scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
 
-Registrar partições, sementes, atributos, versões do estimador e configuração. Ajustar hiperparâmetros e eventual calibração sem reutilizar o teste final. A avaliação incluirá log loss, Brier Score, ROC-AUC e curvas de calibração, globalmente e por grupos com amostra suficiente. Boa discriminação não implica probabilidades calibradas; Brier Score e log loss também refletem aspectos além da calibração. A comparação por faixas de probabilidade deve acompanhar esses escores, conforme a [documentação oficial de calibração do scikit-learn](https://scikit-learn.org/stable/modules/calibration.html).
+Registrar partições, sementes, atributos, versões do estimador e configuração. Ajustar hiperparâmetros e eventual calibração sem reutilizar o teste final. A avaliação incluirá log loss, Brier Score, ROC-AUC e curvas de calibração, globalmente, por segmento, fábrica e condição de Key Account, com amostra suficiente. Métricas agregadas deverão ser acompanhadas do desempenho dos demais clientes para detectar concentração da avaliação na ACME Corporation. Boa discriminação não implica probabilidades calibradas; Brier Score e log loss também refletem aspectos além da calibração. A comparação por faixas de probabilidade deve acompanhar esses escores, conforme a [documentação oficial de calibração do scikit-learn](https://scikit-learn.org/stable/modules/calibration.html).
 
 ## 6. Formulação matemática preliminar
 
 ### 6.1. Notação
 
-O índice temporal é omitido nas equações abaixo porque cada execução corresponde a um único horizonte e cenário de custo. Execuções de períodos diferentes devem manter suas próprias entradas e versões.
+Cada execução corresponde a uma carteira de um horizonte e cenário de custo. O histórico de 36 meses fornecerá diferentes carteiras e cortes temporais, não uma única capacidade agregada para todas as datas. O índice temporal é omitido abaixo; cada entrada preservará seu período e sua versão.
 
 | Símbolo | Natureza | Definição e unidade |
 | --- | --- | --- |
 | $i\in I=\{1,\ldots,n\}$ | Índice | Cotação da carteira congelada |
-| $m\in M$; $I_m\subseteq I$ | Índice e conjunto | Máquina e cotações associadas a ela |
+| $f\in F$ | Índice | Matriz, Filial 01 ou Filial 02 |
+| $m\in M_f$ | Índice | Recurso produtivo da fábrica $f$ |
+| $s_i$, $k_i$, $g_i$ | Parâmetros | SKU, cliente e segmento da cotação |
+| $f_i\in F$ | Parâmetro | Unidade de atendimento definida antes da otimização |
+| $R_i\subseteq M_{f_i}$ | Parâmetro | Roteiro fixo de recursos elegíveis para o SKU na fábrica atribuída |
+| $I_{f,m}$ | Conjunto fixo | Cotações com $f_i=f$ e $m\in R_i$ |
+| $\tau_{i,f,m}>0$ no roteiro | Parâmetro | Horas técnicas do recurso por unidade de produto; nulas fora do roteiro |
 | $q_i>0$ | Parâmetro | Quantidade fixa, em unidades do SKU |
-| $p_i>0$; $\mathbf p$ | Decisão | Preço unitário e vetor de preços, em BRL/unidade |
-| $c_i$ | Parâmetro | Custo incremental unitário no cenário, em BRL/unidade |
-| $b_i$ | Parâmetro | Base de custo do piso de margem comercial, em BRL/unidade |
+| $p_i>0$; $\mathbf p$ | Única decisão | Preço unitário e vetor de preços, em BRL/unidade |
+| $CPV_{u,s,f}$; $c_{s,f}$ | Parâmetros | CPV e custo incremental por SKU/fábrica, rastreáveis por recurso, em BRL/unidade |
+| $c_i=c_{s_i,f_i}$ | Parâmetro | Custo incremental da cotação na fábrica atribuída |
+| $b_i$ | Parâmetro | Base do piso de margem na fábrica atribuída, em BRL/unidade |
 | $\mu_i\in[0,1)$ | Parâmetro | Margem mínima sobre receita |
 | $\underline p_i$, $\overline p_i$ | Parâmetros | Limites comerciais unitários, em BRL/unidade |
-| $x_i$; $\widehat P_i(p_i,x_i)$ | Contexto e função | Atributos fixos e probabilidade de aceite do modelo versionado |
-| $C_{residual,m}$ | Parâmetro | Unidades disponíveis da máquina no horizonte |
+| $x_i$; $\widehat P_i(p_i,x_i)$ | Contexto e função | Contexto comercial fixo e probabilidade do modelo versionado |
+| $B_{residual,f,m}$ | Parâmetro | Horas produtivas equivalentes disponíveis da fábrica/recurso no horizonte |
 | $Y_i$ | Variável aleatória | Aceite integral (1) ou recusa (0) |
 
-Para distinguir critérios econômicos, $c_i$ será usado na contribuição incremental. Como referência preliminar do piso comercial, $b_i$ poderá ser o CPV unitário; a base escolhida deverá ser registrada e validada. O parâmetro `margem_minima_pct` existente fornece os percentuais sintéticos, mas seu uso como margem **sobre receita** é uma hipótese documental a validar, sem alteração do cadastro. Se $b_i=CPV_{u,i}$, o piso não transforma CIF fixo em custo incremental.
+A precificação é comercialmente centralizada; unidades fabris não escolhem preços separadamente. A fábrica $f_i$, o roteiro $R_i=R_{s_i,f_i}$, os tempos técnicos e os custos associados são entradas congeladas. Adota-se $\tau_{i,f,m}=\tau_{s_i,f_i,m}$ no roteiro previamente definido. **Não há variável de seleção de fábrica, divisão de quantidade entre fábricas ou otimização conjunta fábrica–preço nesta versão.**
+
+$c_i$ será usado na contribuição incremental. A base $b_i$ poderá ser o CPV unitário da fábrica de atendimento, com critério registrado. `margem_minima_pct` preserva os percentuais sintéticos; interpretá-los como margem sobre receita é hipótese documental a validar. Incluir CIF fixo no piso não o transforma em custo incremental.
 
 ### 6.2. Objetivo e restrições
 
 $$
 \max_{\mathbf p}\;F(\mathbf p)
-=\sum_{i=1}^{n}q_i(p_i-c_i)\widehat P_i(p_i,x_i)
+=\sum_{i=1}^{n}q_i\left(p_i-c_{s_i,f_i}\right)\widehat P_i(p_i,x_i)
 $$
 
-sujeito a:
+sujeito a capacidade por unidade fabril e recurso:
 
 $$
-\sum_{i\in I_m}q_i\widehat P_i(p_i,x_i)
-\leq C_{residual,m}, \qquad \forall m\in M,
+\sum_{i\in I_{f,m}}\tau_{i,f,m}q_i\widehat P_i(p_i,x_i)
+\leq B_{residual,f,m},
+\qquad\forall f\in F,\quad\forall m\in M_f,
 $$
+
+além de margem e limites comerciais:
 
 $$
 \frac{p_i-b_i}{p_i}\geq\mu_i,
@@ -214,21 +299,28 @@ $$
 \qquad p_i>0,\qquad\forall i\in I.
 $$
 
-$F$ é medido em BRL por carteira/horizonte; cada restrição produtiva é medida em unidades da respectiva máquina. Para $0\leq\mu_i<1$, o piso equivale a $p_i\geq b_i/(1-\mu_i)$. Margem sobre receita não se confunde com markup sobre custo, que utiliza outro denominador.
+$F$ está em BRL por carteira/horizonte; as restrições produtivas estão em horas, pois $\tau q\widehat P$ é a carga esperada de cada recurso. Não se agregam capacidades de fábricas distintas para ocultar um gargalo. No caso homogêneo de uma máquina por SKU, multiplicar a restrição por $r_{f,m}$ recupera a representação em unidades de produto da formulação anterior.
 
-A expressão de contribuição pressupõe custo incremental unitário constante no cenário e contribuição incremental nula em caso de recusa. A receita e os custos da demanda regular estão fora da soma porque são tratados como compromissos fixos da comparação. Custos fixos comuns não alteram a ordenação das alternativas, mas devem ser apresentados separadamente na análise contábil.
+Para $0\leq\mu_i<1$, o piso equivale a $p_i\geq b_i/(1-\mu_i)$. Margem sobre receita não se confunde com markup sobre custo. A participação de aproximadamente 20% da ACME Corporation é hipótese de geração, não restrição deste problema.
+
+A função objetivo pressupõe custo incremental unitário constante no cenário e contribuição incremental nula em caso de recusa. Receita e custos da demanda regular são compromissos externos à carteira. Custos fixos comuns deverão aparecer separadamente na análise contábil. Cenários com custos diferentes entre fábricas manterão a atribuição de atendimento registrada, sem incluir sua seleção nas decisões do solver.
 
 ### 6.3. Interpretação probabilística e inviabilidade
 
-O consumo esperado de capacidade é $\mathbb E[\sum_{i\in I_m}q_iY_i]=\sum_{i\in I_m}q_i\widehat P_i$. A linearidade da esperança não requer independência dos aceites, mas pressupõe probabilidades marginais apropriadas ao contexto. Dependência e correlação influenciam a dispersão e o risco de sobrecarga.
+A carga esperada do recurso é:
 
-A restrição é estabelecida **em expectativa**: não garante atendimento de todas as propostas aceitas em cada realização. Além disso, a demanda regular é uma previsão sujeita a erro. Garantias probabilísticas, reservas de segurança, formulações robustas e restrições por cenários seriam extensões a avaliar, não funcionalidades implementadas.
+$$
+\mathbb E\left[\sum_{i\in I_{f,m}}\tau_{i,f,m}q_iY_i\right]
+=\sum_{i\in I_{f,m}}\tau_{i,f,m}q_i\widehat P_i.
+$$
 
-Antes da solução, validar quantidades, unidades, horizonte, probabilidades, bases de margem e limites. Se $\max(\underline p_i,b_i/(1-\mu_i))>\overline p_i$, a cotação não possui preço admissível. Déficit de capacidade e probabilidade positiva mesmo no preço máximo também podem tornar a carteira inviável.
+A linearidade da esperança não exige independência dos aceites; correlações, especialmente entre compras de um mesmo Key Account, alteram a dispersão e o risco de sobrecarga. A capacidade é restrita **em expectativa**, sem garantir atendimento em todas as realizações. A previsão regular também está sujeita a erro. Reservas, restrições probabilísticas e formulações robustas permanecem extensões, sem implementação declarada.
 
-Se cada probabilidade depender apenas do seu próprio preço e for não crescente, avaliar o consumo nos preços máximos fornece um teste de viabilidade produtiva dentro dos limites: esse vetor minimiza o consumo esperado. Essa conclusão não se aplica automaticamente a efeitos cruzados ou a modelos não monotônicos. Falha numérica de um algoritmo local, isoladamente, não prova inviabilidade matemática.
+Antes da solução, validar fábrica/SKU elegíveis, roteiro, coeficientes técnicos, unidades, horizonte, custos, probabilidades e limites. Se $\max(\underline p_i,b_i/(1-\mu_i))>\overline p_i$, a cotação não possui preço admissível. Déficit prévio de qualquer fábrica/recurso ou carga positiva em residual nulo também pode tornar a instância inviável.
 
-Inviabilidade deverá ser reportada com máquina, déficit e restrição responsável, quando identificáveis. Rejeitar cotações, renegociar prazo, ampliar capacidade ou flexibilizar limites exige uma política explícita. A formulação atual não possui variável binária de seleção; não se deve simular rejeição por preço infinito ou por probabilidade artificialmente nula.
+Se cada probabilidade depender somente do próprio preço e for não crescente, o vetor de preços máximos minimiza todas as cargas esperadas com coeficientes técnicos não negativos, fornecendo um teste de viabilidade produtiva dentro dos limites. Essa conclusão não vale automaticamente com efeitos cruzados ou modelos não monotônicos. Falha numérica local, isoladamente, não prova inviabilidade matemática.
+
+Reportar fábrica, recurso, déficit e restrições responsáveis, quando identificáveis. Reatribuir fábrica, rejeitar cotações, fracionar pedidos ou renegociar prazo requer política externa explícita e nova instância. Não haverá redistribuição automática de carga pelo solver nem rejeição simulada por preço infinito ou probabilidade artificialmente nula.
 
 ## 7. Métodos de solução em avaliação
 
@@ -242,7 +334,7 @@ $$
 \frac{\partial\widehat P_i}{\partial p_i}\right].
 $$
 
-O produto entre contribuição e probabilidade logística não assegura concavidade global no domínio. As restrições produtivas acoplam os preços de uma mesma máquina; seus subníveis podem ser não convexos. Logo, o conjunto viável não é apenas uma caixa de limites comerciais.
+O produto entre contribuição e probabilidade logística não assegura concavidade global no domínio. As restrições produtivas acoplam os preços que utilizam o mesmo recurso na mesma fábrica; seus subníveis podem ser não convexos. Logo, o conjunto viável não é apenas uma caixa de limites comerciais.
 
 | Alternativa | Aspecto a investigar | Limitação ou verificação necessária |
 | --- | --- | --- |
@@ -262,28 +354,32 @@ Gradiente projetado não é uma decisão adotada. Sua avaliação requer estudar
 | --- | --- | --- |
 | Markup fixo | Preço obtido de base de custo e percentual previamente registrados | Avaliar posteriormente a viabilidade; qualquer ajuste comercial deve ser reportado |
 | Otimização individual | Maximizar a contribuição de cada cotação isoladamente com os mesmos limites e pisos | Não coordena o uso simultâneo da capacidade; reportar violações agregadas |
-| Otimização conjunta | Maximizar a contribuição da carteira com restrições por máquina | Avaliar simultaneamente capacidade esperada, margem e limites comerciais |
+| Otimização conjunta | Maximizar a contribuição da carteira com restrições por fábrica/recurso | Avaliar simultaneamente capacidade esperada, margem e limites comerciais |
 
 A base de custo do markup deverá ser declarada, pois markup sobre CPV e markup sobre custo incremental representam políticas distintas. Não se deve corrigir silenciosamente uma referência inviável nem comparar seu valor irrestrito como se fosse uma alternativa operacionalmente admissível.
 
 ### 8.2. Cenários e protocolo
 
-| Dimensão | Cenários planejados | Elementos mantidos ou alterados |
+| Dimensão | Cenários planejados | Elementos controlados |
 | --- | --- | --- |
-| Capacidade | Ociosa, saturada, residual nula e déficit prévio | Horas, eficiência e demanda regular com premissas registradas |
-| Câmbio | Apreciação, referência e depreciação | Fração importada e custo-base constantes na comparação controlada |
-| Demanda regular | Nível de referência e erros de previsão alternativos | Fonte simulada e exclusão das cotações da carteira |
-| Aceite | Diferentes sensibilidades a preço, calibração e dependência entre clientes | Mesmo catálogo e mecanismos sintéticos versionados |
+| Capacidade e gargalos | Ociosidade, saturação, residual nulo e déficit em recursos de unidades distintas | Horas, produtividade, eficiência, demanda regular e atribuição de fábrica |
+| Custos entre fábricas | Diferenças de tarifa, produtividade, insumos, MOD e CIF por SKU/fábrica | Mesmo contexto comercial e mapa de atendimento; mudanças de fábrica só em instâncias previamente definidas |
+| Câmbio | Apreciação, referência e depreciação | Fração importada e custo-base por SKU/fábrica |
+| Demanda regular | Nível de referência e erros de previsão alternativos por unidade | Fonte simulada e exclusão da carteira |
+| Concentração comercial | Cenário com ACME Corporation próxima de 20% do faturamento e alternativas de menor/maior concentração | Mix, quantidades, frequências e dependência de aceites, sem impor a participação como resultado |
+| Aceite | Sensibilidade a preço, calibração e dependência entre clientes/Key Account | Cadastro e mecanismos sintéticos versionados |
+| Escalabilidade | Perfis de 10 mil, 500 mil e 5 milhões de cotações | Base proposta de 5.000 clientes, cinco segmentos e 36 meses; distinguir instância econômica e réplica computacional |
 
-1. Definir configurações e sementes antes da execução, preservando os três SKUs e máquinas.
-2. Gerar histórico, demanda regular e carteiras com cortes temporais e parâmetros rastreáveis.
-3. Treinar e avaliar a regressão logística, sem selecionar modelo pelo desempenho no teste final.
-4. Congelar modelo, custos, horizonte, restrições e carteira; executar as três estratégias sobre as mesmas instâncias.
-5. Registrar viabilidade, contribuição, tempo e diagnóstico de solução; usar referências em grade somente em dimensões pequenas.
-6. Simular realizações de aceites e erros da demanda regular, com réplicas e sementes separadas das de treinamento; estimar frequência e magnitude de sobrecarga sem confundi-las com a restrição em expectativa.
-7. Reportar dispersão e diferenças pareadas entre estratégias, declarando número de réplicas e tratamento de falhas. Comparações entre cenários devem separar efeito cambial, produtivo e preditivo.
+1. Definir configurações, sementes e parque industrial por unidade, preservando SKUs e máquinas originais. Verificar elegibilidade antes de atribuir atendimento.
+2. Gerar histórico de 36 meses e carteiras por horizonte; calibrar quantidades, frequência e aceite com a capacidade e registrar a participação realizada da ACME Corporation. Contar receita de vendas realizadas, sem dupla contagem.
+3. Treinar e avaliar regressão logística com cortes temporais, métricas por segmento e Key Account e teste final reservado.
+4. Congelar fábrica e roteiro de cada cotação, custos, modelo, horizonte e restrições; aplicar markup, otimização individual e conjunta às mesmas instâncias.
+5. Registrar viabilidade, contribuição e uso de cada recurso/unidade; utilizar busca em grade apenas para carteiras pequenas. O volume de histórico não define automaticamente a dimensão da carteira otimizada.
+6. Simular aceites e erros da demanda regular, com sementes separadas; medir sobrecarga por fábrica/recurso e dependência de clientes concentrados.
+7. Medir processamento, armazenamento, inferência e vazão nos três perfis. Para OS, informar separadamente o número de cotações por carteira e o custo do solver. Partições ou repetições de carga não representam demanda adicional da mesma indústria.
+8. Reportar dispersão e diferenças pareadas entre estratégias, número de réplicas, falhas e tolerâncias. Separar efeitos de custo fabril, gargalo, câmbio, concentração e volume computacional.
 
-Número de observações, amplitudes de cenários, sementes, algoritmos finais, orçamento e tolerâncias ainda serão definidos. Não há resultados empíricos nesta etapa.
+As escalas de dados e a estrutura comercial são hipóteses propostas. Permanecem a definir parâmetros de cada fábrica, distribuições, atividade dos clientes, tolerância da participação experimental próxima de 20%, sementes, algoritmos e orçamento computacional. Não há resultados empíricos ou benchmark executado nesta etapa.
 
 ## 9. Métricas de avaliação
 
@@ -315,13 +411,15 @@ Definições e condições das métricas estão na [documentação oficial de av
 | Métrica | Definição ou registro |
 | --- | --- |
 | Contribuição esperada | $F(\mathbf p)$ em BRL e diferença em relação às referências, com viabilidade identificada |
-| Violação de capacidade | $v_m=\max(0,\sum_{i\in I_m}q_i\widehat P_i-C_{residual,m})$, em unidades |
+| Violação de capacidade | $v_{f,m}=\max(0,\sum_{i\in I_{f,m}}\tau_{i,f,m}q_i\widehat P_i-B_{residual,f,m})$, em horas |
 | Viabilidade | Verificar capacidade, margem e limites com tolerâncias registradas; distinguir inviabilidade de falha numérica |
-| Utilização residual esperada | $U_m=\sum_{i\in I_m}q_i\widehat P_i/C_{residual,m}$, somente para residual positiva |
-| Utilização efetiva esperada | $(\widehat D_{regular,m}+\sum_{i\in I_m}q_i\widehat P_i)/C_{efetiva,m}$, somente para capacidade efetiva positiva |
+| Utilização residual esperada | $U_{f,m}=\sum_{i\in I_{f,m}}\tau_{i,f,m}q_i\widehat P_i/B_{residual,f,m}$, somente para residual positiva |
+| Utilização efetiva esperada | $(\widehat L_{regular,f,m}+\sum_{i\in I_{f,m}}\tau_{i,f,m}q_i\widehat P_i)/B_{efetiva,f,m}$, somente para capacidade efetiva positiva |
+| Concentração comercial | Participação realizada da ACME Corporation e dos demais clientes no faturamento do mesmo período; comparar com a hipótese aproximada de 20% |
+| Escalabilidade | Vazão, memória e tempo por perfil de geração; distinguir linhas históricas, requisições de teste e dimensão das carteiras |
 | Tempo computacional | Tempo do solver e tempo total incluindo inferência e comunicação, com hardware e orçamento registrados |
 | Sensibilidade | Variação de preços, contribuição e viabilidade diante de custo, câmbio, eficiência, demanda e parâmetros do modelo |
-| Sobrecarga simulada | Frequência e magnitude de excesso de demanda realizada sobre capacidade, por máquina e cenário |
+| Sobrecarga simulada | Frequência e magnitude de excesso de demanda realizada sobre capacidade, por fábrica/recurso e cenário |
 
 Razões com denominador nulo ou negativo devem ser reportadas como não aplicáveis, acompanhadas do diagnóstico de capacidade. Resultados não foram calculados; a tabela define o protocolo futuro.
 
@@ -331,14 +429,14 @@ Os dados são sintéticos e não há validação comercial real. O comportamento
 
 A regressão logística pode não representar efeitos não lineares, mudanças temporais, endogeneidade do preço ou correlações entre propostas. Calibração não elimina erro de especificação nem assegura validade causal. A otimização pode explorar erros preditivos e extrapolações; os limites comerciais e o domínio de validação devem restringir essa exposição.
 
-A capacidade em expectativa não garante atendimento em todas as realizações, e a previsão regular também contém incerteza. O modelo preliminar não representa sequenciamento, estoques, preparações, múltiplos estágios, seleção de propostas ou decisões de capacidade. Cenários cambiais são análises de sensibilidade, não previsões próprias do dólar.
+A capacidade em expectativa não garante atendimento em todas as realizações, e a previsão regular também contém incerteza. A unidade e o roteiro de atendimento são parâmetros prévios. Não se otimiza a escolha da fábrica nem se representa sequenciamento, estoques, preparações, seleção de propostas ou decisões de capacidade. Coeficientes de carga em vários recursos não representam um escalonamento temporal da produção. Cenários cambiais são análises de sensibilidade, não previsões próprias do dólar.
 
 | Disciplina | Contrato planejado | Validação necessária |
 | --- | --- | --- |
-| ID | SKU/máquina, CPV, custo incremental, câmbio, horas, eficiência, demanda regular e capacidade residual por horizonte | Unidades, rateios, evitabilidade, exclusão de cotações e qualidade |
-| SD | Cotação, preço candidato, contexto, probabilidade e versão do modelo/pipeline | Contrato, sinal da sensibilidade a preço, calibração e rastreabilidade |
-| OS | Carteira, preços conjuntos, contribuição esperada, uso de capacidade e diagnóstico de viabilidade | Restrições originais, cenários, tolerâncias e reprodutibilidade |
+| ID | SKU/fábrica/recurso, elegibilidade, roteiro fixo, CPV, custo incremental, câmbio, produtividade, horas, eficiência, demanda regular e capacidade residual por horizonte | Unidades, rateios, evitabilidade, exclusão de cotações e qualidade |
+| SD | Cotação, cliente/segmento/Key Account, fábrica atribuída, preço candidato, contexto, probabilidade e versão do modelo/pipeline | Contrato, sinal da sensibilidade a preço, calibração e rastreabilidade |
+| OS | Carteira com atendimento fixo, preços conjuntos centralizados, contribuição esperada, carga por fábrica/recurso e diagnóstico de viabilidade | Restrições originais, cenários, tolerâncias e reprodutibilidade |
 
-Os [diagramas D2](diagramas/arquitetura.d2) permanecem como representação conceitual da integração ID–SD–OS; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
+O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação existente da expansão fabril e comercial planejada; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
 
-O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Implementação dos geradores adicionais, custo consolidado, modelo preditivo, solver e experimentos permanece pendente.
+O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Implementação de unidades fabris, clientes/segmentos, geradores nas escalas propostas, custo consolidado, modelo preditivo, solver e experimentos permanece pendente. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
