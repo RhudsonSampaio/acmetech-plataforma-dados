@@ -37,31 +37,9 @@ O ciclo de integração avalia preços candidatos: OS consulta a probabilidade d
 
 ## Arquitetura da Fundação (Entrega 1)
 
-```mermaid
-flowchart LR
-  subgraph Fontes["1. Fontes e Catálogo Operacional"]
-    SIM["Simulador IoT AcmeTech<br/>(3 máquinas, 4 sensores)"]
-    MONGO[("MongoDB<br/>Catálogo de Máquinas (Embedding)<br/>+ Custos Diretos por SKU")]
-  end
+![Arquitetura da Fundação: simulador IoT e catálogo MongoDB alimentam a ingestão Python, que grava Parquet na Bronze do SeaweedFS; Silver e Gold permanecem pendentes.](docs/diagramas/fundacao.svg)
 
-  subgraph Ingestao["2. Ingestão Batch (Docker / Python)"]
-    SEED["popular_catalogo.py<br/>(Upsert Idempotente)"]
-    ING["ingestao_bronze.py<br/>(Parquet + Partição por Data)"]
-  end
-
-  subgraph Lakehouse["3. Lakehouse (SeaweedFS / API S3)"]
-    BRONZE[("Camada Bronze<br/>s3://acmetech-lake/bronze/sensores/<br/>ano=YYYY/mes=MM/dia=DD/")]
-    SILVER[("Camada Silver<br/>(Entrega 2 - Spark)")]
-    GOLD[("Camada Gold<br/>(Entrega 2 - Custos Energéticos)")]
-  end
-
-  SEED -->|sincroniza metadados| MONGO
-  MONGO -->|lê máquinas ativas| ING
-  SIM -->|gera telemetria bruta| ING
-  ING -->|grava Parquet imutável| BRONZE
-  BRONZE -.->|próxima etapa| SILVER
-  SILVER -.->|próxima etapa| GOLD
-```
+Fonte: [fundacao.d2](docs/diagramas/fundacao.d2). Execute `make diagramas` para regenerar os diagramas integrado e da Fundação com D2 e TALA. A Bronze utiliza o prefixo `s3://acmetech-lake/bronze/sensores/ano=YYYY/mes=MM/dia=DD/`.
 
 ### Componentes Implementados
 

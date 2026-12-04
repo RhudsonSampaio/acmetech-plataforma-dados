@@ -18,3 +18,4 @@ D2 ?= d2
 .PHONY: diagramas
 diagramas:
 	$(D2) --layout=tala docs/diagramas/arquitetura.d2 docs/diagramas/arquitetura.svg
+	$(D2) --layout=tala docs/diagramas/fundacao.d2 docs/diagramas/fundacao.svg

@@ -1,0 +1,178 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme-id: 0
+    dark-theme-id: 200
+    pad: 32
+  }
+}
+
+direction: down
+style.fill: transparent
+
+classes: {
+  bloco: {
+    label.near: top-center
+    style: {
+      border-radius: 16
+      stroke-width: 1
+      font-size: 22
+      bold: true
+    }
+    width: 1000
+    height: 188
+  }
+  pendente: {
+    width: 260
+    height: 68
+    style: {
+      fill: "#F3F4F6"
+      stroke: "#A7AFBA"
+      font-color: "#263344"
+      stroke-width: 1
+      stroke-dash: 3
+      border-radius: 10
+      font-size: 18
+    }
+  }
+  implementado: {
+    width: 260
+    height: 68
+    style: {
+      stroke-width: 1
+      border-radius: 10
+      font-size: 18
+      fill: "#E5F2E8"
+      stroke: "#7DA78A"
+      stroke-dash: 0
+      font-color: "#23452E"
+    }
+  }
+  fluxo: {
+    style: {
+      stroke: "#7B8798"
+      stroke-width: 1
+    }
+    target-arrowhead.style: {
+      fill: "#7B8798"
+      stroke: "#7B8798"
+    }
+  }
+  previsto: {
+    style: {
+      stroke: "#7B8798"
+      stroke-width: 1
+      stroke-dash: 4
+    }
+    target-arrowhead.style: {
+      fill: "#7B8798"
+      stroke: "#7B8798"
+    }
+  }
+}
+
+fontes: Fontes e catálogo operacional {
+  class: bloco
+  top: 0
+  left: 0
+  style: {
+    fill: "#EFF6FD"
+    stroke: "#6E9BCA"
+    font-color: "#245383"
+  }
+  simulador: "Simulador IoT\n3 máquinas · 4 sensores por máquina" {
+    class: implementado
+    width: 360
+    top: 0
+    left: 0
+  }
+  mongo: "MongoDB\nMáquinas, sensores e custos por SKU" {
+    class: implementado
+    width: 360
+    top: 0
+    left: 520
+  }
+}
+
+batch: Ingestão batch {
+  class: bloco
+  label.near: top-left
+  top: 328
+  left: 0
+  style: {
+    fill: "#EFF6FD"
+    stroke: "#6E9BCA"
+    font-color: "#245383"
+  }
+  ingestao: "ingestao_bronze.py\nParquet particionado por data" {
+    class: implementado
+    width: 360
+    top: 0
+    left: 0
+  }
+  catalogo: "popular_catalogo.py\nUpsert do catálogo" {
+    class: implementado
+    width: 360
+    top: 0
+    left: 520
+  }
+}
+
+lake: Lakehouse · SeaweedFS / API S3 {
+  class: bloco
+  top: 656
+  left: 0
+  style: {
+    fill: "#EFF6FD"
+    stroke: "#6E9BCA"
+    font-color: "#245383"
+  }
+  bronze: "Bronze\nTelemetria bruta" {
+    class: implementado
+    top: 0
+    left: 0
+  }
+  silver: "Silver · Spark\nEntrega 2" {
+    class: pendente
+    top: 0
+    left: 310
+  }
+  gold: "Gold · Custos energéticos\nEntrega 2" {
+    class: pendente
+    top: 0
+    left: 620
+  }
+  bronze -> silver: {class: previsto}
+  silver -> gold: {class: previsto}
+}
+
+batch.catalogo -> fontes.mongo: {class: fluxo}
+fontes.mongo -> batch.ingestao: {class: fluxo}
+fontes.simulador -> batch.ingestao: {class: fluxo}
+batch.ingestao -> lake.bronze: {class: fluxo}
+
+legenda: {
+  label: "Status · setas tracejadas indicam fluxos previstos"
+  label.near: bottom-center
+  near: bottom-center
+  grid-rows: 1
+  grid-gap: 24
+  style: {
+    fill: transparent
+    stroke: transparent
+    font-size: 14
+    font-color: "#7B8798"
+  }
+  implementado: Implementado {
+    class: implementado
+    width: 180
+    height: 40
+    style.font-size: 14
+  }
+  pendente: Pendente {
+    class: pendente
+    width: 180
+    height: 40
+    style.font-size: 14
+  }
+}
