@@ -7,55 +7,62 @@ A implementação presente corresponde à Fundação de ID: telemetria IoT de 3 
 ## Arquitetura Integrada
 
 ```mermaid
-flowchart LR
-  subgraph ID["Integração de Dados — ID"]
-    direction TB
-    FONTES["Simulador IoT e catálogo MongoDB<br/>Implementado"]
-    BR["Ingestão Python e Bronze Parquet<br/>SeaweedFS / S3 — Implementado"]
-    SG["Spark: Silver e Gold<br/>Pendente"]
-    CUSTO["Estimativa de custo por SKU<br/>Pendente"]
-    BI["Airflow e dashboard<br/>Pendente"]
-    STREAM["Streaming, alertas, API externa e qualidade<br/>Pendente"]
-    FONTES --> BR
-    BR -.-> SG
-    SG -.-> CUSTO
-    SG -.-> BI
-    STREAM -.-> SG
+---
+config:
+  flowchart:
+    nodeSpacing: 32
+    rankSpacing: 40
+    curve: linear
+---
+flowchart TB
+  subgraph ENTRADAS[" "]
+    direction LR
+
+    subgraph ID["Integração de Dados II"]
+      direction TB
+      FONTES["Catálogo e telemetria"]
+      BRONZE["Ingestão Bronze"]
+      CUSTO["Silver e Gold<br/>Estimativa de custo"]
+      FONTES --> BRONZE
+      BRONZE -.-> CUSTO
+    end
+
+    subgraph SD["Sistemas Distribuídos"]
+      direction TB
+      GATEWAY["Gateway<br/>Síncrono e lote via Kafka"]
+      INFERENCIA["Regressão logística"]
+      ACEITE["Probabilidade de aceite"]
+      GATEWAY -.-> INFERENCIA
+      INFERENCIA -.-> ACEITE
+    end
   end
 
-  subgraph SD["Sistemas Distribuídos — SD"]
+  subgraph OS["Otimização de Sistemas"]
     direction TB
-    GW["Gateway e Compose dos serviços SD<br/>Pendente"]
-    LR["Regressão logística<br/>Inferência síncrona — Pendente"]
-    KAFKA["Kafka e processamento em lote assíncrono<br/>Pendente"]
-    OPS["Kubernetes, HPA, resiliência,<br/>segurança e observabilidade — Pendente"]
-    GW -.-> LR
-    GW -.-> KAFKA
-    KAFKA -.-> LR
-    OPS -.-> GW
+    MODELO["Custo e probabilidade de aceite"]
+    PRECO["Margem esperada máxima<br/>Restrições de preço"]
+    MODELO -.-> PRECO
   end
 
-  subgraph OS["Otimização de Sistemas — OS"]
-    direction TB
-    OPT["Maximização da margem de contribuição esperada<br/>Restrições de preço — Pendente"]
-    EXP["Modelagem, implementação,<br/>experimentos e artigo — Pendentes"]
-    OPT -.-> EXP
-  end
+  ID -.->|Custo estimado| OS
+  SD -.->|Probabilidade de aceite| OS
 
-  CUSTO -.->|custo estimado| OPT
-  OPT -.->|preço candidato e contexto| GW
-  LR -.->|probabilidade de aceite| OPT
+  LEGENDA["Verde: implementado · Neutro: pendente<br/>Setas tracejadas: fluxo previsto"]
+  OS ~~~ LEGENDA
 
-  classDef implementado fill:#dcfce7,stroke:#15803d,color:#14532d;
-  classDef pendente fill:#fef3c7,stroke:#a16207,color:#713f12,stroke-dasharray:5 5;
-  class FONTES,BR implementado;
-  class SG,CUSTO,BI,STREAM,GW,LR,KAFKA,OPS,OPT,EXP pendente;
-  style ID fill:#eff6ff,stroke:#2563eb
-  style SD fill:#f5f3ff,stroke:#7c3aed
-  style OS fill:#fff7ed,stroke:#ea580c
+  classDef implementado fill:#e6f4ea,stroke:#6f9d7a,color:#203b29,stroke-width:1px;
+  classDef pendente fill:#f3f4f6,stroke:#9ca3af,color:#24292f,stroke-width:1px,stroke-dasharray:3 3;
+  classDef legenda fill:transparent,stroke:transparent,font-size:11px;
+  class FONTES,BRONZE implementado;
+  class CUSTO,GATEWAY,INFERENCIA,ACEITE,MODELO,PRECO pendente;
+  class LEGENDA legenda;
+  style ENTRADAS fill:transparent,stroke:transparent
+  style ID fill:transparent,stroke:#3b82f6,stroke-width:2px
+  style SD fill:transparent,stroke:#a78bfa,stroke-width:2px
+  style OS fill:transparent,stroke:#d99a24,stroke-width:2px
 ```
 
-**Legenda:** verde e borda contínua = implementado; amarelo e borda tracejada = pendente. Setas contínuas representam fluxos existentes; tracejadas, integrações previstas. O Compose atual executa a Fundação de ID; a composição dos serviços de SD ainda está pendente.
+**Legenda:** verde e borda contínua = implementado; fundo neutro e borda tracejada = pendente. Setas contínuas representam fluxos existentes; tracejadas, integrações previstas. O Compose atual executa a Fundação de ID; a composição dos serviços de SD ainda está pendente.
 
 O ciclo de integração avalia preços candidatos: OS consulta a probabilidade de aceite em SD e combina o resultado com o custo estimado por ID. Programação não linear e gradiente projetado são alternativas em discussão, sem decisão definitiva de método ou algoritmo.
 
