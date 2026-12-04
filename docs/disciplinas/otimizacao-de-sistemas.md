@@ -6,7 +6,7 @@ Maximizar a contribuição econômica esperada de uma carteira de cotações B2B
 
 ## Requisitos e entregas
 
-Prazo a confirmar. As entregas previstas são modelagem matemática, implementação, experimentos reproduzíveis e artigo científico.
+Prazo oficial: **06/12/2026 — trabalho final e artigo científico**. A entrega abrange modelagem matemática, implementação, experimentos reproduzíveis e artigo; permanece pendente. Essa data coincide com a meta interna da versão final integrada das três disciplinas, sem limitar o escopo a um MVP.
 
 A modelagem deve explicitar variáveis de decisão, unidades, função objetivo, hipóteses de demanda, domínio viável e critérios de parada. O método deve ser escolhido com base nas propriedades do problema e nos resultados experimentais. **Programação não linear e gradiente projetado são alternativas em discussão, sem decisão definitiva.**
 
@@ -41,9 +41,11 @@ Programação não linear é uma classe de formulação; gradiente projetado é 
 
 O [ADR-003](../adr/003-portabilidade-e-implantacao-aws.md) mantém a precificação centralizada e distribui produtores e serviços, sem alterar a função objetivo, os três SKUs ou a fábrica de atendimento fixada previamente. Custo, capacidade e probabilidade deverão ser consumidos com versão e período conhecidos; atraso de telemetria não poderá ser tratado automaticamente como custo/demanda zero.
 
-Prever solver Python e regressão logística Scikit-learn nos dois ambientes, empacotados em containers, com aplicação web local e implantação completa na AWS. Inferência/otimização e interface deverão integrar os microsserviços em Kubernetes/EC2 propostos, com parâmetros e credenciais externos. A execução local permanecerá independente de créditos ou disponibilidade da AWS.
+Prever solver Python e regressão logística Scikit-learn em containers locais, integrados à aplicação web de precificação via localhost. Compose organiza os serviços e kind atende aos ensaios Kubernetes. Prometheus/Grafana deverão apoiar observabilidade junto aos logs. AWS fica fora da versão acadêmica; contratos, dependências fixadas e configuração externa preservam portabilidade futura.
 
-No prazo de OS, ainda a confirmar, comparar implantação usando carteira, fábrica, modelo, custos, sementes e tolerâncias fixados. Separar tempo do solver de inferência, rede e filas, medir latência de ponta a ponta e preservar o resultado econômico sob migração de ambiente. Avaliar entradas desatualizadas/indisponíveis, recuperação e rastreabilidade sem transformar réplicas computacionais em demanda ou capacidade industrial. Empacotamento, interface e experimentos permanecem pendentes.
+Até 06/12/2026, validar modelo, método, experimentos e artigo com carteira, fábrica, custos, sementes e tolerâncias registrados. Separar tempo do solver de inferência, rede e filas. Comparar configurações locais mantendo entradas e resultados econômicos reconciliáveis; avaliar fontes desatualizadas/indisponíveis e recuperação sem transformar réplicas em demanda ou capacidade. Empacotamento, solver, interface e experimentos continuam pendentes.
+
+Adicionar comandos de otimização, experimentos e demonstração de OS ao Makefile somente após implementação e validação, documentando-os em `make help`. Preservar cada etapa por tag de commit validado, documentação específica, testes e evidências. Após domingo, planejar submissões, apresentações, estudos e eventuais correções; nenhuma exigência científica é removida pela meta interna.
 
 ## Implementação existente
 
@@ -53,7 +55,7 @@ Esses parâmetros ainda não constituem custo unitário consolidado. O cálculo 
 
 ## Próximas etapas
 
-1. Confirmar prazo, escopo dos experimentos e estrutura do artigo científico.
+1. Organizar a entrega de 06/12, detalhando experimentos e estrutura do artigo científico conforme os critérios do roadmap.
 2. Validar a formulação preliminar da carteira, unidades, horizonte, custo incremental, base da margem e capacidade em expectativa; definir tratamento operacional da inviabilidade.
 3. Acordar contratos com ID e SD, incluindo fábrica atribuída, roteiro, carga técnica, CPV, custo incremental e capacidade residual por unidade/recurso, demanda regular, câmbio e versões.
 4. Avaliar a formulação não linear e a aplicabilidade de gradiente projetado; justificar a escolha antes da implementação.

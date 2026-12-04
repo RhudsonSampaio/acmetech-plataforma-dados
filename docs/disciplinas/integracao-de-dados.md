@@ -35,9 +35,11 @@ Essa evolução não altera o escopo da Entrega 1, os dados cadastrados ou as da
 
 Conforme o [ADR-003](../adr/003-portabilidade-e-implantacao-aws.md), cada fábrica terá produtores IoT logicamente independentes, executáveis no mesmo host, e o processamento analítico será centralizado. Kafka transportará telemetria com fábrica, máquina, origem, evento e tempo identificados; definir esquema, particionamento, retenção e tratamento de reentregas sem pressupor idempotência da Bronze.
 
-Desenvolver Spark/Airflow em containers locais e prever execução open source em EC2; manter SeaweedFS local e Amazon S3 como destino AWS proposto, com configurações, credenciais e dados persistentes separados dos containers. A migração ainda exige adaptação/validação do cliente S3, reconciliação de Parquet e restauração dos metadados. A Fundação atual permanece em lotes, sem alteração de cadastro ou infraestrutura nesta etapa.
+Executar Spark e Airflow em containers locais, com SeaweedFS como lakehouse e MongoDB como catálogo. Compose organiza os serviços; Kubernetes local com kind compõe os experimentos integrados. Preservar compatibilidade S3, configuração externa e persistência, validando restauração e reconciliação dos Parquets/metadados. AWS fica fora da versão acadêmica; portabilidade futura não exige outro armazenamento agora. A Fundação permanece em lotes, sem alteração de cadastro ou infraestrutura nesta etapa.
 
-Preservar a Entrega 2 em 08/12 e a Entrega 3 em 17/12. Na evolução de streaming/qualidade, validar continuidade entre fábricas durante falha isolada, atraso, duplicatas, recuperação e atualidade do custo/capacidade. A implantação final abrangerá os pipelines e o armazenamento junto aos demais serviços; deve permanecer um caminho funcional local independente da AWS.
+Preservar a Entrega 2 em 08/12 e a Entrega 3 em 17/12. A meta interna de 06/12/2026 abrange a versão final integrada, incluindo Silver/Gold, Spark, Airflow, dashboard, streaming, alertas, API externa e qualidade. Manter o requisito de integração externa com tratamento de indisponibilidade e alternativa local reproduzível. Na evolução de streaming, medir atraso, duplicatas, continuidade entre fábricas e recuperação; integrar evidências ao Prometheus/Grafana quando disponíveis.
+
+Centralizar execução de pipelines, testes e demonstrações no Makefile, adicionando alvos apenas após validação e descrevendo-os em `make help`. Preservar entregas intermediárias com documentação específica, testes, evidências e tags de commits validados. Após 06/12, concentrar o planejamento em submissões, apresentações, estudos e correções. A meta não declara conclusão dos itens pendentes.
 
 ## Evidência comercial disponível em SD
 

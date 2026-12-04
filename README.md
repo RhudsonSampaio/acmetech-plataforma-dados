@@ -40,11 +40,15 @@ Código: [comercial](comercial/). Configuração: [comercial-v1.json](configs/co
 
 A proposta é ter produtores IoT independentes na matriz e nas duas filiais, comunicando-se por Kafka com o processamento analítico e a precificação centralizados. Essa separação é lógica; não exige uma máquina física por fábrica. O desenvolvimento segue local, com Compose e kind multinó quando os recursos permitirem.
 
-Na etapa final, a plataforma completa deverá rodar na AWS: S3 no lugar do SeaweedFS, MongoDB/Kafka/Spark/Airflow open source em EC2 e microsserviços de inferência, otimização e interface web em Kubernetes sobre EC2. A topologia depende dos créditos, permissões e limites da AWS Academy, sem assumir EKS, MSK ou MWAA. A versão local deverá continuar funcionando mesmo sem acesso à AWS.
+A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação e o modelo offline já existem; os demais componentes continuam pendentes.
 
-![Implantação conceitual: produtores das três fábricas enviam eventos por Kafka; local e AWS são alternativas de ambiente, com serviços centrais e persistência. A Fundação e o pipeline de aceite offline estão implementados localmente.](docs/diagramas/implantacao.svg)
+O Makefile centraliza a operação, e o GitHub mantém o versionamento. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
 
-Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) detalha os componentes, a portabilidade, a migração e o controle de custos/segurança. Kafka, kind e a implantação AWS continuam propostos; esta etapa não instala serviços nem cria recursos de nuvem.
+![Implantação local: produtores das três fábricas convergem para Kafka e serviços centrais em Compose, com kind para replicação e recuperação e Prometheus/Grafana para observabilidade. Verde indica componentes existentes; neutro, pendentes.](docs/diagramas/implantacao.svg)
+
+Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) consolida a execução local, a persistência e a portabilidade. O nome histórico do arquivo foi preservado; a estratégia AWS foi substituída.
+
+Use `make help` para consultar os comandos disponíveis. Novos alvos de pipelines, otimização, kind, observabilidade e demonstrações por disciplina serão incorporados conforme cada componente for implementado e validado; ainda não estão disponíveis.
 
 ## Entregas e Documentação
 
@@ -53,10 +57,12 @@ Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regener
 | 21/11/2026 | SD | Checkpoint 1 | Entregue (conforme cronograma) |
 | 24/11/2026 | ID | Entrega 1 — Fundação | Entregue |
 | 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Parcial: gerador/modelo offline validados; gateway/Kafka pendentes |
+| 06/12/2026 | OS | Trabalho final e artigo científico | Pendente |
 | 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | Pendente |
 | 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
 | 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
-| A confirmar | OS | Modelagem, implementação, experimentos e artigo científico | Pendente |
+
+O prazo interno pretendido é **06/12/2026 (domingo)** para concluir a versão final integrada das três disciplinas, com todos os requisitos funcionais, científicos e tecnológicos, não apenas um MVP. Os prazos oficiais acima e as etapas intermediárias permanecem; a meta interna não marca pendências como concluídas. Cada etapa deverá preservar documentação, testes, evidências e tags de commits validados. Após domingo, o foco passa a submissões, apresentações, estudos e eventuais correções.
 
 Documentação do projeto:
 
@@ -104,14 +110,19 @@ Fonte: [fundacao.d2](docs/diagramas/fundacao.d2) (`make diagramas` atualiza os d
    make inspecionar
    ```
 
-4. Para encerrar e remover volumes:
+4. Para encerrar preservando os volumes:
+   ```bash
+   make parar
+   ```
+
+   Para reiniciar a Fundação do zero, removendo os volumes:
    ```bash
    make derrubar
    ```
 
 ## Interfaces Visuais (Navegador)
 
-Com os containers em execução (`make subir`), acesse:
+Consulte `make interfaces`. Com os containers em execução (`make subir`), acesse:
 
 * **SeaweedFS Filer UI (buckets e arquivos Parquet):** http://localhost:8888
 * **SeaweedFS Master UI (cluster e volumes):** http://localhost:9333
@@ -121,5 +132,5 @@ Com os containers em execução (`make subir`), acesse:
 
 * [ADR-001: Armazenamento Analítico em Lakehouse (SeaweedFS + Medalhão)](docs/adr/001-lakehouse-medalhao.md)
 * [ADR-002: Catálogo Operacional e Custos Diretos em MongoDB](docs/adr/002-catalogo-nosql-mongodb.md)
-* [ADR-003: Arquitetura Distribuída, Portabilidade e Implantação na AWS](docs/adr/003-portabilidade-e-implantacao-aws.md)
+* [ADR-003: Arquitetura Distribuída, Execução Local e Portabilidade](docs/adr/003-portabilidade-e-implantacao-aws.md)
 * [Runbook Operacional](docs/runbook.md)

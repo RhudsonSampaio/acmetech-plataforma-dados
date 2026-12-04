@@ -102,13 +102,13 @@ origens: Produtores IoT independentes · propostos {
   }
 }
 
-kafka: "Kafka · contrato assíncrono\nLocal ou AWS" {
+kafka: "Kafka · mensageria local\nTelemetria e lotes comerciais" {
   class: pendente
   top: 280
   left: 336
 }
 
-local: Local · desenvolvimento {
+local: Local · dados e serviços {
   class: bloco
   top: 460
   left: 0
@@ -122,7 +122,7 @@ local: Local · desenvolvimento {
     top: 0
     left: 0
   }
-  pipelines: "Kafka · Spark · Airflow\nContainers Docker" {
+  pipelines: "Spark · Airflow\nProcessamento e orquestração" {
     class: pendente
     top: 110
     left: 0
@@ -132,7 +132,7 @@ local: Local · desenvolvimento {
     top: 220
     left: 0
   }
-  servicos: "Inferência · otimização · web\nCompose / kind se viável" {
+  servicos: "Inferência · otimização · web\nInterface via localhost" {
     class: pendente
     top: 330
     left: 0
@@ -142,7 +142,7 @@ local: Local · desenvolvimento {
   modelo -> servicos: {class: previsto}
 }
 
-aws: AWS · implantação proposta {
+distribuicao: Local · distribuição e observabilidade {
   class: bloco
   top: 460
   left: 552
@@ -151,39 +151,45 @@ aws: AWS · implantação proposta {
     stroke: "#A38AC9"
     font-color: "#68448E"
   }
-  dados: "Amazon S3 · lakehouse\nVolumes persistentes na EC2" {
+  cluster: "Kubernetes · kind\nNós locais em containers" {
     class: pendente
     top: 0
     left: 0
   }
-  pipelines: "MongoDB · Kafka · Spark · Airflow\nContainers em EC2" {
+  escala: "Réplicas · HPA\nEscalabilidade sob carga" {
     class: pendente
     top: 110
     left: 0
   }
-  modelo: "Artefato Scikit-learn\nImplantação pendente" {
+  resiliencia: "Falhas e recuperação\nEstado persistente" {
     class: pendente
     top: 220
     left: 0
   }
-  servicos: "Inferência · otimização · web\nKubernetes em EC2" {
+  metricas: "Prometheus · Grafana\nMétricas, logs e evidências" {
     class: pendente
     top: 330
     left: 0
   }
-  dados -> pipelines: {class: previsto}
-  pipelines -> modelo: {class: previsto}
-  modelo -> servicos: {class: previsto}
+  cluster -> escala: {class: previsto}
+  escala -> resiliencia: {class: previsto}
+  resiliencia -> metricas: {class: previsto}
+}
+
+operacao: "Makefile · GitHub\nOperação e versionamento" {
+  class: implementado
+  top: 1070
+  left: 336
 }
 
 origens.matriz -> kafka: {class: previsto}
 origens.filial01 -> kafka: {class: previsto}
 origens.filial02 -> kafka: {class: previsto}
 kafka -> local: {class: previsto}
-kafka -> aws: {class: previsto}
+local -> distribuicao: {class: previsto}
 
 legenda: {
-  label: "Ambientes alternativos · Setas tracejadas: proposta\nSem replicação automática entre local e AWS"
+  label: "Execução integralmente local · Setas tracejadas: proposta\nCompose e kind: responsabilidades definidas por serviço"
   label.near: bottom-center
   near: bottom-center
   grid-rows: 1

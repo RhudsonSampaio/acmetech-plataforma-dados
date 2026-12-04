@@ -2,7 +2,7 @@
 
 ## Escopo e situação
 
-Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação de ID; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
+Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação de ID e o gerador/modelo comercial offline de SD; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
 
 ## Evolução conceitual da modelagem
 
@@ -47,35 +47,73 @@ Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três m
 
 **Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. Geração e avaliação comercial offline estão validadas; expansão industrial e experimentos de otimização permanecem pendentes.
 
-## Arquitetura distribuída, portabilidade e implantação — planejadas
+## Estratégia de desenvolvimento e entregas acadêmicas
 
-Diretriz: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de implantação](diagramas/implantacao.svg) separa a Fundação local implementada dos serviços e ambientes propostos. Não se exige host físico por fábrica, e a disponibilidade da AWS não deverá impedir o funcionamento local.
+**Prazo interno pretendido: 06/12/2026 (domingo)** para concluir a versão final integrada de ID, SD e OS, incluindo todos os requisitos funcionais, científicos e tecnológicos, experimentos e artigo científico. A meta não se limita a um MVP e não antecipa o status de conclusão. Os prazos oficiais e as etapas intermediárias continuam válidos.
 
-- [x] Documentar produtores independentes, centralização analítica/comercial e estratégia local/AWS.
-- [x] Registrar mapa de componentes, requisitos de portabilidade, validação e encerramento em ADR e diagrama específicos.
+| Tipo de prazo | Data | Marco |
+| --- | --- | --- |
+| Oficial — SD | 04/12/2026 | Checkpoint 2 |
+| Interno — integração | 06/12/2026 | Versão final integrada das três disciplinas |
+| Oficial — OS | 06/12/2026 | Trabalho final e artigo científico |
+| Oficial — ID | 08/12/2026 | Entrega 2 |
+| Oficial — SD | 14/12/2026 | Entrega final |
+| Oficial — ID | 17/12/2026 | Entrega 3 |
+
+- [ ] Concluir e validar cada etapa intermediária com documentação específica, comandos, testes e evidências de execução.
+- [ ] Preservar cada entrega em tag acadêmica vinculada ao commit validado, sem mover tags anteriores ou incluir trabalho ainda não validado no escopo declarado.
+- [ ] Validar até 06/12 o fluxo completo de dados, inferência, otimização e interface, incluindo Kubernetes/HPA, segurança, observabilidade, experimentos científicos e artigo de OS.
+- [ ] Registrar na documentação de cada marco as versões, resultados, limitações e pendências efetivamente observadas.
+- [ ] Após domingo, concentrar o planejamento nas submissões, apresentações, estudos e eventuais correções, preservando os marcos oficiais.
+
+Esta revisão registra o planejamento; não cria tags, não altera entregas históricas e não comprova que a meta integrada foi cumprida. Se houver pendência em 06/12, registrá-la explicitamente, sem reduzir o escopo ou marcar requisitos como concluídos.
+
+## Arquitetura distribuída, portabilidade e implantação local
+
+Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de implantação](diagramas/implantacao.svg) separa a Fundação e o modelo offline existentes dos componentes locais pendentes. Não se exige host físico por fábrica. AWS e outras infraestruturas externas ficam fora desta versão acadêmica; a portabilidade futura é preservada.
+
+- [x] Documentar produtores independentes, centralização analítica/comercial e execução integralmente local.
+- [x] Registrar componentes, persistência, portabilidade e critérios de validação no ADR e no diagrama.
 - [ ] Implementar produtores IoT por unidade, com identificação de fábrica, máquina, origem e evento; preservar o cadastro original.
-- [ ] Definir e implementar tópicos, chaves, esquemas, grupos, correlação, confirmações e políticas de recuperação Kafka para telemetria e lotes comerciais.
-- [ ] Containerizar os serviços restantes, versionar dependências/imagens e separar configurações locais e AWS, sem segredos no código.
-- [ ] Validar operações S3 nos dois armazenamentos, adaptando futuramente endpoint, região e resolução de credenciais do cliente atual.
-- [ ] Definir volumes, offsets, backups, restauração e retenção fora do ciclo dos containers; verificar idempotência após falhas.
-- [ ] Dimensionar kind multinó conforme CPU/memória/disco e registrar o perfil realmente executado; manter um caminho local funcional.
-- [ ] Executar ensaios de escalabilidade, latência, interrupção de produtor e recuperação de consumidor/nó/broker conforme a topologia disponível.
-- [ ] Conferir créditos, permissões, regiões e cotas da AWS Academy; definir EC2/S3 e Kubernetes autogerido sem exigir EKS, MSK ou MWAA.
-- [ ] Preparar procedimentos reproduzíveis de implantação, migração com reconciliação de dados, rollback e encerramento com inventário de custos.
-- [ ] Validar a plataforma completa na AWS: armazenamento, pipelines, inferência, otimização e interface web de precificação; demonstrar também execução local com AWS indisponível.
+- [ ] Implementar Kafka local com tópicos, chaves, esquemas, grupos, correlação, confirmações e recuperação para telemetria e lotes comerciais.
+- [ ] Containerizar os serviços restantes e versionar dependências/imagens; externalizar configuração e credenciais, sem segredos no código.
+- [ ] Validar leitura/escrita, listagem e autenticação S3 no SeaweedFS, mantendo formatos e contratos portáveis.
+- [ ] Definir volumes, offsets, backups, restauração e retenção; verificar idempotência após falhas.
+- [ ] Implantar Kubernetes local com kind e HPA; dimensionar nós/réplicas à CPU, memória e disco e registrar a topologia efetiva.
+- [ ] Executar ensaios de escalabilidade, latência, interrupção de produtor e recuperação de consumidor/nó/broker.
+- [ ] Implementar Prometheus e Grafana, correlacionando métricas com logs, eventos e requisições.
+- [ ] Validar procedimentos locais reproduzíveis de implantação, restauração, rollback e encerramento, com controle de recursos e segurança.
+- [ ] Validar armazenamento, pipelines, inferência, otimização e interface web de precificação via localhost.
 
-| Marco existente | Relação com a evolução proposta |
-| --- | --- |
-| SD — 04/12, Checkpoint 2 | Preservar Compose, gateway, inferência síncrona e lote Kafka como escopo; registrar contratos que permitam portabilidade futura |
-| ID — 08/12, Entrega 2 | Preservar Spark, Silver/Gold, Airflow e dashboard; planejar armazenamento e configuração portáveis |
-| SD — 14/12, final | Planejar Kubernetes, HPA, segurança, observabilidade e falhas; usar kind multinó conforme recursos e definir topologia de nuvem autorizada |
-| ID — 17/12, Entrega 3 | Integrar telemetria assíncrona das unidades, streaming, alertas, API externa e qualidade, com rastreabilidade |
-| OS — prazo a confirmar | Empacotar inferência consumida/solver e integrar a interface, mantendo atendimento fixo e resultados reproduzíveis |
-| Implantação final completa | Compatibilizar as entregas integradas e a conta AWS Academy; data operacional a confirmar, sem alterar os prazos acadêmicos acima |
+**Dependências:** serviços funcionais, contratos estáveis, persistência, ambiente local dimensionado e controles de acesso. Compose mantém a operação local; kind cobre os requisitos de replicação, HPA e recuperação. A retirada da AWS não remove nenhum requisito acadêmico.
 
-**Dependências:** serviços funcionais e contratos estáveis, persistência, ambiente local dimensionado, permissões/créditos AWS confirmados e plano de custos/segurança. Não se pressupõe que uma única EC2 comporte toda a plataforma, nem que existam instâncias suficientes para alta disponibilidade.
+**Critérios de validação:** reproduzir uma cotação de ponta a ponta, reconciliar versões/dados após restauração e medir latência, vazão, lag, perdas/duplicatas e recuperação por fábrica. Demonstrar continuidade dos demais produtores em falha isolada e registrar consumo local de CPU/memória/disco. Distinguir falhas lógicas em kind de falha física do host. Limitação de recursos exige registrar o ensaio não realizado, sem declará-lo entregue.
 
-**Critérios de validação:** executar a mesma cotação de ponta a ponta nos ambientes; reconciliar dados migrados e versões; medir latência, vazão, lag, perdas/duplicatas e recuperação por fábrica; demonstrar continuidade dos demais produtores durante falha isolada; recuperar estado persistente; registrar custo e encerramento dos recursos temporários. Distinguir falhas lógicas em kind de falhas entre hosts. Se AWS ou ensaios multinó não forem possíveis, registrar bloqueios e preservar a demonstração local, sem marcar esses itens como entregues.
+## Gerenciamento centralizado pelo Makefile
+
+`make help` é o catálogo dos comandos efetivamente disponíveis. Os alvos abaixo não implicam que a plataforma completa já exista.
+
+| Operação disponível | Comando | Condição |
+| --- | --- | --- |
+| Construir e subir a Fundação | `make subir` | Docker Compose e `.env` preparados |
+| Encerrar preservando volumes | `make parar` | Docker Compose disponível |
+| Reset com exclusão de volumes | `make derrubar` | Exportar previamente dados/evidências necessários |
+| Logs e interfaces configuradas | `make logs`, `make interfaces` | Logs exigem serviços em execução; interfaces apenas lista URLs |
+| Inspecionar e reexecutar Bronze | `make inspecionar`, `make pipeline-bronze` | Fundação saudável e catálogo carregado; reexecução gera novos eventos |
+| Gerar dados comerciais | `make gerar-comercial` | Ambiente Python de SD e diretório de saída novo |
+| Treinar e avaliar modelo | `make treinar-comercial` | Dados gerados; avaliação e baseline fazem parte do treinamento |
+| Testes da Fundação / suíte local | `make testar`, `make testar-comercial` | Container da Fundação / ambiente Python de SD |
+| Regenerar SVGs | `make diagramas` | D2 0.9+ com TALA |
+
+Evolução dos comandos, sem criar alvos fictícios:
+
+- [ ] Adicionar execução de Spark/Silver/Gold e DAGs somente após pipelines e reexecução validados.
+- [ ] Adicionar execução da otimização após solver e verificações de viabilidade disponíveis.
+- [ ] Adicionar implantação/remoção kind após manifestos, persistência, HPA e recuperação testados.
+- [ ] Adicionar operação de Prometheus/Grafana e novas interfaces após configuração e evidências disponíveis.
+- [ ] Adicionar demonstrações por ID, SD, OS e integração após roteiros reproduzíveis e critérios de aceite atendidos.
+
+**Critério de inclusão:** alvo executa funcionalidade existente, documenta pré-requisitos, propaga falhas e aparece em `make help`. Validar os comandos do roteiro de cada entrega e guardar resultados junto à documentação do marco.
 
 ## Cronograma e dependências
 
@@ -84,10 +122,10 @@ Diretriz: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de 
 | 21/11/2026 | SD — Checkpoint 1, entregue | Escopo acadêmico do checkpoint | Entrega informada; artefatos não identificados no repositório |
 | 24/11/2026 | ID — Entrega 1, entregue | Docker Compose, MongoDB, SeaweedFS | Catálogo, ingestão Bronze, teste do simulador, ADRs e runbook presentes |
 | 04/12/2026 | SD — Checkpoint 2 | Contrato de inferência, modelo e infraestrutura de mensageria | Compose, gateway, inferência síncrona e lote assíncrono via Kafka demonstrados |
+| 06/12/2026 | OS — Trabalho final e artigo científico | Custo de ID, probabilidade de SD e restrições acordadas | Modelagem, implementação, experimentos e artigo científico |
 | 08/12/2026 | ID — Entrega 2 | Fundação, regras de qualidade e cálculo de custos | Spark, Silver, Gold, Airflow e dashboard validados |
 | 14/12/2026 | SD — Entrega final | Checkpoint 2 e métricas de carga | Kubernetes, HPA, resiliência, segurança e observabilidade demonstrados |
 | 17/12/2026 | ID — Entrega 3 | Entrega 2, fonte de streaming e API externa definida | Streaming, alertas, integração externa e qualidade validados |
-| A confirmar | OS — Entrega | Custo de ID, probabilidade de SD e restrições acordadas | Modelagem, implementação, experimentos e artigo científico |
 
 ## Fundação — ID, Entrega 1
 
@@ -103,7 +141,6 @@ Diretriz: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de 
 ## SD — Checkpoint 2, 04/12
 
 **Primeira etapa validada:** geração comercial Parquet e configuração v1, histórico causal, Pipeline/ColumnTransformer/OneHotEncoder/LogisticRegression, cortes temporais 70/15/15 com purga, baseline, recortes, calibração, seleção do indicador Key Account e monotonicidade. [Execução e resultados](resultados/aceite-v1.md): 10 mil/500 mil cotações, 27 testes aprovados. Perfil de 5 milhões não executado. A referência da matriz não comprova capacidade industrial e as filiais permanecem sem validação.
-
 
 - [x] Implementar contrato Python de predição, persistência e versionamento da regressão logística offline; contrato de rede permanece pendente.
 - [ ] Disponibilizar Compose com gateway, serviço de inferência, Kafka e consumidor de lotes.
@@ -127,11 +164,11 @@ Diretriz: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de 
 
 ## SD — Entrega final, 14/12
 
-- [ ] Disponibilizar implantação Kubernetes e configuração dos serviços.
+- [ ] Disponibilizar implantação Kubernetes local com kind e configuração dos serviços.
 - [ ] Configurar HPA com métricas e limites de recursos.
 - [ ] Implementar resiliência para falhas de serviços e mensageria.
 - [ ] Implementar controles de segurança e gestão de credenciais.
-- [ ] Disponibilizar logs, métricas e rastreamento de requisições.
+- [ ] Disponibilizar Prometheus, Grafana, logs, métricas e rastreamento de requisições.
 
 **Dependências:** Checkpoint 2, ambiente Kubernetes e definição de metas de desempenho e disponibilidade.
 
@@ -148,7 +185,7 @@ Diretriz: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de 
 
 **Critérios de validação:** medir atraso entre evento e disponibilização; demonstrar eventos válidos, duplicados, fora de ordem e anômalos; verificar disparo de alertas; simular falha da API externa; registrar indicadores de completude, validade e unicidade.
 
-## OS — Prazo a confirmar
+## OS — Trabalho final e artigo científico, 06/12
 
 - [ ] Validar variáveis, objetivo e restrições da carteira: limites comerciais, margem sobre receita e capacidade residual em expectativa, com unidades e horizonte definidos.
 - [ ] Avaliar programação não linear e gradiente projetado como alternativas em discussão.

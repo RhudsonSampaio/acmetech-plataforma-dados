@@ -10,6 +10,8 @@
   * `8888` — SeaweedFS Filer UI (navegação de buckets e arquivos)
   * `9333` — SeaweedFS Master UI (status e volumes do cluster)
 
+Use `make help` para consultar os comandos disponíveis e `make interfaces` para listar as URLs configuradas. O Makefile é o ponto central de operação; componentes ainda pendentes não possuem alvos.
+
 ## 2. Subida e Execução do Pipeline
 1. Configurar variáveis de ambiente (sem sobrescrever caso `.env` já exista):
    ```bash
@@ -48,9 +50,18 @@
 
 ## 4. Reexecução, Carga Customizada e Reset
 * **Reexecução (`make subir`):** `popular_catalogo.py` realiza `upsert` idempotente por `maquina_id` e `sku` (sem duplicar documentos), enquanto `ingestao_bronze.py` grava novos lotes em modo *append-only* na Bronze.
+* **Reexecutar a ingestão Bronze pelo Makefile, com os serviços saudáveis e catálogo carregado:**
+  ```bash
+  make pipeline-bronze LOTES=5
+  ```
+  A execução gera novos eventos e lotes; não valida idempotência.
 * **Execução manual com parâmetros personalizados:**
   ```bash
   docker compose run --rm ingestao python ingestao_bronze.py --lotes 5 --intervalo 1 --amostras 20
+  ```
+* **Encerrar preservando os volumes locais:**
+  ```bash
+  make parar
   ```
 * **Encerrar e apagar todos os volumes locais (`dados_mongo` e `dados_seaweedfs`):**
   ```bash
