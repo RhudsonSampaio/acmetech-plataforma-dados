@@ -36,6 +36,8 @@ No teste experimental, o modelo obteve log loss de **0,633460**, Brier de **0,22
 
 Código: [comercial](comercial/). Configuração: [comercial-v1.json](configs/comercial-v1.json). Pipeline: [aceite-v1](modelos/aceite-v1/). Os [comandos de reprodução e resultados](docs/resultados/aceite-v1.md) detalham a instalação das dependências, os 27 testes aprovados, a calibração e as limitações. Com o ambiente preparado, use `make gerar-comercial`, `make treinar-comercial` e `make testar-comercial`, informando `PYTHON_COMERCIAL` se necessário. O mesmo pipeline é servido por FastAPI, sem retreinamento, e acessado pelo gateway nos fluxos síncrono e assíncrono.
 
+A [auditoria final do Checkpoint 2](docs/entregas/auditoria-checkpoint-2/README.md) validou um clone limpo, sem `.env`, ambiente virtual ou bases locais: 53 testes aprovados, fluxos reais e retomada com volumes preservados. O Compose padrão já reúne todos os serviços necessários, e cada serviço próprio de SD tem Dockerfile independente.
+
 O [Checkpoint 2 de SD](docs/entregas/checkpoint-2.md) reúne contrato HTTP, lotes persistidos, reentrega sem duplicação lógica, testes reais de indisponibilidade e métricas. Use `make testar-sd`, `make integrar-sd` e `make demo-sd`. O Swagger fica em `http://localhost:8080/docs` e a Kafka UI em `http://localhost:8082`. As bases comerciais de desenvolvimento e experimental já foram publicadas no SeaweedFS, com manifesto, hashes e instâncias independentes.
 
 O [guia técnico progressivo](docs/estudos/README.md) explica as tecnologias implementadas, o código, os roteiros práticos e as perguntas para apresentação. Spark, Airflow, Kubernetes, otimização e interface final de precificação continuam nas próximas etapas.

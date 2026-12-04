@@ -1,0 +1,30 @@
+{
+  "modelo_id": "aceite-1.0.0-3e8331132154",
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "lote_id": "337ad523-62ae-4b67-a94c-8b2f5d559dfa",
+  "cotacoes_lote": 20,
+  "requisicoes_sincronas": 20,
+  "latencia_sincrona_ms": {
+    "mediana": 7.469521999155404,
+    "p95": 10.126791552829681,
+    "p99": 18.787820714424
+  },
+  "lote_ponta_a_ponta_ms": 812.687145997188,
+  "tempo_trabalhador_antes_persistencia_ms": 10.14331600163132,
+  "comparacoes_consistencia": 20,
+  "diferenca_maxima_probabilidades": 5.551115123125783e-17,
+  "entrada_invalida_http": 422,
+  "executado_em": "2026-12-04T19:04:36.359916+00:00",
+  "interfaces_http": {
+    "mongo_express": 200,
+    "seaweedfs_filer": 200,
+    "seaweedfs_master": 200,
+    "kafka_ui": 200
+  },
+  "reentrega_sem_duplicacao": true,
+  "mensagem_nula_em_quarentena": true,
+  "offset_reentrega": 1,
+  "offset_confirmado": 2,
+  "conflito_lote_http": 409,
+  "lote_inexistente_http": 404
+}

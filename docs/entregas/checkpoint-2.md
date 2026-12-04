@@ -16,6 +16,10 @@ Entrega local de gateway, inferência síncrona FastAPI e lotes assíncronos Kaf
 
 O [Compose padrão](../../docker-compose.yml) reúne Fundação e SD. Gateway, inferência e consumidor usam [Dockerfile do gateway](../../sd/docker/gateway/Dockerfile), [da inferência](../../sd/docker/inferencia/Dockerfile) e [do consumidor](../../sd/docker/consumidor/Dockerfile), respectivamente. As imagens usam Python 3.13.5, dependências fixadas em [requirements-lock.txt](../../sd/requirements-lock.txt) e uma thread numérica. Os limites dos serviços novos somam aproximadamente 3,25 GiB de memória para APIs, consumidor, Kafka e Kafka UI, além da Fundação; os limites não representam consumo reservado ou requisito mínimo. A execução utilizou um host com 31 GiB totais e aproximadamente 18 GiB disponíveis no início. Não há AWS, Spark, Airflow, Kubernetes, solver ou interface final de precificação nesta entrega.
 
+## Auditoria final
+
+A [auditoria em clone limpo](auditoria-checkpoint-2/README.md) validou o empacotamento corrigido, os 53 testes, os fluxos reais e a persistência após parada normal, sem reiniciar ou apagar os volumes originais. O Compose padrão inicializa a plataforma completa e cada serviço Python de SD possui Dockerfile próprio. As evidências abaixo preservam a execução inicial; a auditoria acrescenta registros separados.
+
 ## Reprodução
 
 Na raiz do repositório, prepare Docker/Compose v2, Make e `.env` conforme o [runbook](../runbook.md). A primeira construção baixa imagens, dependências e Swagger UI fixados; a execução das APIs/Swagger usa assets locais e dispensa CDN.
@@ -114,7 +118,7 @@ Foram publicados e reconciliados 10.000 cotações em uma instância e 500.000 e
 
 ## Evidências de execução
 
-[Integração real](integracao-sd.json), [demonstração](demo-sd.json), [falhas e recuperação](falhas-sd.json) e [ambiente e testes](validacao-sd.json) registram os resultados da versão atual. Os valores medidos não constituem SLA ou benchmark estatístico; são amostras locais em host compartilhado. Mediana/p95/p99 incluem a primeira chamada da amostra, sem aquecimento formal.
+[Integração real](integracao-sd.json), [demonstração](demo-sd.json), [falhas e recuperação](falhas-sd.json) e [ambiente e testes](validacao-sd.json) registram a validação inicial, preservada; a auditoria final registra a reprodução do empacotamento corrigido em diretório próprio. Os valores medidos não constituem SLA ou benchmark estatístico; são amostras locais em host compartilhado. Mediana/p95/p99 incluem a primeira chamada da amostra, sem aquecimento formal.
 
 A suíte final aprovou **53 testes**, incluindo os 27 anteriores, em 2,28 s no container SD, com um aviso de depreciação do TestClient. O [relatório JUnit](junit-sd.xml) preserva os casos executados. O teste original da Fundação também foi executado separadamente em sua imagem, com um teste aprovado. Os ensaios reais de integração e falhas passaram sem substituição dos serviços por mocks.
 

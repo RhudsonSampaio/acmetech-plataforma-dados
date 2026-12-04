@@ -1,0 +1,198 @@
+{
+  "executado_em": "2026-12-04T19:09:09.395409+00:00",
+  "commit_codigo_auditado": "f52ef3e4bf478e30f0e2d652e6d1111372c8c065",
+  "clone": {
+    "origem": "clone Git local do commit main, sem copiar arquivos ignorados",
+    "comando": "git clone --no-local . /tmp/acmetech-auditoria-checkpoint-2",
+    "limpo_antes_da_execucao": true,
+    "sem_env": true,
+    "sem_ambiente_virtual": true,
+    "sem_bases_geradas_antes_da_subida": true,
+    "cache_docker_pode_ser_reutilizado": true
+  },
+  "projeto_compose": "acmetech-auditoria-cp2-20261204",
+  "portas_host": {
+    "mongodb": 27018,
+    "s3": 28333,
+    "filer": 28888,
+    "master": 29333,
+    "mongo_express": 28081,
+    "gateway": 28080,
+    "kafka_ui": 28082,
+    "kafka": 29092
+  },
+  "comando_subida": "docker compose up --build -d",
+  "arquivos_compose_adicionais_necessarios": false,
+  "dockerfiles_proprios": {
+    "gateway": "sd/docker/gateway/Dockerfile",
+    "inferencia": "sd/docker/inferencia/Dockerfile",
+    "consumidor": "sd/docker/consumidor/Dockerfile",
+    "ingestao": "pipelines/Dockerfile",
+    "ferramentas_sd": "sd/Dockerfile"
+  },
+  "servicos_infraestrutura": "Imagens oficiais/versionadas; não são aplicações próprias que exigem Dockerfile local.",
+  "env_ignorado": true,
+  "env_example_versionado": true,
+  "comandos_validados": [
+    "docker compose up --build -d",
+    "make interfaces",
+    "make testar",
+    "make testar-sd",
+    "make integrar-sd",
+    "make demo-sd",
+    "make inspecionar",
+    "make parar",
+    "docker compose up --build -d",
+    "consulta HTTP do lote persistido",
+    "make parar"
+  ],
+  "unitarios": {
+    "aprovados": 53,
+    "duracao_pytest_segundos": 2.3,
+    "falhas": 0,
+    "avisos": 1,
+    "relatorio": "junit-sd.xml"
+  },
+  "fundacao_separada": {
+    "aprovados": 1,
+    "duracao_segundos": 0.37
+  },
+  "fluxos_reais_aprovados": [
+    "sincrono",
+    "assincrono",
+    "probabilidades_equivalentes",
+    "reentrega_sem_duplicacao",
+    "quarentena_de_mensagem_nula",
+    "interfaces_administrativas_http_200"
+  ],
+  "parada_e_retomada": "Três volumes isolados preservados; lote concluído com processamentos_concluidos=1.",
+  "originais_preservados": {
+    "containers_sem_reinicio": [
+      {
+        "nome": "/acmetech-consumidor",
+        "id": "499359b214934e2c3825647b7e48fafb0f61de8581c96a5302feb95a4f1d25db",
+        "iniciado_em": "2026-12-04T17:46:59.282235795Z"
+      },
+      {
+        "nome": "/acmetech-gateway",
+        "id": "09487f1838d2e3634fda06d2fd8b9745fdccc0f38582ea5681317e0639efc6fc",
+        "iniciado_em": "2026-12-04T17:46:59.29227164Z"
+      },
+      {
+        "nome": "/acmetech-inferencia",
+        "id": "041e2a9b3e81822b78e826ab8cbf03c109f0729c7de880c6b99a0c9964a215a5",
+        "iniciado_em": "2026-12-04T17:46:48.423781352Z"
+      },
+      {
+        "nome": "/acmetech-plataforma-dados-kafka-init-1",
+        "id": "ee744b4bef022b3e7f137217dbf75734cd666ec4c9ee45571acddc60e4287a71",
+        "iniciado_em": "2026-12-04T17:46:48.924565815Z"
+      },
+      {
+        "nome": "/acmetech-kafka-ui",
+        "id": "9026ab398f82c4d3cc7845cf96268739a3686b423ab65d56a7e4a99713fad66f",
+        "iniciado_em": "2026-12-04T17:26:18.859943842Z"
+      },
+      {
+        "nome": "/acmetech-kafka",
+        "id": "6ecfc543ad8c783371c39f797a5562fab12bee5bc12bbb936bed86374c674452",
+        "iniciado_em": "2026-12-04T17:39:20.078636399Z"
+      },
+      {
+        "nome": "/acmetech-mongo-express",
+        "id": "e1218da27c6c1499c171913200441be072bd987d091f2ed2d16fe2a34552840b",
+        "iniciado_em": "2026-12-04T17:26:18.882341244Z"
+      },
+      {
+        "nome": "/acmetech-ingestao",
+        "id": "2eb38d735eeec43e2b837092b6bcb5a2049758b279535e47a33be4df7fdddeb9",
+        "iniciado_em": "2026-12-04T17:26:32.563748987Z"
+      },
+      {
+        "nome": "/acmetech-mongodb",
+        "id": "cb4e0ca401e40653d8e44314484cc4b39b8133372eb7eb8536b8abebdcc59618",
+        "iniciado_em": "2026-12-04T17:39:29.422328074Z"
+      },
+      {
+        "nome": "/acmetech-seaweedfs",
+        "id": "85cbdbbc4ed5e3385743292733f61a8ededb90f7ae16067bded34aad24683c56",
+        "iniciado_em": "2026-12-04T17:26:06.711480119Z"
+      }
+    ],
+    "volumes_sem_recriacao": [
+      {
+        "nome": "acmetech-plataforma-dados_dados_mongo",
+        "criado_em": "2026-11-24T19:23:09-03:00"
+      },
+      {
+        "nome": "acmetech-plataforma-dados_dados_seaweedfs",
+        "criado_em": "2026-11-24T19:23:09-03:00"
+      },
+      {
+        "nome": "acmetech-plataforma-dados_dados_kafka",
+        "criado_em": "2026-12-04T14:26:05-03:00"
+      }
+    ]
+  },
+  "auditoria_encerrada_sem_remover_volumes": true,
+  "codigo_e_configuracao_sha256": {
+    ".dockerignore": "002a5269bbe35cf81cf78ad0fff746020a26f8fff0bf2ed016729115a1bd94e0",
+    ".env.example": "1e01a790bcfd9b2a38cdde27f3d0a2ec544110a31449aeb44cf541ccfd828428",
+    ".gitignore": "e696025c616c284f8efb0ea143f2f792a978df35c9b6b08a34d47888ecb1d75f",
+    "Makefile": "3fc4ffcbcb729384b52c9fa34f4c9357a0af8290f11f77257cd8abd04a68d1aa",
+    "comercial/__init__.py": "f374731a0aea0c963ac9f103bfdcec6e4b098270e2c265b28c9a691be92193d3",
+    "comercial/configuracao.py": "09b9bfadd61838aeec9250d136e670888c5a0b9ceadafa2f3e3caff66a229155",
+    "comercial/gerar.py": "7640610abf2a0dd9d02fd3fd70addc612299c02cf7d29347784902f4a6276902",
+    "comercial/historico.py": "67b0aafd38b1fc7c084132f9d402e18acbe83d6f2699e59294a72edf8fb5938d",
+    "comercial/modelo.py": "cb8f2641e6df7655ee527fba781a0b95a418a7cf88c8608cc4bff6a6e3c76ecd",
+    "comercial/requirements-lock.txt": "da59b38cfaf9ceb93bf2bc9446195e1b4cecde396a0a6edcf97af3537b73d437",
+    "comercial/requirements.txt": "006e3acf92e904e67ffc2eefb22ec560dcebbe9a6535cd47a5e77ebc9252edc7",
+    "comercial/treinar.py": "e946538de82810b0faed15116ebfc414d04c279d77848e585fb1b7623ee54f8a",
+    "configs/comercial-v1.json": "2fe2eab0cef6b764a593c152b38be652e18eb40c37d1b107eed8aadf6fb3bee8",
+    "docker-compose.sd.yml": "ded4cb12512947cd157e113b4b6188394ea6b884186b1c64b903574005d36e15",
+    "docker-compose.yml": "b2e9b026f37e80e5b2ac007c6fe9d48caa0a08fccdd4ca530e4d091940409d7a",
+    "modelos/aceite-v1/README.md": "f44dff4dc3dce9125f9fba48a62779d17b8c39a60265cc9b48379ae34075c700",
+    "modelos/aceite-v1/metadados.json": "fb5fc49644ea66e97d2cb1c62a9ff8b4975717db8c135779adfc643698e343bb",
+    "modelos/aceite-v1/pipeline.joblib": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+    "pipelines/Dockerfile": "3611d80f08b93feba6e6f036d28ecc4b1daa6d3387a78927efe1354b0419c149",
+    "pipelines/ingestao_bronze.py": "d16ba48924683ef2064e3e93926dd68be5e7316454ca98e489d4c6fdf553fd5f",
+    "pipelines/popular_catalogo.py": "b02ef2f7d5e0b933618c1a34484acccf45862057d37723714067b7613807c4ac",
+    "pipelines/requirements.txt": "a1e2a49326e53726083a8ceaef5bf6037ecc5ff01766d7d914f662f22d43ed26",
+    "scripts/__init__.py": "61b6b813e3c12015ac748f34509aba2b2ae0b2e261e05d53ce1e6a3843ba0866",
+    "scripts/demonstrar_sd.py": "944d1af85f30ce431546701041eeba6055cec3dfcbf787b355c6a5c98454426e",
+    "scripts/integrar_sd.py": "841e61742acf6c3f7bed8f739442c75e3a3ee6a2b8891bbf572982ba1a82933f",
+    "scripts/interfaces.py": "4531559558400e22b42b6adf755f85177049011bc5374e4775dc95d7573c5027",
+    "scripts/validar_falhas_sd.py": "b580d64e1111934742c4a1f813a759a7de50327380f28dd3f79a7ca270c6582a",
+    "sd/Dockerfile": "8a4df3751d5c2dac8bc1b591dce08b5b868fa655d26dc67b277c5784e250867d",
+    "sd/__init__.py": "6b4947c90f9cff6982689ddee0465582ef5abb2d9e06ade96c69484bde49cf87",
+    "sd/configuracao.py": "6de754f06f2604f377a9e6f8090382d8dc292bb05243dc749828faaa82149274",
+    "sd/consumidor.py": "7c012823922bcb550b9b57bc01d990e3c65f6cf3c01d5bf9d297c0f5c0c62c45",
+    "sd/contratos.py": "884e87c178d1ec58d2b68d0f3bb31a737c2ea7932df0e9697359e47766f85817",
+    "sd/docker/consumidor/Dockerfile": "9304ad54f4394176680e6bb353067883f7dd2ef4489db3420db6065f08916a9f",
+    "sd/docker/gateway/Dockerfile": "8a4df3751d5c2dac8bc1b591dce08b5b868fa655d26dc67b277c5784e250867d",
+    "sd/docker/inferencia/Dockerfile": "ae288c33c28d606d74a9b9bd724633582eb114415fa5d2d6cdb9d95cd7619592",
+    "sd/gateway.py": "689aa5d76d3750225d67816bb542919f905e54e6916fbb757e1fcd95f35eabf6",
+    "sd/http.py": "7b80646bc9098ba3555037de9f8fd44c2b1dcb4ec880446e32d38f67482118bc",
+    "sd/inferencia.py": "b45d4f642c5f4dff3099945df042be1237301c59528913dfab8e170641fa94cd",
+    "sd/mensageria.py": "a6552508bf2bcc1e0f13f960b82c1ba9f697918efbbec46a0e45f009785387ce",
+    "sd/publicar_comercial.py": "a62b3130f378828abba39864ae64ed380d5598e3bf56dbdf9a1ee1a5e56c24db",
+    "sd/repositorio.py": "baff8f86b169748840c76494035b9cffe4a91162089dec641bd9f48b9685f0ee",
+    "sd/requirements-lock.txt": "9b5da232b743dbe2092bd6c3eb0283eacdf8ea6590f64422dd28f4f3fecb9a76",
+    "sd/requirements.txt": "bd332b2ed2e532aace00f1971b02f88d4131ee225cf6715b997fe735fa30136d",
+    "sd/swagger.py": "018359b701354cb7e43068ae917fde2ff4e5209d480d5ceefbcb00e02886dee4",
+    "tests/test_comercial.py": "50edbd8d80ca6eb01727fa20959ffbce6f42555773ae058757046487f433e8bd",
+    "tests/test_fundacao.py": "854d3fc638a41f92f91a2f036c3782ecb86e3b23d51a0f6ae589ffbfe7fd71fb",
+    "tests/test_sd.py": "e9d436154e36453fe6c6cfa5032b82b325f87c620ececbceb8d42896fe840201"
+  },
+  "fingerprint_runtime_sha256": "66b76b6863a0b2eb8dcd949bf39518794556958541da6bef146642cb773e6e8a",
+  "tag_anterior_local": {
+    "objeto": "bd15d6739aa1dc2f3ab956e8b384ab48ddf65f24",
+    "commit": "5f9e1c39169ec8aebc5da944e2df8959665b27c8",
+    "presente_no_remoto_antes_da_publicacao": false
+  },
+  "limitacoes": [
+    "Execução limpa significa novos containers/volumes e clone sem artefatos; o host Docker e seu cache já existiam.",
+    "Foram usadas portas alternativas para coexistência com a plataforma original.",
+    "Nenhum retreinamento ou ampliação funcional; dados de 5 milhões não foram gerados."
+  ]
+}

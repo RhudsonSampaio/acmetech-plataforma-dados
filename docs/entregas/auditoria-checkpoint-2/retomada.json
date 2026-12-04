@@ -1,0 +1,10 @@
+{
+  "lote_id": "337ad523-62ae-4b67-a94c-8b2f5d559dfa",
+  "status": "concluido",
+  "processamentos_concluidos": 1,
+  "volumes_preservados": [
+    "acmetech-auditoria-cp2-20261204_dados_mongo",
+    "acmetech-auditoria-cp2-20261204_dados_seaweedfs",
+    "acmetech-auditoria-cp2-20261204_dados_kafka"
+  ]
+}

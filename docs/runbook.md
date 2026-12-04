@@ -3,6 +3,7 @@
 ## 1. Pré-requisitos
 * Docker e Docker Compose v2 instalados (com acesso ao daemon sem `sudo` via grupo `docker`).
 * `make` instalado.
+* Python 3 padrão para `make interfaces`; a subida pelo Compose não exige ambiente virtual no host.
 * Portas livres na máquina local:
   * `8080` — gateway/Swagger de SD
   * `8082` — Kafka UI
