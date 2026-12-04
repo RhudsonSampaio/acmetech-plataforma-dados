@@ -440,3 +440,56 @@ A capacidade em expectativa não garante atendimento em todas as realizações, 
 O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação existente da expansão fabril e comercial planejada; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
 
 O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Implementação de unidades fabris, clientes/segmentos, geradores nas escalas propostas, custo consolidado, modelo preditivo, solver e experimentos permanece pendente. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
+
+## 11. Arquitetura distribuída e validade dos experimentos
+
+### 11.1. Hipótese de implantação
+
+O [ADR-003](adr/003-portabilidade-e-implantacao-aws.md) estabelece produtores de telemetria independentes para matriz, Filial 01 e Filial 02, comunicação assíncrona via Kafka e processamento analítico/precificação centralizados. A independência será representada por processos ou containers identificados, sem exigir infraestrutura física por unidade fabril. Cada evento deverá permitir identificar fábrica, máquina, origem, evento e instante de emissão; versionar esquema e registrar ingestão para acompanhar reentregas e atrasos.
+
+Desenvolvimento e validação começam localmente: SeaweedFS, serviços containerizados e Compose, com Kubernetes multinó em kind quando CPU, memória e disco permitirem. A implantação final proposta na AWS compreende Amazon S3, serviços open source em EC2, microsserviços em Kubernetes autogerido e aplicação web de precificação, incluindo pipelines, inferência e otimização. Não se assume disponibilidade de EKS, MSK ou MWAA; créditos, permissões e limites da conta AWS Academy condicionarão a topologia.
+
+Os ambientes local e AWS são alternativas configuráveis. A versão local deverá permanecer funcional sem a AWS. Não há cluster kind, produtores por fábrica, Kafka, serviços adicionais ou implantação AWS implementados por esta evolução documental. A Fundação continua sendo a base local em lotes já entregue.
+
+### 11.2. Controle experimental
+
+| Fator | Variação planejada | Controle necessário |
+| --- | --- | --- |
+| Produtores | Quantidade de processos ativos e taxa de eventos por fábrica | Identidades e sementes independentes, mesmo cenário industrial e duração |
+| Consumidores e réplicas | Paralelismo analítico, inferência e processamento assíncrono | Partições, grupos de consumo, política de commit, filas e limites de recursos registrados |
+| Nós e ambiente | Compose, kind multinó condicional e Kubernetes/EC2 conforme permissões | Número de nós, topologia, CPU, memória, disco, rede e serviços concorrentes registrados |
+| Indisponibilidade de produtor | Parar um gerador; em ensaio separado, interromper sua comunicação | Distinguir ausência de geração de falha de entrega e comprovar continuidade das demais fábricas |
+| Falha e recuperação | Reiniciar consumidor, pod/nó ou broker no escopo autorizado | Retenção, persistência, replicação, ponto da falha e offsets antes/depois documentados |
+| Migração e restauração | Ler/reprocessar os mesmos dados em SeaweedFS e S3 | Manifestos, hashes, schemas, versões de custos/modelo e política de idempotência |
+
+Para cada execução, registrar versão do código e imagens, configurações de ambiente, sementes, recursos, aquecimento, duração, réplicas, falhas injetadas e evidências de recuperação. O número de nós kind não é o número de máquinas industriais nem o de fábricas. Aumentar produtores ou réplicas de serviço não aumenta automaticamente a capacidade produtiva na função objetivo.
+
+Utilizar as mesmas carteiras, fábricas de atendimento fixas, custos, modelo e restrições para comparar alternativas de implantação. Identificar os snapshots das entradas e controlar sua atualidade; diferenças numéricas deverão ser confrontadas com tolerâncias previamente declaradas. Com dados e modelo congelados, a mudança de ambiente deve preservar o comportamento econômico, embora possa alterar latência e vazão. Disponibilidade de crédito não pode determinar a seleção posterior dos resultados a reportar.
+
+### 11.3. Métricas operacionais e recuperação
+
+| Métrica | Protocolo proposto |
+| --- | --- |
+| Latência de telemetria | Tempo entre emissão e disponibilização na camada analítica definida; reportar mediana, p95 e p99, unidade e pontos de instrumentação |
+| Latência de precificação | Tempo da requisição web ao resultado, separando gateway, inferência, fila, solver e persistência |
+| Vazão | Eventos/cotações concluídos por segundo, acompanhados de erros, reentregas e duplicatas |
+| Lag e drenagem | Atraso do consumidor e tempo de escoamento da fila após retomada, com offsets e retenção registrados |
+| Continuidade por fábrica | Eventos recebidos por unidade enquanto um produtor está indisponível; registrar lacunas sem inventar leituras faltantes |
+| Recuperação | Tempo entre falha e restauração do serviço/consumo; identificar dados não recuperados, reprocessados e efeitos duplicados |
+| Recursos | CPU, memória, disco, tráfego e configuração de réplicas/nós durante o ensaio |
+| Portabilidade | Reconciliar dados, modelos, contratos e resultado de uma cotação na execução local e na nuvem |
+| Custos de execução | Estimativa e consumo observado de recursos/créditos por período e carga concluída, quando disponíveis |
+
+Latências entre processos requerem relógios sincronizados e incerteza de medição registrada; relógios monotônicos servem a durações dentro do mesmo processo, sem comparar origens distintas. Em lotes assíncronos, distinguir tempo de aceitação da submissão e tempo até o resultado final. Falhas e requisições sem conclusão devem ser reportadas, não excluídas silenciosamente dos percentis.
+
+A retomada de um produtor não garante recuperação de eventos que não foram gerados ou persistidos. Definir separadamente geração, envio, confirmação e armazenamento; reconciliar identificadores para medir perdas e duplicatas. Sem buffer durável na origem ou retenção suficiente, não pressupor reenvio completo. A validação da idempotência Bronze deve avaliar os efeitos no armazenamento, além das confirmações Kafka.
+
+Registrar o alcance de cada ensaio: remover um nó kind em um único host testa falha lógica, não indisponibilidade física independente. Um broker único não demonstra tolerância por replicação; múltiplas réplicas sem armazenamento ou domínios independentes também não comprovam alta disponibilidade. Se recursos não permitirem o ensaio multinó ou AWS, reportar a limitação e o experimento não executado.
+
+### 11.4. Relação com a modelagem econômica e escalabilidade
+
+Atrasos ou ausência de telemetria podem tornar custos e capacidade desatualizados. Antes de precificar, verificar versão, período e qualidade das entradas. A política de atualidade, os limites de atraso e a reação a dados indisponíveis deverão ser definidos e avaliados; não substituir uma fonte ausente por custo ou demanda igual a zero. Medir o impacto na contribuição esperada e na viabilidade, mantendo a fábrica de atendimento como parâmetro e sem redistribuir automaticamente a produção.
+
+Os perfis de 10 mil, 500 mil e 5 milhões de cotações continuam escalas de geração e carga computacional. Associar eventos e cotações a uma instância econômica identificada, evitando que replay Kafka ou réplica de teste duplique demanda industrial, receita ou capacidade. Registrar separadamente histórico, taxa de submissão e dimensão da carteira otimizada.
+
+Comparações entre local e AWS deverão explicitar diferenças de hardware, rede, colocação dos serviços e armazenamento. Desempenho observado em um ambiente não demonstra superioridade intrínseca de um algoritmo ou provedor. A implantação completa e os procedimentos reproduzíveis de migração/encerramento são entregas futuras; nenhum benchmark, ganho, garantia de recuperação ou custo foi medido nesta etapa.

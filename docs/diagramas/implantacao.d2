@@ -1,0 +1,197 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme-id: 0
+    dark-theme-id: 200
+    pad: 32
+  }
+}
+
+direction: down
+style.fill: transparent
+
+classes: {
+  bloco: {
+    label.near: top-center
+    style: {
+      border-radius: 16
+      stroke-width: 1
+      font-size: 22
+      bold: true
+    }
+    width: 456
+    height: 408
+  }
+  pendente: {
+    width: 336
+    height: 68
+    style: {
+      fill: "#F3F4F6"
+      stroke: "#A7AFBA"
+      font-color: "#263344"
+      stroke-width: 1
+      stroke-dash: 3
+      border-radius: 10
+      font-size: 18
+    }
+  }
+  implementado: {
+    width: 336
+    height: 68
+    style: {
+      stroke-width: 1
+      border-radius: 10
+      font-size: 18
+      fill: "#E5F2E8"
+      stroke: "#7DA78A"
+      stroke-dash: 0
+      font-color: "#23452E"
+    }
+  }
+  fluxo: {
+    style: {
+      stroke: "#7B8798"
+      stroke-width: 1
+    }
+    target-arrowhead.style: {
+      fill: "#7B8798"
+      stroke: "#7B8798"
+    }
+  }
+  previsto: {
+    style: {
+      stroke: "#7B8798"
+      stroke-width: 1
+      stroke-dash: 4
+    }
+    target-arrowhead.style: {
+      fill: "#7B8798"
+      stroke: "#7B8798"
+    }
+  }
+}
+
+origens: Produtores IoT independentes · propostos {
+  class: bloco
+  top: 0
+  left: 0
+  width: 1008
+  height: 188
+  style: {
+    fill: "#FFF7E8"
+    stroke: "#C69A4C"
+    font-color: "#845F21"
+  }
+  matriz: "Matriz\nTelemetria identificada" {
+    class: pendente
+    width: 260
+    top: 0
+    left: 0
+  }
+  filial01: "Filial 01\nTelemetria identificada" {
+    class: pendente
+    width: 260
+    top: 0
+    left: 314
+  }
+  filial02: "Filial 02\nTelemetria identificada" {
+    class: pendente
+    width: 260
+    top: 0
+    left: 628
+  }
+}
+
+kafka: "Kafka · contrato assíncrono\nLocal ou AWS" {
+  class: pendente
+  top: 280
+  left: 336
+}
+
+local: Local · desenvolvimento {
+  class: bloco
+  top: 460
+  left: 0
+  style: {
+    fill: "#EFF6FD"
+    stroke: "#6E9BCA"
+    font-color: "#245383"
+  }
+  fundacao: "Fundação · Docker Compose\nMongoDB · SeaweedFS · Bronze" {
+    class: implementado
+    top: 0
+    left: 0
+  }
+  pipelines: "Kafka · Spark · Airflow\nContainers Docker" {
+    class: pendente
+    top: 110
+    left: 0
+  }
+  servicos: "Inferência · otimização · web\nCompose / kind se viável" {
+    class: pendente
+    top: 220
+    left: 0
+  }
+  fundacao -> pipelines: {class: previsto}
+  pipelines -> servicos: {class: previsto}
+}
+
+aws: AWS · implantação proposta {
+  class: bloco
+  top: 460
+  left: 552
+  style: {
+    fill: "#F5F0FC"
+    stroke: "#A38AC9"
+    font-color: "#68448E"
+  }
+  dados: "Amazon S3 · lakehouse\nVolumes persistentes na EC2" {
+    class: pendente
+    top: 0
+    left: 0
+  }
+  pipelines: "MongoDB · Kafka · Spark · Airflow\nContainers em EC2" {
+    class: pendente
+    top: 110
+    left: 0
+  }
+  servicos: "Inferência · otimização · web\nKubernetes em EC2" {
+    class: pendente
+    top: 220
+    left: 0
+  }
+  dados -> pipelines: {class: previsto}
+  pipelines -> servicos: {class: previsto}
+}
+
+origens.matriz -> kafka: {class: previsto}
+origens.filial01 -> kafka: {class: previsto}
+origens.filial02 -> kafka: {class: previsto}
+kafka -> local: {class: previsto}
+kafka -> aws: {class: previsto}
+
+legenda: {
+  label: "Ambientes alternativos · Setas tracejadas: proposta\nSem replicação automática entre local e AWS"
+  label.near: bottom-center
+  near: bottom-center
+  grid-rows: 1
+  grid-gap: 24
+  style: {
+    fill: transparent
+    stroke: transparent
+    font-size: 14
+    font-color: "#7B8798"
+  }
+  implementado: Implementado {
+    class: implementado
+    width: 180
+    height: 40
+    style.font-size: 14
+  }
+  pendente: Proposto {
+    class: pendente
+    width: 180
+    height: 40
+    style.font-size: 14
+  }
+}

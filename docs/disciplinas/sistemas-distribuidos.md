@@ -31,6 +31,16 @@ Os contratos e geradores ampliados ainda não estão implementados. A expansão 
 - **Orquestração e elasticidade:** Kubernetes gerencia execução e recuperação; HPA ajusta réplicas conforme métricas e recursos configurados.
 - **Resiliência e observabilidade:** timeouts, retentativas controladas e tratamento de falhas devem ser verificáveis por logs, métricas e rastros.
 
+## Arquitetura distribuída e implantação — planejadas
+
+O [ADR-003](../adr/003-portabilidade-e-implantacao-aws.md) define produtores independentes nas três unidades, Kafka para comunicação assíncrona e serviços de inferência/precificação centralizados. Independência lógica não exige três hosts físicos. Separar tópicos e contratos de telemetria e lotes de inferência, com origem fabril, máquina, evento/correlação e política de reentrega identificáveis.
+
+Manter Compose para desenvolvimento e prever Kubernetes multinó com kind se CPU, memória e disco permitirem. A proposta final é Kubernetes autogerido em EC2 para os microsserviços e Kafka open source em EC2, sem exigir EKS ou MSK. Quantidade de brokers, nós, réplicas e instâncias dependerá dos recursos locais e dos créditos/permissões AWS Academy; nenhuma implantação está realizada.
+
+Preservar o Checkpoint 2 de 04/12 e a entrega final de 14/12. Para Kubernetes/HPA, resiliência, segurança e observabilidade, planejar ensaios de vazão/latência, parada de produtor, reinício de consumidor, falhas de pod/nó e recuperação de broker conforme a topologia. Reportar lag, perdas, duplicatas, persistência e tempo de retomada; nós kind compartilhando host e broker único não demonstram alta disponibilidade física.
+
+Containerizar/versionar serviços, externalizar configurações e credenciais, definir volumes e procedimentos reproduzíveis de implantação/migração/encerramento. A validação final deve incluir a plataforma completa e interface web na AWS, preservando execução local se a conta estiver indisponível; disponibilidade da nuvem e novos ensaios não ampliam retroativamente os marcos já entregues.
+
 ## Implementação existente
 
 O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID; não contém gateway, modelo de regressão logística, Kafka ou consumidor de lotes.

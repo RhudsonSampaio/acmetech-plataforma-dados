@@ -37,6 +37,14 @@ O cenário comercial propõe 5.000 clientes, cinco segmentos e 36 meses; a ACME 
 
 Programação não linear é uma classe de formulação; gradiente projetado é um possível método de solução. A escolha permanece em aberto, sem garantia de ótimo global ou resultados experimentais declarados.
 
+## Execução distribuída e implantação — planejadas
+
+O [ADR-003](../adr/003-portabilidade-e-implantacao-aws.md) mantém a precificação centralizada e distribui produtores e serviços, sem alterar a função objetivo, os três SKUs ou a fábrica de atendimento fixada previamente. Custo, capacidade e probabilidade deverão ser consumidos com versão e período conhecidos; atraso de telemetria não poderá ser tratado automaticamente como custo/demanda zero.
+
+Prever solver Python e regressão logística Scikit-learn nos dois ambientes, empacotados em containers, com aplicação web local e implantação completa na AWS. Inferência/otimização e interface deverão integrar os microsserviços em Kubernetes/EC2 propostos, com parâmetros e credenciais externos. A execução local permanecerá independente de créditos ou disponibilidade da AWS.
+
+No prazo de OS, ainda a confirmar, comparar implantação usando carteira, fábrica, modelo, custos, sementes e tolerâncias fixados. Separar tempo do solver de inferência, rede e filas, medir latência de ponta a ponta e preservar o resultado econômico sob migração de ambiente. Avaliar entradas desatualizadas/indisponíveis, recuperação e rastreabilidade sem transformar réplicas computacionais em demanda ou capacidade industrial. Empacotamento, interface e experimentos permanecem pendentes.
+
 ## Implementação existente
 
 Não há motor de otimização nem experimentos de OS no repositório. O [catálogo de ID](../../pipelines/popular_catalogo.py) disponibiliza custos sintéticos de material e mão de obra por SKU, associação com máquinas e `margem_minima_pct`.

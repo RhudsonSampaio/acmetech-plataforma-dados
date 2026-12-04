@@ -31,6 +31,14 @@ Essa evolução não altera o escopo da Entrega 1, os dados cadastrados ou as da
 - **Processamento distribuído e orquestração:** Spark executará transformações; Airflow coordenará dependências, execução e retentativas.
 - **Streaming:** processamento contínuo exige regras para tempo de evento, atraso, duplicação e ordenação.
 
+## Distribuição e portabilidade — planejadas
+
+Conforme o [ADR-003](../adr/003-portabilidade-e-implantacao-aws.md), cada fábrica terá produtores IoT logicamente independentes, executáveis no mesmo host, e o processamento analítico será centralizado. Kafka transportará telemetria com fábrica, máquina, origem, evento e tempo identificados; definir esquema, particionamento, retenção e tratamento de reentregas sem pressupor idempotência da Bronze.
+
+Desenvolver Spark/Airflow em containers locais e prever execução open source em EC2; manter SeaweedFS local e Amazon S3 como destino AWS proposto, com configurações, credenciais e dados persistentes separados dos containers. A migração ainda exige adaptação/validação do cliente S3, reconciliação de Parquet e restauração dos metadados. A Fundação atual permanece em lotes, sem alteração de cadastro ou infraestrutura nesta etapa.
+
+Preservar a Entrega 2 em 08/12 e a Entrega 3 em 17/12. Na evolução de streaming/qualidade, validar continuidade entre fábricas durante falha isolada, atraso, duplicatas, recuperação e atualidade do custo/capacidade. A implantação final abrangerá os pipelines e o armazenamento junto aos demais serviços; deve permanecer um caminho funcional local independente da AWS.
+
 ## Implementação existente
 
 - [Compose](../../docker-compose.yml): MongoDB, SeaweedFS com API S3, Mongo Express e container de ingestão.

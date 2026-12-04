@@ -28,6 +28,16 @@ A cada nova entrega, atualize o `.d2`, gere o SVG novamente e ajuste o [roadmap]
 - **Execução atual:** o Compose sobe só a Fundação de ID (os serviços de SD ainda estão pendentes).
 - **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo e a capacidade residual da fábrica de atendimento vindos de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
 
+## Implantação e Portabilidade
+
+A proposta é ter produtores IoT independentes na matriz e nas duas filiais, comunicando-se por Kafka com o processamento analítico e a precificação centralizados. Essa separação é lógica; não exige uma máquina física por fábrica. O desenvolvimento segue local, com Compose e kind multinó quando os recursos permitirem.
+
+Na etapa final, a plataforma completa deverá rodar na AWS: S3 no lugar do SeaweedFS, MongoDB/Kafka/Spark/Airflow open source em EC2 e microsserviços de inferência, otimização e interface web em Kubernetes sobre EC2. A topologia depende dos créditos, permissões e limites da AWS Academy, sem assumir EKS, MSK ou MWAA. A versão local deverá continuar funcionando mesmo sem acesso à AWS.
+
+![Implantação conceitual: produtores das três fábricas enviam eventos por Kafka; local e AWS são alternativas de ambiente, com serviços centrais e persistência. Apenas a Fundação local está implementada.](docs/diagramas/implantacao.svg)
+
+Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) detalha os componentes, a portabilidade, a migração e o controle de custos/segurança. Kafka, kind e a implantação AWS continuam propostos; esta etapa não instala serviços nem cria recursos de nuvem.
+
 ## Entregas e Documentação
 
 | Data | Disciplina | Marco | Situação |
@@ -57,7 +67,7 @@ Documentação do projeto:
 
 ![Arquitetura da Fundação: simulador IoT e catálogo MongoDB alimentam a ingestão Python, que grava Parquet na Bronze do SeaweedFS; Silver e Gold permanecem pendentes.](docs/diagramas/fundacao.svg)
 
-Fonte: [fundacao.d2](docs/diagramas/fundacao.d2) (`make diagramas` atualiza os dois diagramas com D2 e TALA). A camada Bronze grava os lotes em `s3://acmetech-lake/bronze/sensores/ano=YYYY/mes=MM/dia=DD/`.
+Fonte: [fundacao.d2](docs/diagramas/fundacao.d2) (`make diagramas` atualiza os diagramas com D2 e TALA). A camada Bronze grava os lotes em `s3://acmetech-lake/bronze/sensores/ano=YYYY/mes=MM/dia=DD/`.
 
 ### Componentes Implementados
 
@@ -102,4 +112,5 @@ Com os containers em execução (`make subir`), acesse:
 
 * [ADR-001: Armazenamento Analítico em Lakehouse (SeaweedFS + Medalhão)](docs/adr/001-lakehouse-medalhao.md)
 * [ADR-002: Catálogo Operacional e Custos Diretos em MongoDB](docs/adr/002-catalogo-nosql-mongodb.md)
+* [ADR-003: Arquitetura Distribuída, Portabilidade e Implantação na AWS](docs/adr/003-portabilidade-e-implantacao-aws.md)
 * [Runbook Operacional](docs/runbook.md)

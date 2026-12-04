@@ -47,6 +47,36 @@ Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três m
 
 **Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. A implementação e os experimentos permanecem pendentes.
 
+## Arquitetura distribuída, portabilidade e implantação — planejadas
+
+Diretriz: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de implantação](diagramas/implantacao.svg) separa a Fundação local implementada dos serviços e ambientes propostos. Não se exige host físico por fábrica, e a disponibilidade da AWS não deverá impedir o funcionamento local.
+
+- [x] Documentar produtores independentes, centralização analítica/comercial e estratégia local/AWS.
+- [x] Registrar mapa de componentes, requisitos de portabilidade, validação e encerramento em ADR e diagrama específicos.
+- [ ] Implementar produtores IoT por unidade, com identificação de fábrica, máquina, origem e evento; preservar o cadastro original.
+- [ ] Definir e implementar tópicos, chaves, esquemas, grupos, correlação, confirmações e políticas de recuperação Kafka para telemetria e lotes comerciais.
+- [ ] Containerizar os serviços restantes, versionar dependências/imagens e separar configurações locais e AWS, sem segredos no código.
+- [ ] Validar operações S3 nos dois armazenamentos, adaptando futuramente endpoint, região e resolução de credenciais do cliente atual.
+- [ ] Definir volumes, offsets, backups, restauração e retenção fora do ciclo dos containers; verificar idempotência após falhas.
+- [ ] Dimensionar kind multinó conforme CPU/memória/disco e registrar o perfil realmente executado; manter um caminho local funcional.
+- [ ] Executar ensaios de escalabilidade, latência, interrupção de produtor e recuperação de consumidor/nó/broker conforme a topologia disponível.
+- [ ] Conferir créditos, permissões, regiões e cotas da AWS Academy; definir EC2/S3 e Kubernetes autogerido sem exigir EKS, MSK ou MWAA.
+- [ ] Preparar procedimentos reproduzíveis de implantação, migração com reconciliação de dados, rollback e encerramento com inventário de custos.
+- [ ] Validar a plataforma completa na AWS: armazenamento, pipelines, inferência, otimização e interface web de precificação; demonstrar também execução local com AWS indisponível.
+
+| Marco existente | Relação com a evolução proposta |
+| --- | --- |
+| SD — 04/12, Checkpoint 2 | Preservar Compose, gateway, inferência síncrona e lote Kafka como escopo; registrar contratos que permitam portabilidade futura |
+| ID — 08/12, Entrega 2 | Preservar Spark, Silver/Gold, Airflow e dashboard; planejar armazenamento e configuração portáveis |
+| SD — 14/12, final | Planejar Kubernetes, HPA, segurança, observabilidade e falhas; usar kind multinó conforme recursos e definir topologia de nuvem autorizada |
+| ID — 17/12, Entrega 3 | Integrar telemetria assíncrona das unidades, streaming, alertas, API externa e qualidade, com rastreabilidade |
+| OS — prazo a confirmar | Empacotar inferência consumida/solver e integrar a interface, mantendo atendimento fixo e resultados reproduzíveis |
+| Implantação final completa | Compatibilizar as entregas integradas e a conta AWS Academy; data operacional a confirmar, sem alterar os prazos acadêmicos acima |
+
+**Dependências:** serviços funcionais e contratos estáveis, persistência, ambiente local dimensionado, permissões/créditos AWS confirmados e plano de custos/segurança. Não se pressupõe que uma única EC2 comporte toda a plataforma, nem que existam instâncias suficientes para alta disponibilidade.
+
+**Critérios de validação:** executar a mesma cotação de ponta a ponta nos ambientes; reconciliar dados migrados e versões; medir latência, vazão, lag, perdas/duplicatas e recuperação por fábrica; demonstrar continuidade dos demais produtores durante falha isolada; recuperar estado persistente; registrar custo e encerramento dos recursos temporários. Distinguir falhas lógicas em kind de falhas entre hosts. Se AWS ou ensaios multinó não forem possíveis, registrar bloqueios e preservar a demonstração local, sem marcar esses itens como entregues.
+
 ## Cronograma e dependências
 
 | Data | Disciplina e entrega | Dependências | Evidência de conclusão |
