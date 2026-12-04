@@ -40,6 +40,8 @@ A [auditoria final do Checkpoint 2](docs/entregas/auditoria-checkpoint-2/README.
 
 O [Checkpoint 2 de SD](docs/entregas/checkpoint-2.md) reúne contrato HTTP, lotes persistidos, reentrega sem duplicação lógica, testes reais de indisponibilidade e métricas. Use `make testar-sd`, `make integrar-sd` e `make demo-sd`. O Swagger fica em `http://localhost:8080/docs` e a Kafka UI em `http://localhost:8082`. As bases comerciais de desenvolvimento e experimental já foram publicadas no SeaweedFS, com manifesto, hashes e instâncias independentes.
 
+O Swagger recebeu um tema visual de cânions, com adaptação aos modos claro e escuro. A documentação continua interativa, com as mesmas rotas e contratos.
+
 O [guia técnico progressivo](docs/estudos/README.md) explica as tecnologias implementadas, o código, os roteiros práticos e as perguntas para apresentação. Spark, Airflow, Kubernetes, otimização e interface final de precificação continuam nas próximas etapas.
 
 ## Implantação e Portabilidade

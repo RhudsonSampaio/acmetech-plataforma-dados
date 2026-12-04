@@ -1,11 +1,12 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 from threading import Event, Thread
 from uuid import UUID
 
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
-from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pymongo.errors import PyMongoError
 from sd.swagger import DIRETORIO as swagger_ui_path
@@ -55,12 +56,8 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
 
     @app.get("/docs", include_in_schema=False)
     def docs():
-        return get_swagger_ui_html(
-            openapi_url="/openapi.json",
-            title="AcmeTech — Swagger UI",
-            swagger_js_url="/estaticos/swagger/swagger-ui-bundle.js",
-            swagger_css_url="/estaticos/swagger/swagger-ui.css",
-            swagger_favicon_url="/estaticos/swagger/favicon-32x32.png",
+        return HTMLResponse(
+            Path(__file__).with_name("documentacao.html").read_text(encoding="utf-8")
         )
 
     @app.get("/health/live")
