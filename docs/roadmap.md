@@ -4,6 +4,25 @@
 
 Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação de ID; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
 
+## Evolução conceitual da modelagem
+
+Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md). O escopo evolui para precificação simultânea de uma carteira, com custo incremental, probabilidade de aceite e capacidade residual por máquina. O cronograma acadêmico permanece inalterado.
+
+- [x] Consolidar fundamentação preliminar, notação, hipóteses e protocolo experimental em documento próprio.
+- [x] Documentar CPV versus custo incremental, CIF pela capacidade normal, exposição cambial e capacidade em expectativa.
+- [ ] Validar premissas de custo, base da margem sobre receita, horizonte e unidades com as três disciplinas.
+- [ ] Implementar geração sintética reproduzível, com sementes, configuração e separação temporal registradas.
+- [ ] Implementar fonte externa simulada de demanda regular, excluindo as cotações em otimização; forecasting próprio não é requisito e XGBoost permanece opcional.
+- [ ] Consolidar CPV e custo incremental separadamente, com cenários cambiais e classificação de evitabilidade.
+- [ ] Calcular capacidade nominal, efetiva e residual por máquina; manter capacidade normal como referência do rateio e reportar déficits.
+- [ ] Treinar e avaliar regressão logística multivariada, verificar sensibilidade negativa ao preço e prevenir vazamento temporal.
+- [ ] Validar conjunto viável e comparar métodos de solução antes da escolha definitiva, incluindo análise da projeção se gradiente projetado for considerado.
+- [ ] Executar comparação de markup fixo, otimização individual e conjunta em cenários de capacidade, câmbio e incerteza da demanda.
+
+**Entregas previstas:** geradores e contratos versionados; base de custos e capacidade; modelo probabilístico avaliado; solver justificado; relatório experimental e artigo. A documentação conceitual não altera o status de implementação dos componentes ou diagramas.
+
+**Critérios de validação:** reproduzir as entradas por configuração e semente; reconciliar custos com cálculo manual; verificar demanda sem dupla contagem, unidades e déficits; medir log loss, Brier Score, ROC-AUC e calibração; conferir margens, limites e capacidade nas soluções; medir contribuição, utilização, tempo e sensibilidade; estimar sobrecarga simulada sem apresentá-la como garantia de atendimento. Não há resultados executados nesta etapa.
+
 ## Cronograma e dependências
 
 | Data | Disciplina e entrega | Dependências | Evidência de conclusão |
@@ -41,7 +60,7 @@ Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram i
 ## ID — Entrega 2, 08/12
 
 - [ ] Processar Bronze com Spark e produzir Silver com tipagem, deduplicação, validação e enriquecimento cadastral.
-- [ ] Produzir Gold com indicadores e estimativa de custo por SKU, incluindo material, mão de obra e energia.
+- [ ] Produzir Gold com indicadores, CPV por SKU (material, MOD, energia e CIF pela capacidade normal) e custo incremental separado, incluindo exposição cambial.
 - [ ] Orquestrar ingestão e transformações no Airflow com dependências e retentativas.
 - [ ] Disponibilizar dashboard de indicadores e custos.
 
@@ -74,22 +93,22 @@ Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram i
 
 ## OS — Prazo a confirmar
 
-- [ ] Formalizar variáveis, função objetivo, unidades e restrições de preço.
+- [ ] Validar variáveis, objetivo e restrições da carteira: limites comerciais, margem sobre receita e capacidade residual em expectativa, com unidades e horizonte definidos.
 - [ ] Avaliar programação não linear e gradiente projetado como alternativas em discussão.
 - [ ] Implementar o método escolhido após justificar hipóteses e critérios de seleção.
 - [ ] Integrar custo estimado de ID e probabilidade de aceite de SD.
 - [ ] Executar experimentos reproduzíveis e análise de sensibilidade.
 - [ ] Redigir artigo científico com modelo, método, resultados e limitações.
 
-**Dependências:** custo por SKU e período em ID, inferência condicionada ao preço em SD, dados e modelo versionados, limites de preço e interpretação da margem mínima acordados.
+**Dependências:** CPV e custo incremental por SKU/período em ID, demanda regular externa simulada e capacidade residual por máquina, inferência condicionada ao preço em SD, dados e modelo versionados, limites de preço e base da margem sobre receita acordados.
 
 **Critérios de validação:** comparar com preços de referência e busca em grade em casos controlados; verificar viabilidade das soluções, ganho esperado e critério de parada; reportar tempo, sensibilidade e limitações. Não há decisão definitiva sobre formulação ou algoritmo.
 
 ## Integração entre disciplinas
 
-- [ ] Acordar contrato de custo: SKU, custo unitário em BRL, período de referência, versão e qualidade.
+- [ ] Acordar contrato de custo e capacidade: SKU/máquina, CPV, custo incremental em BRL, exposição cambial, horizonte, capacidade normal/efetiva/residual, demanda regular, versão e qualidade.
 - [ ] Acordar contrato de inferência: preço candidato, contexto, probabilidade de aceite e versão do modelo.
-- [ ] Acordar contrato da otimização: restrições, preço recomendado, margem esperada e versões das entradas.
+- [ ] Acordar contrato da otimização: carteira, restrições por máquina, preços recomendados, contribuição esperada, diagnóstico de inviabilidade e versões das entradas.
 - [ ] Demonstrar fluxo ID → OS → SD → OS com rastreabilidade de uma recomendação.
 
 **Critério de validação:** reconstruir uma recomendação a partir do custo, modelo e restrições utilizados, com unidades compatíveis e entradas inválidas ou indisponíveis tratadas explicitamente.

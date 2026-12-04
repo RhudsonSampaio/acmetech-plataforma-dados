@@ -1,6 +1,6 @@
 # Plataforma de Dados Industriais AcmeTech — Projeto Interdisciplinar
 
-Projeto integrado de **Integração de Dados (ID)**, **Sistemas Distribuídos (SD)** e **Otimização de Sistemas (OS)** para precificação B2B. ID fornece a estimativa de custo; SD disponibiliza uma regressão logística para estimar a probabilidade de aceite; OS utiliza essas informações para maximizar a margem de contribuição esperada, considerando restrições de preço.
+Projeto integrado de **Integração de Dados (ID)**, **Sistemas Distribuídos (SD)** e **Otimização de Sistemas (OS)** para precificação B2B. ID fornece a estimativa de custo; SD disponibiliza uma regressão logística para estimar a probabilidade de aceite; OS utiliza essas informações para maximizar a margem de contribuição esperada, considerando restrições de preço e capacidade produtiva residual na precificação conjunta de uma carteira de cotações.
 
 A implementação presente corresponde à Fundação de ID: telemetria IoT de 3 máquinas com 4 sensores por máquina, catálogo operacional e ingestão no Lakehouse (`Bronze -> Silver -> Gold`). As demais etapas estão planejadas; os marcos acadêmicos entregues não implicam implementação dos respectivos serviços neste repositório.
 
@@ -28,6 +28,7 @@ O ciclo de integração avalia preços candidatos: OS consulta a probabilidade d
 | 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
 | A confirmar | OS | Modelagem, implementação, experimentos e artigo científico | Pendente |
 
+* [Modelagem matemática e metodologia experimental](docs/modelagem-e-metodologia.md)
 * [Roadmap: checklists, dependências e critérios de validação](docs/roadmap.md)
 * [Integração de Dados](docs/disciplinas/integracao-de-dados.md)
 * [Sistemas Distribuídos](docs/disciplinas/sistemas-distribuidos.md)
