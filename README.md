@@ -1,4 +1,6 @@
-# Plataforma de Dados Industriais AcmeTech — Projeto Interdisciplinar
+# Plataforma de Dados Industriais AcmeTech - Projeto Interdisciplinar
+
+A AcmeTech é uma indústria fictícia de insumos químicos e poliméricos, concebida como cenário acadêmico para o projeto. Sua identidade é inspirada na ACME Corporation dos desenhos do Coiote e do Papa-Léguas. No mercado B2B, fornece resina base (SKU-100), composto polimérico (SKU-200) e solvente técnico (SKU-300) como insumos para processos produtivos de outras indústrias.
 
 Projeto integrado de **Integração de Dados (ID)**, **Sistemas Distribuídos (SD)** e **Otimização de Sistemas (OS)** para precificação B2B. ID fornece a estimativa de custo; SD disponibiliza uma regressão logística para estimar a probabilidade de aceite; OS utiliza essas informações para maximizar a margem de contribuição esperada, considerando restrições de preço e capacidade produtiva residual na precificação conjunta de uma carteira de cotações.
 
