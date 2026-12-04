@@ -1,59 +1,68 @@
 # Plataforma de Dados Industriais AcmeTech - Projeto Interdisciplinar
 
-A AcmeTech é uma indústria fictícia de insumos químicos e poliméricos, concebida como cenário acadêmico para o projeto. Sua identidade é inspirada na ACME Corporation dos desenhos do Coiote e do Papa-Léguas. No mercado B2B, fornece resina base (SKU-100), composto polimérico (SKU-200) e solvente técnico (SKU-300) como insumos para processos produtivos de outras indústrias.
+A AcmeTech é uma indústria B2B fictícia de insumos químicos e poliméricos usada como cenário deste projeto. A operação trabalha com três linhas fornecidas para processos produtivos de outras indústrias: resina base (`SKU-100`), composto polimérico (`SKU-200`) e solvente técnico (`SKU-300`).
 
-Projeto integrado de **Integração de Dados (ID)**, **Sistemas Distribuídos (SD)** e **Otimização de Sistemas (OS)** para precificação B2B. ID fornece a estimativa de custo; SD disponibiliza uma regressão logística para estimar a probabilidade de aceite; OS utiliza essas informações para maximizar a margem de contribuição esperada, considerando restrições de preço e capacidade produtiva residual na precificação conjunta de uma carteira de cotações.
+O repositório integra três disciplinas em torno de um problema de precificação B2B:
 
-A implementação presente corresponde à Fundação de ID: telemetria IoT de 3 máquinas com 4 sensores por máquina, catálogo operacional e ingestão no Lakehouse (`Bronze -> Silver -> Gold`). As demais etapas estão planejadas; os marcos acadêmicos entregues não implicam implementação dos respectivos serviços neste repositório.
+- **Integração de Dados (ID):** estima o custo dos produtos a partir da telemetria de chão de fábrica e do cadastro operacional.
+- **Sistemas Distribuídos (SD):** expõe uma regressão logística para estimar a probabilidade de aceite das cotações.
+- **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual.
+
+Hoje o repositório implementa a **Fundação de ID**: telemetria IoT simulada de 3 máquinas (4 sensores por máquina), catálogo operacional e ingestão na Bronze do lakehouse (`Bronze -> Silver -> Gold`). O restante entra nas próximas etapas — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
 
 ## Arquitetura Integrada
 
 ![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
 
-Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para regenerar o SVG, instale [D2 0.9 ou superior](https://d2lang.com/releases/0.9.0/), com TALA incluído, e execute `make diagramas`. Para usar um binário fora do `PATH`, execute `make diagramas D2=/caminho/para/d2`.
+Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para gerar o SVG de novo, instale o [D2 0.9+](https://d2lang.com/releases/0.9.0/) (com TALA) e rode `make diagramas` (se o binário estiver fora do `PATH`, use `make diagramas D2=/caminho/para/d2`).
 
-As próximas implementações deverão atualizar o arquivo D2, regenerar o SVG e atualizar o [roadmap](docs/roadmap.md) **no mesmo commit**. O diagrama apresenta a arquitetura conceitual; os detalhes de cada entrega permanecem nos documentos das disciplinas.
+A cada nova entrega, atualize o `.d2`, gere o SVG novamente e ajuste o [roadmap](docs/roadmap.md) no mesmo commit. O diagrama traz a visão conceitual; o detalhamento fica na documentação de cada disciplina.
 
-**Legenda:** verde e borda contínua = implementado; fundo neutro e borda tracejada = pendente. Setas contínuas representam fluxos existentes; tracejadas, integrações previstas. O Compose atual executa a Fundação de ID; a composição dos serviços de SD ainda está pendente.
+- **Legenda:** verde com borda contínua = implementado; neutro tracejado = pendente. Setas contínuas indicam fluxos ativos; tracejadas, integrações previstas.
+- **Execução atual:** o Compose sobe só a Fundação de ID (os serviços de SD ainda estão pendentes).
+- **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo vindo de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
 
-O ciclo de integração avalia preços candidatos: OS consulta a probabilidade de aceite em SD e combina o resultado com o custo estimado por ID. Programação não linear e gradiente projetado são alternativas em discussão, sem decisão definitiva de método ou algoritmo.
-
-## Entregas e Documentação das Disciplinas
+## Entregas e Documentação
 
 | Data | Disciplina | Marco | Situação |
-| --- | --- | --- | --- |
-| 21/11/2026 | SD | Checkpoint 1 | Entregue conforme cronograma informado |
+| :--- | :--- | :--- | :--- |
+| 21/11/2026 | SD | Checkpoint 1 | Entregue (conforme cronograma) |
 | 24/11/2026 | ID | Entrega 1 — Fundação | Entregue |
-| 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Previsto; implementação pendente neste repositório |
+| 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | Previsto (pendente neste repositório) |
 | 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | Pendente |
 | 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
 | 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
 | A confirmar | OS | Modelagem, implementação, experimentos e artigo científico | Pendente |
 
-* [Modelagem matemática e metodologia experimental](docs/modelagem-e-metodologia.md)
-* [Roadmap: checklists, dependências e critérios de validação](docs/roadmap.md)
-* [Integração de Dados](docs/disciplinas/integracao-de-dados.md)
-* [Sistemas Distribuídos](docs/disciplinas/sistemas-distribuidos.md)
-* [Otimização de Sistemas](docs/disciplinas/otimizacao-de-sistemas.md)
+Documentação do projeto:
 
-**Pendências da Fundação:** validar a idempotência da Bronze e parametrizar a taxa de anomalias. Atualmente, a reexecução gera novos eventos e lotes; o comportamento append-only não comprova idempotência. A probabilidade de anomalia está fixa em `0.05` no simulador.
+- [Modelagem matemática e metodologia experimental](docs/modelagem-e-metodologia.md)
+- [Roadmap (checklists, dependências e critérios de validação)](docs/roadmap.md)
+- [Integração de Dados](docs/disciplinas/integracao-de-dados.md)
+- [Sistemas Distribuídos](docs/disciplinas/sistemas-distribuidos.md)
+- [Otimização de Sistemas](docs/disciplinas/otimizacao-de-sistemas.md)
+
+**Pendências da Fundação:**
+
+- **Idempotência na Bronze:** rodar o pipeline de novo hoje gera novos eventos e novos lotes (o comportamento `append-only` sozinho não garante idempotência).
+- **Taxa de anomalias:** a probabilidade ainda está fixa em `0.05` no simulador e precisa virar parâmetro.
 
 ## Arquitetura da Fundação (Entrega 1)
 
 ![Arquitetura da Fundação: simulador IoT e catálogo MongoDB alimentam a ingestão Python, que grava Parquet na Bronze do SeaweedFS; Silver e Gold permanecem pendentes.](docs/diagramas/fundacao.svg)
 
-Fonte: [fundacao.d2](docs/diagramas/fundacao.d2). Execute `make diagramas` para regenerar os diagramas integrado e da Fundação com D2 e TALA. A Bronze utiliza o prefixo `s3://acmetech-lake/bronze/sensores/ano=YYYY/mes=MM/dia=DD/`.
+Fonte: [fundacao.d2](docs/diagramas/fundacao.d2) (`make diagramas` atualiza os dois diagramas com D2 e TALA). A camada Bronze grava os lotes em `s3://acmetech-lake/bronze/sensores/ano=YYYY/mes=MM/dia=DD/`.
 
 ### Componentes Implementados
 
-* **MongoDB (`acmetech-mongodb`):** catálogo operacional de máquinas e sensores (padrão *embedding*) e cadastro sintético de custos diretos por SKU (`popular_catalogo.py`).
-* **SeaweedFS (`acmetech-seaweedfs`):** armazenamento de objetos compatível com Amazon S3 (`s3://acmetech-lake`) para o *lakehouse*.
-* **Pipeline de Ingestão (`acmetech-ingestao`):** simula leituras periódicas com ~5% de anomalias brutas preservadas e grava lotes **Parquet** particionados por data na camada **Bronze** (`ingestao_bronze.py`).
-* **Observabilidade Local (`acmetech-mongo-express` e Filer UI):** interfaces web para inspeção visual das coleções do MongoDB e dos arquivos Parquet no SeaweedFS.
+- **MongoDB (`acmetech-mongodb`):** catálogo operacional de máquinas e sensores (padrão `embedding`) e cadastro sintético de custos diretos por SKU (`popular_catalogo.py`).
+- **SeaweedFS (`acmetech-seaweedfs`):** object storage compatível com S3 (`s3://acmetech-lake`) para o lakehouse.
+- **Pipeline de Ingestão (`acmetech-ingestao`):** simula leituras periódicas com probabilidade de 5% de gerar anomalias brutas, preservadas nos arquivos Parquet particionados por data na Bronze (`ingestao_bronze.py`).
+- **Observabilidade Local (`acmetech-mongo-express` e Filer UI):** interfaces web para inspecionar as coleções do MongoDB e os Parquets no SeaweedFS.
 
 ## Como Executar
 
-1. Copie o arquivo de variáveis de ambiente:
+1. Crie o arquivo de variáveis de ambiente:
    ```bash
    cp -n .env.example .env
    ```
@@ -78,6 +87,7 @@ Fonte: [fundacao.d2](docs/diagramas/fundacao.d2). Execute `make diagramas` para 
 ## Interfaces Visuais (Navegador)
 
 Com os containers em execução (`make subir`), acesse:
+
 * **SeaweedFS Filer UI (buckets e arquivos Parquet):** http://localhost:8888
 * **SeaweedFS Master UI (cluster e volumes):** http://localhost:9333
 * **Mongo Express (coleções `maquinas` e `custos_sku`):** http://localhost:8081
