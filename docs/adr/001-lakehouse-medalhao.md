@@ -22,3 +22,8 @@ Adotar uma arquitetura **Lakehouse** estruturada no padrão **Medalhão (Bronze 
 ## Consequências
 * **Positivas:** reprocessamento histórico garantido a partir da camada Bronze imutável, uso de formato Parquet desde a ingestão e portabilidade via API S3.
 * **Negativas:** exige disciplina de particionamento e etapas adicionais de transformação até a camada Gold.
+
+
+## Evolução na Entrega 2
+
+O [ADR-004](004-pipeline-industrial-e-contratos-gold.md) implementa Bronze industrial em namespace versionado, Silver com rejeitados/qualidade e Gold com contratos de custo/capacidade. Spark lê diretamente do SeaweedFS por S3A; a publicação usa Parquet gerado em staging local, hashes e manifesto final. Essa evolução preserva os lotes e o escopo histórico da Fundação.

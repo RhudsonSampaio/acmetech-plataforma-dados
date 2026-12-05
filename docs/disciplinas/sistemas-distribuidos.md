@@ -20,7 +20,7 @@ A precificação será centralizada para matriz, Filial 01 e Filial 02. O servi�
 
 Os perfis de 10 mil, 500 mil e 5 milhões de cotações servirão a desenvolvimento, experimentação e escalabilidade. Medir tempo, vazão e consumo de recursos separadamente da plausibilidade industrial; lotes reproduzidos para carga não representam vendas adicionais. Avaliar calibração e discriminação por segmento e Key Account, preservando cortes temporais e histórico anterior à cotação.
 
-O gerador comercial ampliado foi implementado com Parquet e configuração reproduzível; os perfis de 10 mil e 500 mil foram executados. O de 5 milhões está configurado, sem execução. O contrato HTTP, o tópico comercial e o consumidor estão implementados; expansão industrial e telemetria Kafka continuam pendentes. A expansão não modifica retroativamente o Checkpoint 1 ou os demais marcos acadêmicos.
+O gerador comercial ampliado foi implementado com Parquet e configuração reproduzível; os perfis de 10 mil e 500 mil foram executados. O de 5 milhões está configurado, sem execução. O contrato HTTP, o tópico comercial e o consumidor estão implementados; expansão industrial em lote foi implementada na Entrega 2 de ID; telemetria Kafka continua pendente. A expansão não modifica retroativamente o Checkpoint 1 ou os demais marcos acadêmicos.
 
 ## Conceitos teóricos
 
@@ -77,3 +77,8 @@ No teste experimental, log loss 0,633460, Brier 0,221715 e ROC-AUC 0,689341, con
 10. Avaliar os perfis de carga do gerador, identificando réplicas computacionais e medindo vazão, tempo e memória; registrar o tamanho de cada carteira otimizada separadamente do histórico de 36 meses.
 
 A integração depende de contratos compatíveis entre preço, contexto comercial e versão do modelo. O uso eventual de Kafka pelo streaming de ID exige acordo específico de tópicos e esquemas. Critérios de validação no [roadmap](../roadmap.md).
+
+
+## Compatibilidade com a Entrega 2 de ID
+
+A [Entrega 2 de ID](../entregas/entrega-2.md) acrescenta recursos sintéticos nas filiais, Spark/Silver/Gold, Airflow e portal industrial, preservando o contrato HTTP, Kafka comercial e o artefato de aceite v1. O novo catálogo registra a ACME como cliente cativo intragrupo, com fornecedor exclusivo e necessidades regulares separadas; isso não muda automaticamente a probabilidade de aceite das cotações. Avaliar eventual versão posterior do mecanismo comercial antes dos experimentos de OS, com nova validação e sem sobrescrever o modelo existente. Os 53 testes anteriores passaram após a integração.

@@ -2,9 +2,9 @@
 
 A AcmeTech é uma indústria B2B fictícia de insumos químicos e poliméricos usada como cenário deste projeto. A operação trabalha com três linhas fornecidas para processos produtivos de outras indústrias: resina base (`SKU-100`), composto polimérico (`SKU-200`) e solvente técnico (`SKU-300`). Entre suas aplicações fictícias, esses insumos podem integrar engenhocas destinadas à captura de aves de pernas ligeiras, cuja eficácia permanece sujeita a validação experimental.
 
-O cenário em expansão prevê três unidades fabris: a matriz atende resinas, polímeros e solventes; a Filial 01, resinas e polímeros; e a Filial 02, polímeros e solventes. A precificação fica centralizada, com a fábrica de atendimento definida antes da otimização. O preço segue como decisão; a escolha da fábrica não entra no solver nesta versão.
+O cenário industrial reúne três unidades fabris: a matriz atende resinas, polímeros e solventes; a Filial 01, resinas e polímeros; e a Filial 02, polímeros e solventes. A precificação fica centralizada, com a fábrica de atendimento definida antes da otimização. O preço segue como decisão; a escolha da fábrica não entra no solver nesta versão.
 
-Na estrutura comercial proposta, a ACME Corporation é o principal cliente (Key Account), com participação de aproximadamente 20% no faturamento como hipótese experimental. O gerador comercial já trabalha com 5.000 clientes, cinco segmentos e 36 meses de histórico: 10 mil cotações para desenvolvimento, 500 mil para experimentação e 5 milhões para testes de escalabilidade. Esses volumes medem também a carga computacional; quantidades, compras e aceites precisam ser calibrados à capacidade de cada unidade, sem transformar repetições de teste em demanda industrial.
+Na estrutura comercial, a ACME Corporation é o cliente cativo intragrupo (Key Account), com fornecimento exclusivo pela AcmeTech e compromissos regulares separados da carteira em precificação. Sua participação de aproximadamente 20% no faturamento é uma hipótese experimental. O gerador comercial já trabalha com 5.000 clientes, cinco segmentos e 36 meses de histórico: 10 mil cotações para desenvolvimento, 500 mil para experimentação e 5 milhões para testes de escalabilidade. Esses volumes medem também a carga computacional; quantidades, compras e aceites precisam ser calibrados à capacidade de cada unidade, sem transformar repetições de teste em demanda industrial.
 
 O repositório integra três disciplinas em torno de um problema de precificação B2B:
 
@@ -12,20 +12,20 @@ O repositório integra três disciplinas em torno de um problema de precificaç�
 - **Sistemas Distribuídos (SD):** expõe uma regressão logística para estimar a probabilidade de aceite das cotações.
 - **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual por fábrica e recurso.
 
-Hoje o repositório implementa a **Fundação de ID**: telemetria IoT simulada de 3 máquinas (4 sensores por máquina), catálogo operacional e ingestão na Bronze do lakehouse (`Bronze -> Silver -> Gold`). SD já reúne geração comercial sintética, regressão logística validada, gateway FastAPI, inferência síncrona e lotes assíncronos via Kafka, com estados e resultados no MongoDB. As demais etapas seguem pendentes — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
+Hoje o repositório preserva a **Fundação de ID** com suas três máquinas e já implementa a evolução da **Entrega 2**: sete recursos nas três fábricas, quatro sensores por máquina, geração industrial reproduzível, Spark, Silver/Gold, Airflow e portal industrial. SD já reúne geração comercial sintética, regressão logística validada, gateway FastAPI, inferência síncrona e lotes assíncronos via Kafka, com estados e resultados no MongoDB. As demais etapas seguem pendentes — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
 
-A expansão física das unidades ainda é planejada. O cenário comercial já pode ser gerado offline, com desenvolvimento e experimental executados; o perfil de 5 milhões ainda não foi executado. Os três SKUs e as três máquinas originais serão preservados, e o parque industrial crescerá de forma parametrizável, com diferenças de produtividade, eficiência, tarifas e custos. Isso não muda o escopo da Fundação já entregue.
+A expansão industrial já está parametrizada como cenário sintético, com diferenças de produtividade, eficiência, tarifas e custos. Os três SKUs, M-01 a M-03 e seus parâmetros originais continuam preservados; M-04 a M-07 pertencem à evolução da Entrega 2. O cenário comercial mantém os perfis de desenvolvimento e experimental executados; o de 5 milhões ainda não foi executado. Isso não muda o escopo da Fundação já entregue.
 
 ## Arquitetura Integrada
 
-![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. A expansão fabril permanece planejada; geração comercial, gateway, inferência e lotes Kafka estão implementados. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
+![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. O cenário industrial, Spark/Silver/Gold, Airflow, portal, geração comercial, gateway, inferência e lotes Kafka estão implementados. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
 
 Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para gerar o SVG de novo, instale o [D2 0.9+](https://d2lang.com/releases/0.9.0/) (com TALA) e rode `make diagramas` (se o binário estiver fora do `PATH`, use `make diagramas D2=/caminho/para/d2`).
 
 A cada nova entrega, atualize o `.d2`, gere o SVG novamente e ajuste o [roadmap](docs/roadmap.md) no mesmo commit. O diagrama traz a visão conceitual; o detalhamento fica na documentação de cada disciplina.
 
 - **Legenda:** verde com borda contínua = implementado; neutro tracejado = pendente. Setas contínuas indicam fluxos ativos; tracejadas, integrações previstas.
-- **Execução atual:** o Compose sobe a Fundação de ID e os serviços do Checkpoint 2 de SD, preservando os volumes na parada normal.
+- **Execução atual:** o Compose sobe a Fundação de ID e os serviços do Checkpoint 2 de SD; `make subir-id` acrescenta Spark, Airflow e portal pelo perfil `id`, preservando os volumes na parada normal.
 - **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo e a capacidade residual da fábrica de atendimento vindos de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
 
 ## Modelo de Aceite Comercial (SD)
@@ -42,13 +42,13 @@ O [Checkpoint 2 de SD](docs/entregas/checkpoint-2.md) reúne contrato HTTP, lote
 
 O Swagger recebeu um tema visual de cânions, com adaptação aos modos claro e escuro. A documentação continua interativa, com as mesmas rotas e contratos.
 
-Spark, Airflow, Kubernetes, otimização e interface final de precificação continuam nas próximas etapas.
+A [Entrega 2 de ID](docs/entregas/entrega-2.md) publica CPV, custo incremental e capacidade residual em contratos Gold versionados. Use `make subir-id`, `make testar-id`, `make pipeline-id`, `make integrar-id` e `make demo-id`. O portal industrial fica em `http://localhost:8083` e o Airflow em `http://localhost:8084`. O portal lê os dados publicados e reúne os links das interfaces; a precificação final continua nas próximas etapas.
 
 ## Implantação e Portabilidade
 
 A proposta é ter produtores IoT independentes na matriz e nas duas filiais, comunicando-se por Kafka com o processamento analítico e a precificação centralizados. Essa separação é lógica; não exige uma máquina física por fábrica. O desenvolvimento segue local, com Compose e kind multinó quando os recursos permitirem.
 
-A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação, o modelo, gateway, inferência, Kafka e consumidor de lotes já existem; Spark, Airflow, kind, observabilidade e interface final continuam pendentes.
+A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação, o cenário industrial, Spark, Airflow, portal de indicadores, modelo, gateway, inferência, Kafka e consumidor de lotes já existem; kind, observabilidade, solver e interface final de precificação continuam pendentes.
 
 O Makefile centraliza a operação, e o GitHub mantém o versionamento. Gateway, inferência e consumidor possuem Dockerfiles próprios em `sd/docker/`; dependências e artefato do modelo permanecem iguais. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
 
@@ -56,7 +56,7 @@ O Makefile centraliza a operação, e o GitHub mantém o versionamento. Gateway,
 
 Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) consolida a execução local, a persistência e a portabilidade. O nome histórico do arquivo foi preservado; a estratégia AWS foi substituída.
 
-Use `make help` para consultar os comandos disponíveis. Os alvos de SD já cobrem testes, demonstração, falhas e publicação comercial; comandos de Spark/Airflow, otimização, kind e observabilidade serão incorporados conforme validação.
+Use `make help` para consultar os comandos disponíveis. Os alvos de SD cobrem testes, demonstração, falhas e publicação comercial; os de ID já cobrem Spark, DAG, contratos e portal. Comandos de otimização, kind e observabilidade serão incorporados conforme validação.
 
 ## Entregas e Documentação
 
@@ -66,7 +66,7 @@ Use `make help` para consultar os comandos disponíveis. Os alvos de SD já cobr
 | 24/11/2026 | ID | Entrega 1 — Fundação | Entregue |
 | 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | [Validado localmente](docs/entregas/checkpoint-2.md) |
 | 06/12/2026 | OS | Trabalho final e artigo científico | Pendente |
-| 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | Pendente |
+| 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | [Validado localmente](docs/entregas/entrega-2.md) |
 | 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
 | 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
 
@@ -74,6 +74,8 @@ O prazo interno pretendido é **06/12/2026 (domingo)** para concluir a versão f
 
 Documentação do projeto:
 
+- [Entrega 2 de ID: reprodução, contratos e evidências](docs/entregas/entrega-2.md)
+- [ADR-004: pipeline industrial e contratos Gold](docs/adr/004-pipeline-industrial-e-contratos-gold.md)
 - [Checkpoint 2 de SD: reprodução, demonstração e evidências](docs/entregas/checkpoint-2.md)
 - [Geração comercial e modelo de aceite: execução e resultados](docs/resultados/aceite-v1.md)
 - [Modelagem matemática e metodologia experimental](docs/modelagem-e-metodologia.md)
@@ -82,10 +84,10 @@ Documentação do projeto:
 - [Sistemas Distribuídos](docs/disciplinas/sistemas-distribuidos.md)
 - [Otimização de Sistemas](docs/disciplinas/otimizacao-de-sistemas.md)
 
-**Pendências da Fundação:**
+**Evolução da Fundação na Entrega 2:**
 
-- **Idempotência na Bronze:** rodar o pipeline de novo hoje gera novos eventos e novos lotes (o comportamento `append-only` sozinho não garante idempotência).
-- **Taxa de anomalias:** a probabilidade ainda está fixa em `0.05` no simulador e precisa virar parâmetro.
+- **Idempotência na Bronze industrial:** o novo protocolo reproduz eventos e objetos por configuração/semente, confere os hashes e recusa sobrescrita divergente. Os lotes históricos da Fundação continuam preservados.
+- **Taxa de anomalias:** o gerador industrial já aceita a probabilidade configurada, com testes nos extremos 0 e 1. O simulador legado permanece disponível para reprodução da Entrega 1.
 
 ## Arquitetura da Fundação (Entrega 1)
 

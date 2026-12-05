@@ -51,7 +51,7 @@ Adicionar comandos de otimização, experimentos e demonstração de OS ao Makef
 
 Não há motor de otimização nem experimentos de OS no repositório. O [catálogo de ID](../../pipelines/popular_catalogo.py) disponibiliza custos sintéticos de material e mão de obra por SKU, associação com máquinas e `margem_minima_pct`.
 
-Esses parâmetros ainda não constituem custo unitário consolidado. O cálculo energético de ID permanece pendente; o serviço de probabilidade de SD e os lotes Kafka estão validados no [Checkpoint 2](../entregas/checkpoint-2.md); SD já disponibiliza um [pipeline de aceite offline validado](../resultados/aceite-v1.md), com função Python, API e artefato versionado, sem implementar otimização. A modelagem preliminar interpreta `margem_minima_pct` como margem sobre receita, com base de custo do piso explicitada separadamente; essa hipótese deverá ser validada antes da implementação. Horas, eficiência, demanda regular, capacidade residual por fábrica/recurso e cadastro das filiais ainda não estão implementados. Essa evolução não altera retroativamente a Fundação ou os marcos acadêmicos.
+A Entrega 2 de ID acrescenta [contratos Gold versionados](../../contratos/gold-industrial-v1.schema.json) com CPV, custo incremental, energia e capacidade por fábrica/recurso, reconciliados em cenário sintético; o serviço de probabilidade de SD e os lotes Kafka estão validados no [Checkpoint 2](../entregas/checkpoint-2.md); SD já disponibiliza um [pipeline de aceite offline validado](../resultados/aceite-v1.md), com função Python, API e artefato versionado, sem implementar otimização. A modelagem preliminar interpreta `margem_minima_pct` como margem sobre receita, com base de custo do piso explicitada separadamente; essa hipótese deverá ser validada antes da implementação. Horas, eficiência, demanda regular, residual e recursos das filiais estão parametrizados e validados no pipeline sintético da Entrega 2, sem demonstrar capacidade industrial real. Essa evolução não altera retroativamente a Fundação ou os marcos acadêmicos.
 
 ## Próximas etapas
 
@@ -65,3 +65,10 @@ Esses parâmetros ainda não constituem custo unitário consolidado. O cálculo 
 8. Comparar diferenças de custos entre fábricas, gargalos produtivos e concentração na ACME Corporation, mantendo a atribuição de atendimento fixa em cada instância e reportando o faturamento realizado.
 
 Dependências e critérios de validação no [roadmap](../roadmap.md).
+
+
+## Entradas Gold disponíveis e hipóteses a validar
+
+Consumir os contratos de custos e capacidade de [ID](../entregas/entrega-2.md) congelando dataset, manifesto, corte informacional e horizonte. Validar qualidade e publicação anterior à decisão; não usar o ponteiro corrente do portal para substituir silenciosamente as entradas de um experimento. Preço continua como única decisão e a fábrica permanece atribuída previamente.
+
+Compromissos regulares da ACME Corporation, cliente cativo intragrupo com fornecimento exclusivo, são reservados separadamente da carteira. Exclusividade não implica aceite de toda nova cotação; o modelo comercial v1 permanece preservado. A calibração econômica da carteira à capacidade ampliada e a avaliação de eventual nova versão do mecanismo de aceite precisam ocorrer antes dos experimentos de OS. Solver, comparação de métodos e artigo continuam pendentes; programação não linear e gradiente projetado permanecem alternativas em discussão.

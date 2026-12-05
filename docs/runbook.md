@@ -96,3 +96,26 @@ Se uma API retornar 503, consulte health/logs da dependência. Timeout retorna 5
 A [entrega específica](entregas/checkpoint-2.md) e as [evidências de integração](entregas/integracao-sd.json) detalham contratos, comandos, estados e limitações.
 
 Portas podem ser alteradas pelas variáveis `PORTA_*` do `.env.example`. `make interfaces` lê a configuração efetiva do Compose. Para executar uma segunda cópia no mesmo host, use outro `COMPOSE_PROJECT_NAME` e portas livres; containers e volumes são nomeados por projeto. Não execute `down -v` no projeto original durante auditorias.
+
+## 7. Entrega 2 de ID: Spark, Airflow e portal
+
+Use `make subir-id` para construir a imagem industrial e iniciar o perfil `id`. Spark roda em `local[2]`, com limite de 3 GiB; portal, 512 MiB; Airflow webserver, 1 GiB; scheduler, 1,5 GiB; PostgreSQL, 384 MiB. Esses são limites configurados, não requisitos mínimos universais. Os serviços da Fundação e SD permanecem disponíveis.
+
+```bash
+make subir-id
+make testar-id
+make pipeline-id
+make integrar-id
+make demo-id
+make interfaces
+```
+
+O portal fica em `http://localhost:8083`; Airflow, em `http://localhost:8084`. As portas são configuradas por `PORTA_PORTAL` e `PORTA_AIRFLOW`. O Airflow usa `USUARIO_AIRFLOW` e `SENHA_AIRFLOW` do `.env.example`; padrão local de demonstração: `acmetech` / `acmetech-local`.
+
+A DAG `acmetech_industrial_v1` executa Bronze, Silver, Gold e validação. `make integrar-id` dispara duas execuções reais, aguarda os resultados e grava evidências em `docs/entregas/entrega-2/`. Não dispara treinamento comercial. `make pipeline-id` executa as mesmas etapas diretamente, sem criar uma execução Airflow.
+
+Para outro cenário, versione os parâmetros em `configs/industrial-v1.json`, construa a imagem com `make subir-id` e execute novamente. O hash da configuração identifica outro dataset; reutilizar o mesmo identificador com conteúdo diferente é recusado. Não altere manifestos publicados para corrigir entradas. Experimentos devem congelar um manifesto específico; o portal acompanha somente a versão promovida em `gold/industrial/v1/atual.json`.
+
+Em caso de falha, consulte `make logs SERVICO_LOG=spark` e `make logs SERVICO_LOG=airflow-scheduler`. O Airflow tenta novamente duas vezes. Reexecutar a DAG concluída reutiliza os manifestos imutáveis e revalida hashes/contratos. Um prefixo sem manifesto não é publicação concluída. O pipeline não remove objetos de tentativas interrompidas ou dados das entregas anteriores.
+
+Se o portal retornar 503, confira a conclusão da tarefa `validar`, o manifesto Gold e a conexão com o SeaweedFS. Não substitua indicadores indisponíveis por zero. `make parar` encerra também o perfil `id`, preservando os volumes do Airflow e os anteriores. A [documentação da entrega](entregas/entrega-2.md) detalha fórmulas, contratos, hipóteses e limitações.

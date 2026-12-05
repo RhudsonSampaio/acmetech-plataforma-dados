@@ -122,8 +122,8 @@ local: Local · dados e serviços {
     top: 0
     left: 0
   }
-  pipelines: "Spark · Airflow\nProcessamento e orquestração" {
-    class: pendente
+  pipelines: "Spark · Airflow · portal\nSilver/Gold e indicadores" {
+    class: implementado
     top: 110
     left: 0
   }
@@ -137,7 +137,7 @@ local: Local · dados e serviços {
     top: 330
     left: 0
   }
-  fundacao -> pipelines: {class: previsto}
+  fundacao -> pipelines: {class: fluxo}
   pipelines -> modelo: {class: previsto}
   modelo -> servicos: {class: previsto}
 }

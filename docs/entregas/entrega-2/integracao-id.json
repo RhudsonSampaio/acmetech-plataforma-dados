@@ -1,0 +1,193 @@
+{
+  "executado_em": "2026-12-04T20:44:06.876570+00:00",
+  "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+  "dag_primeira_execucao": {
+    "dag_run_id": "validacao-4c68ab73854a47dc8ccb8b223324ff2e",
+    "estado": "success",
+    "duracao_s": 34.16913088400179,
+    "tarefas": [
+      {
+        "task_id": "bronze",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:43:23.572518+00:00",
+        "end_date": "2026-12-04T20:43:25.095942+00:00"
+      },
+      {
+        "task_id": "gold",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:43:46.787191+00:00",
+        "end_date": "2026-12-04T20:43:52.350170+00:00"
+      },
+      {
+        "task_id": "silver",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:43:26.594699+00:00",
+        "end_date": "2026-12-04T20:43:46.018276+00:00"
+      },
+      {
+        "task_id": "validar",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:43:53.404504+00:00",
+        "end_date": "2026-12-04T20:43:54.200118+00:00"
+      }
+    ]
+  },
+  "dag_reexecucao": {
+    "dag_run_id": "validacao-9632f7034b5f4848a5f2a8019ae44e8e",
+    "estado": "success",
+    "duracao_s": 8.941969611994864,
+    "tarefas": [
+      {
+        "task_id": "bronze",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:43:58.890560+00:00",
+        "end_date": "2026-12-04T20:43:59.473438+00:00"
+      },
+      {
+        "task_id": "gold",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:44:01.932685+00:00",
+        "end_date": "2026-12-04T20:44:02.515289+00:00"
+      },
+      {
+        "task_id": "silver",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:44:00.004488+00:00",
+        "end_date": "2026-12-04T20:44:00.572125+00:00"
+      },
+      {
+        "task_id": "validar",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-12-04T20:44:03.033711+00:00",
+        "end_date": "2026-12-04T20:44:03.592948+00:00"
+      }
+    ]
+  },
+  "objetos_antes": 22,
+  "objetos_depois": 22,
+  "objetos_anteriores_preservados": 68,
+  "catalogo_legado_preservado": true,
+  "metricas": {
+    "cobertura_minima_observada": 0.8229166666666666,
+    "contratos_validos": true,
+    "custos_publicados": 7,
+    "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "recursos_publicados": 7,
+    "tabelas_silver": {
+      "demanda": {
+        "aprovados": 7,
+        "motivos": {},
+        "objetos": [
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00000-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+            "sha256": "0844a3ae5699fcd9330e4cc58eab1c9e502e9fc0be5cff006ed68440bf4d2e13"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00001-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+            "sha256": "ff641a02c4c3b7db46863128a30f1f01d4ce6d579f1b0f60d9accb23fe24cfca"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/rejeitados/part-00000-704d0ece-6aa0-4b56-a5a7-2e5a1cc40dc0-c000.snappy.parquet",
+            "sha256": "042676130b26f9c8648d8d23b6b9357664a7b16eae2a9ef5eec91b2c1f5468c4"
+          }
+        ],
+        "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/rejeitados/",
+        "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/",
+        "recebidos": 7,
+        "rejeitados": 0
+      },
+      "producao": {
+        "aprovados": 21,
+        "motivos": {},
+        "objetos": [
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00000-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+            "sha256": "49f330d473aabbd3eaba4c141ac32658fcac1067da395548329a053e2acd03f9"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00001-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+            "sha256": "0c2f75b44ecc269ce8ffed26b4211cb7ab1e33977ef932c11918b2943765457b"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/rejeitados/part-00000-8170e95a-b993-406e-81ee-323eabece70f-c000.snappy.parquet",
+            "sha256": "e993bcaf8da7efea8b72a95b139534959b48ec00eeb16626396c7f7fead2843d"
+          }
+        ],
+        "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/rejeitados/",
+        "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/",
+        "recebidos": 21,
+        "rejeitados": 0
+      },
+      "telemetria": {
+        "aprovados": 649,
+        "motivos": {
+          "duplicata": 5,
+          "valor_invalido:consumo_kw": 7,
+          "valor_invalido:pressao_bar": 9,
+          "valor_invalido:temp_c": 9,
+          "valor_invalido:vibracao_mms": 11
+        },
+        "objetos": [
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00000-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+            "sha256": "9fc107492b9461d8e098ac214f13d2f1cf59dd324b10c979eb5bafa31f1eaf96"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00001-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+            "sha256": "fa3d7792622df21d6c4e5d8a0c3d5e910bcbb04bc822284e38bea20df1439eaf"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00000-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+            "sha256": "77150a24865fbd72b29a32edae490f2a5ba1fbed6bfd3fa2021f973ad2308b9d"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00001-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+            "sha256": "711d4ce1c649481588d629dc26c82c6d95f986de261efd04a46a867d0bfd3e67"
+          }
+        ],
+        "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/",
+        "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/",
+        "recebidos": 690,
+        "rejeitados": 41
+      }
+    }
+  },
+  "amostra_manual": {
+    "maquina_id": "M-01",
+    "esperado": {
+      "cpv_brl_un": 15.231031057892299,
+      "incremental_brl_un": 12.99214216900341,
+      "energia_kwh_integrada": 1075.3492499999998,
+      "cobertura_energia": 0.90625,
+      "carga_regular_h": 3.6333333333333333,
+      "capacidade_residual_h": 2.766666666666667
+    },
+    "observado": {
+      "cpv_brl_un": 15.231031057892299,
+      "incremental_brl_un": 12.99214216900341,
+      "energia_kwh_integrada": 1075.34925,
+      "cobertura_energia": 0.90625,
+      "carga_regular_h": 3.6333333333333333,
+      "capacidade_residual_h": 2.766666666666667
+    },
+    "tolerancia_absoluta": 1e-09,
+    "tolerancia_relativa": 1e-10
+  },
+  "interfaces_http": {
+    "portal": 200,
+    "swagger": 200,
+    "kafka_ui": 200,
+    "mongo_express": 200,
+    "filer": 200,
+    "master": 200,
+    "airflow": 200
+  }
+}

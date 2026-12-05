@@ -2,7 +2,7 @@
 
 ## Escopo e situação
 
-Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação de ID e os serviços do Checkpoint 2 de SD, além do gerador/modelo comercial; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
+Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação, a Entrega 2 de ID e os serviços do Checkpoint 2 de SD, além do gerador/modelo comercial; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
 
 ## Evolução conceitual da modelagem
 
@@ -11,11 +11,11 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 - [x] Consolidar fundamentação preliminar, notação, hipóteses e protocolo experimental em documento próprio.
 - [x] Documentar CPV versus custo incremental, CIF pela capacidade normal, exposição cambial e capacidade em expectativa.
 - [ ] Validar premissas de custo, base da margem sobre receita, horizonte e unidades com as três disciplinas.
-- [x] Implementar geração comercial reproduzível, com sementes, configuração e separação temporal registradas; telemetria parametrizável permanece pendente.
-- [ ] Implementar fonte externa simulada de demanda regular, excluindo as cotações em otimização; forecasting próprio não é requisito e XGBoost permanece opcional.
-- [ ] Consolidar CPV e custo incremental separadamente, com cenários cambiais e classificação de evitabilidade.
-- [ ] Calcular capacidade nominal, efetiva e residual por fábrica/recurso; manter capacidade normal como referência do rateio e reportar déficits.
-- [x] Treinar e avaliar regressão logística multivariada offline, verificar sensibilidade negativa ao preço e prevenir vazamento temporal; serviço de inferência permanece pendente.
+- [x] Implementar geração comercial reproduzível, com sementes, configuração e separação temporal registradas; telemetria industrial parametrizável também foi validada na Entrega 2.
+- [x] Implementar fonte externa simulada de demanda regular, excluindo as cotações em otimização; forecasting próprio não é requisito e XGBoost permanece opcional.
+- [x] Consolidar CPV e custo incremental separadamente, com cenários cambiais e classificação de evitabilidade.
+- [x] Calcular capacidade nominal, efetiva e residual por fábrica/recurso; manter capacidade normal como referência do rateio e reportar déficits.
+- [x] Treinar e avaliar regressão logística multivariada offline, verificar sensibilidade negativa ao preço e prevenir vazamento temporal; serviço de inferência validado no Checkpoint 2.
 - [ ] Validar conjunto viável e comparar métodos de solução antes da escolha definitiva, incluindo análise da projeção se gradiente projetado for considerado.
 - [ ] Executar comparação de markup fixo, otimização individual e conjunta em cenários de capacidade, câmbio e incerteza da demanda.
 
@@ -23,20 +23,20 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 
 **Critérios de validação:** reproduzir as entradas por configuração e semente; reconciliar custos com cálculo manual; verificar demanda sem dupla contagem, unidades e déficits; medir log loss, Brier Score, ROC-AUC e calibração; conferir margens, limites e capacidade nas soluções; medir contribuição, utilização, tempo e sensibilidade; estimar sobrecarga simulada sem apresentá-la como garantia de atendimento. Resultados comerciais offline estão em [aceite-v1](resultados/aceite-v1.md); experimentos de otimização/infraestrutura não foram executados.
 
-## Expansão planejada da Fundação e do cenário comercial
+## Evolução da Fundação e do cenário comercial
 
-Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três máquinas originais, os três SKUs e o diagrama da Fundação permanecem como entregues. A associação conceitual das máquinas à matriz ainda requer implementação. As filiais e seus recursos não constam como infraestrutura disponível. Nenhuma data ou tag acadêmica é alterada.
+Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três máquinas originais, os três SKUs e o diagrama da Fundação permanecem como entregues. A associação à matriz e os recursos sintéticos das filiais foram implementados em snapshots industriais separados na Entrega 2. Isso não demonstra infraestrutura física ou capacidade industrial real. Nenhuma data ou tag acadêmica é alterada.
 
-| Unidade planejada | Produtos elegíveis |
+| Unidade fabril | Produtos elegíveis |
 | --- | --- |
 | Matriz | Resinas (SKU-100), polímeros (SKU-200) e solventes (SKU-300) |
 | Filial 01 | Resinas (SKU-100) e polímeros (SKU-200) |
 | Filial 02 | Polímeros (SKU-200) e solventes (SKU-300) |
 
 - [x] Documentar fábricas, atendimento previamente fixado, precificação centralizada e perfis do gerador como hipóteses propostas.
-- [ ] Parametrizar novos recursos sem substituir os três SKUs ou M-01/M-02/M-03; validar elegibilidade e roteiro por fábrica.
-- [ ] Parametrizar produtividade, eficiência, horas, tarifas e custos por unidade/recurso; calcular CPV e custo incremental com bases de rateio próprias.
-- [ ] Calcular carga regular e capacidade residual por fábrica/recurso, em unidades compatíveis ou horas, sem compensação automática entre unidades.
+- [x] Parametrizar novos recursos sem substituir os três SKUs ou M-01/M-02/M-03; validar elegibilidade e roteiro por fábrica.
+- [x] Parametrizar produtividade, eficiência, horas, tarifas e custos por unidade/recurso; calcular CPV e custo incremental com bases de rateio próprias.
+- [x] Calcular carga regular e capacidade residual por fábrica/recurso, em unidades compatíveis ou horas, sem compensação automática entre unidades.
 - [x] Implementar base de 5.000 clientes, cinco segmentos e 36 meses, com ACME como Key Account e hipótese aproximada de 20% da receita; valores observados reportados sem imposição.
 - [x] Parametrizar os perfis de 10 mil, 500 mil e 5 milhões, com configuração e sementes versionadas; executar apenas desenvolvimento e experimental nesta etapa.
 - [ ] Calibrar quantidades, frequência e aceite à capacidade de cada período; identificar réplicas de teste para não somar carga computacional à demanda industrial.
@@ -45,7 +45,7 @@ Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três m
 
 **Dependências:** contratos por fábrica/recurso, parque industrial configurado, custos/tempos técnicos e gerador comercial reproduzível. **Entregas:** configuração e mapeamento de atendimento, bases rastreáveis, diagrama integrado atualizado e relatórios econômicos e computacionais separados.
 
-**Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. Geração e avaliação comercial offline estão validadas; expansão industrial e experimentos de otimização permanecem pendentes.
+**Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. Geração e avaliação comercial offline e expansão industrial sintética estão validadas; calibração do cenário comercial ampliado e experimentos de otimização permanecem pendentes.
 
 ## Estratégia de desenvolvimento e entregas acadêmicas
 
@@ -70,7 +70,7 @@ O planejamento não altera entregas históricas e não comprova que a meta integ
 
 ## Arquitetura distribuída, portabilidade e implantação local
 
-Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de implantação](diagramas/implantacao.svg) separa a Fundação, o modelo e os serviços comerciais de SD existentes dos componentes locais pendentes. Não se exige host físico por fábrica. AWS e outras infraestruturas externas ficam fora desta versão acadêmica; a portabilidade futura é preservada.
+Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [diagrama de implantação](diagramas/implantacao.svg) distingue Fundação, serviços comerciais de SD e pipeline/portal industrial existentes dos componentes locais pendentes. Não se exige host físico por fábrica. AWS e outras infraestruturas externas ficam fora desta versão acadêmica; a portabilidade futura é preservada.
 
 - [x] Documentar produtores independentes, centralização analítica/comercial e execução integralmente local.
 - [x] Registrar componentes, persistência, portabilidade e critérios de validação no ADR e no diagrama.
@@ -78,7 +78,7 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 - [x] Implementar Kafka/KRaft local para lotes comerciais, com contratos, correlação, confirmação após persistência, reentrega e recuperação validados no Checkpoint 2.
 - [ ] Implementar tópicos e contratos próprios de telemetria industrial; Kafka comercial não conclui o streaming de ID.
 - [ ] Containerizar os serviços restantes e versionar dependências/imagens; externalizar configuração e credenciais, sem segredos no código.
-- [x] Publicar e reconciliar dados comerciais Parquet/manifestos no SeaweedFS por perfil/versão/instância, usando API S3; Silver/Gold e portabilidade fora do ambiente atual permanecem pendentes.
+- [x] Publicar e reconciliar Parquet/manifestos comerciais e industriais no SeaweedFS, usando API S3, com versões independentes e Silver/Gold industriais validadas. A portabilidade fora do ambiente atual não foi ensaiada.
 - [ ] Definir volumes, offsets, backups, restauração e retenção; verificar idempotência após falhas.
 - [ ] Implantar Kubernetes local com kind e HPA; dimensionar nós/réplicas à CPU, memória e disco e registrar a topologia efetiva.
 - [ ] Executar ensaios de escalabilidade, latência, interrupção de produtor e recuperação de consumidor/nó/broker.
@@ -107,11 +107,12 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 | Testes de SD e integração real | `make testar-sd`, `make integrar-sd` | Imagem SD construída; integração exige serviços saudáveis |
 | Demonstração e falhas de SD | `make demo-sd`, `make validar-falhas-sd` | Falhas exigem ambiente Python de SD no host e sessão exclusiva |
 | Publicação comercial no lakehouse | `make publicar-comercial` | Base local gerada e SeaweedFS saudável |
+| Spark, Airflow e portal industrial | `make subir-id`, `make pipeline-id`, `make testar-id`, `make integrar-id`, `make demo-id` | Perfil `id`; DAG real, Gold e dados sintéticos versionados |
 | Regenerar SVGs | `make diagramas` | D2 0.9+ com TALA |
 
 Evolução dos comandos, sem criar alvos fictícios:
 
-- [ ] Adicionar execução de Spark/Silver/Gold e DAGs somente após pipelines e reexecução validados.
+- [x] Adicionar execução de Spark/Silver/Gold e DAGs somente após pipelines e reexecução validados.
 - [ ] Adicionar execução da otimização após solver e verificações de viabilidade disponíveis.
 - [ ] Adicionar implantação/remoção kind após manifestos, persistência, HPA e recuperação testados.
 - [ ] Adicionar operação de Prometheus/Grafana e novas interfaces após configuração e evidências disponíveis.
@@ -133,6 +134,8 @@ Evolução dos comandos, sem criar alvos fictícios:
 | 17/12/2026 | ID — Entrega 3 | Entrega 2, fonte de streaming e API externa definida | Streaming, alertas, integração externa e qualidade validados |
 
 ## Fundação — ID, Entrega 1
+
+A reprodução histórica mantém o simulador legado. Idempotência e taxa de anomalias foram resolvidas para o novo protocolo Bronze industrial da Entrega 2, em namespace separado; não se atribui essa propriedade retroativamente aos lotes aleatórios anteriores.
 
 - [x] Disponibilizar MongoDB, SeaweedFS, ingestão e interfaces de inspeção no Compose.
 - [x] Implementar catálogo de 3 máquinas, 4 sensores por máquina e 3 SKUs com índices e upserts.
@@ -163,14 +166,18 @@ Evolução dos comandos, sem criar alvos fictícios:
 
 ## ID — Entrega 2, 08/12
 
-- [ ] Processar Bronze com Spark e produzir Silver com tipagem, deduplicação, validação e enriquecimento cadastral.
-- [ ] Produzir Gold com indicadores, CPV por SKU (material, MOD, energia e CIF pela capacidade normal) e custo incremental separado, incluindo exposição cambial.
-- [ ] Orquestrar ingestão e transformações no Airflow com dependências e retentativas.
-- [ ] Disponibilizar dashboard de indicadores e custos.
+**Validada localmente em 04/12/2026.** [Reprodução e contratos](entregas/entrega-2.md), [integração real](entregas/entrega-2/integracao-id.json), [testes](entregas/entrega-2/junit-id.xml) e [ADR-004](adr/004-pipeline-industrial-e-contratos-gold.md). Foram aprovados 23 testes industriais/Fundação e os 53 testes anteriores. A DAG e sua reexecução preservaram os 22 objetos do dataset e os 68 objetos anteriores conferidos.
 
-**Dependências:** Fundação operacional, critérios de qualidade e regra de associação entre máquina, produção, período e SKU. Definir como integrar potência ao longo do tempo e converter energia em custo unitário.
+- [x] Processar Bronze com Spark e produzir Silver com tipagem, deduplicação, validação e enriquecimento cadastral.
+- [x] Produzir Gold com indicadores, CPV por SKU (material, MOD, energia e CIF pela capacidade normal) e custo incremental separado, incluindo exposição cambial.
+- [x] Orquestrar ingestão e transformações no Airflow com dependências e retentativas.
+- [x] Disponibilizar dashboard de indicadores e custos.
 
-**Critérios de validação:** reconciliar contagens Bronze/Silver e registros rejeitados; verificar deduplicação e limites dos sensores; comparar custo Gold com cálculo manual de uma amostra; reexecutar a DAG sem duplicação lógica; conferir consistência entre dashboard e Gold.
+**Dependências atendidas:** Fundação operacional, catálogo industrial versionado, regras de qualidade, produção registrada e integração energética com cobertura explícita. O catálogo legado e as tags anteriores permanecem preservados; a nova nomenclatura `entrega-2` segue o marco `entrega-1` de ID.
+
+**Critérios verificados:** 690 amostras de telemetria = 649 aprovadas + 41 rejeitadas; 21 registros produtivos e sete de demanda aprovados; sete custos e sete capacidades Gold; cálculo manual independente de M-01; duas execuções Airflow concluídas; filtros do portal e leitura Gold conferidos no navegador. A menor cobertura energética foi 82,2917%.
+
+**Pendências reais:** calibrar o gerador comercial à nova capacidade antes de OS; avaliar versão posterior do aceite intragrupo; executar experimentos econômicos e cenários ampliados. Dados e capacidades continuam sintéticos, sem comprovação industrial real. Streaming definitivo, API externa, Kubernetes, solver e observabilidade final não integram esta entrega.
 
 ## SD — Entrega final, 14/12
 
@@ -210,7 +217,7 @@ Evolução dos comandos, sem criar alvos fictícios:
 
 ## Integração entre disciplinas
 
-- [ ] Acordar contrato de custo e capacidade: SKU/fábrica/recurso, roteiro fixo, horas técnicas por unidade, CPV, custo incremental em BRL, exposição cambial, horizonte, capacidade normal/efetiva/residual, demanda regular, versão e qualidade.
+- [x] Acordar contrato de custo e capacidade: SKU/fábrica/recurso, roteiro fixo, horas técnicas por unidade, CPV, custo incremental em BRL, exposição cambial, horizonte, capacidade normal/efetiva/residual, demanda regular, versão e qualidade.
 - [ ] Acordar contrato de inferência: cotação, cliente/segmento/Key Account, fábrica atribuída, preço candidato, contexto, probabilidade de aceite e versão do modelo.
 - [ ] Acordar contrato da otimização: carteira com atendimento fixo, restrições por fábrica/recurso, preços centralizados recomendados, contribuição esperada, diagnóstico de inviabilidade e versões das entradas.
 - [ ] Demonstrar fluxo ID → OS → SD → OS com rastreabilidade de uma recomendação.

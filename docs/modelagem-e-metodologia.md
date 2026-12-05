@@ -4,7 +4,7 @@
 
 O problema consiste na precificação simultânea de uma carteira de cotações industriais B2B, sob incerteza comercial, cambial e de demanda regular, respeitando restrições produtivas e comerciais. O objetivo é maximizar a contribuição econômica esperada da carteira, integrando custo industrial, probabilidade de aceite e capacidade produtiva residual.
 
-Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica permanece preliminar. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; inferência HTTP e lotes comerciais Kafka também estão validados no Checkpoint 2. Otimização e experimentos industriais/Kubernetes continuam pendentes. As evidências estão nas seções 12 e 13.
+Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica permanece preliminar. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; inferência HTTP e lotes comerciais Kafka também estão validados no Checkpoint 2. A evolução industrial de ID está implementada e validada em cenário sintético; otimização e experimentos Kubernetes continuam pendentes. As evidências estão nas seções 12, 13 e 14.
 
 A unidade decisória é uma cotação de um SKU, com quantidade fixa e aceite integral ou recusa. Considera-se um horizonte produtivo comum previamente definido, com início, fim e duração registrados. Preços e custos são expressos em BRL por unidade de produto, na mesma base de tributos e descontos, a especificar. Capacidade e demanda devem se referir à mesma unidade fabril, recurso produtivo, unidade de medida e horizonte.
 
@@ -16,7 +16,7 @@ A carteira é congelada em um instante de decisão. Não se pressupõem parcelam
 
 ### 2.1. Cadastro preservado
 
-Os dados abaixo correspondem ao [catálogo existente](../pipelines/popular_catalogo.py), sem alterações de SKU, máquina ou parâmetros cadastrados. São valores sintéticos do protótipo, não estimativas industriais validadas. A Entrega 1 permanece limitada às três máquinas e aos três SKUs originais; a expansão das unidades é planejada e não altera retroativamente essa entrega.
+Os dados abaixo correspondem ao [catálogo existente](../pipelines/popular_catalogo.py), sem alterações de SKU, máquina ou parâmetros cadastrados. São valores sintéticos do protótipo, não estimativas industriais validadas. A Entrega 1 permanece limitada às três máquinas e aos três SKUs originais; a expansão das unidades é uma evolução implementada na Entrega 2 e não altera retroativamente essa entrega.
 
 | SKU | Produto | Máquina | Produtividade nominal (unid./h) | Material (BRL/unid.) | MOD cadastrada (BRL/unid.) | Margem cadastrada |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -24,22 +24,22 @@ Os dados abaixo correspondem ao [catálogo existente](../pipelines/popular_catal
 | SKU-200 | Composto Polimérico B | M-02 — Misturador Industrial B | 200 | 18,90 | 1,75 | 20% |
 | SKU-300 | Solvente Técnico C | M-03 — Envasadora Automática C | 350 | 7,80 | 0,95 | 15% |
 
-As coleções `maquinas` e `custos_sku` contêm o cadastro operacional e o vínculo SKU–máquina. As tarifas existentes são 0,85 BRL/kWh para M-01 e M-02 e 0,82 BRL/kWh para M-03. Cada máquina possui quatro sensores. Os campos de custos ainda não formam um CPV consolidado nem demonstram quais parcelas são incrementais.
+As coleções `maquinas` e `custos_sku` contêm o cadastro operacional e o vínculo SKU–máquina. As tarifas existentes são 0,85 BRL/kWh para M-01 e M-02 e 0,82 BRL/kWh para M-03. Cada máquina possui quatro sensores. Esses campos legados isolados não formam um CPV consolidado nem demonstram quais parcelas são incrementais; a Entrega 2 calcula essas informações em contratos separados, descritos na seção 14.
 
 ### 2.2. Dicionário conceitual
 
-Os nomes matemáticos são conceituais; não definem alterações de esquema nesta etapa.
+Os nomes matemáticos são conceituais. Os campos implementados para custos e capacidade estão definidos no [contrato Gold versionado](../contratos/gold-industrial-v1.schema.json), sem modificar os contratos comerciais v1.
 
 | Dado | Representação | Unidade ou domínio | Disponibilidade e uso previstos |
 | --- | --- | --- | --- |
-| Identificador, SKU e recurso | ID da cotação, SKU, unidade fabril e máquina/recurso | Chaves cadastrais e identificadores planejados | Rastreabilidade; unidades fabris e novos recursos ainda não cadastrados |
+| Identificador, SKU e recurso | ID da cotação, SKU, unidade fabril e máquina/recurso | Chaves cadastrais e identificadores estáveis | Rastreabilidade; unidades e recursos cadastrados em snapshots industriais separados do legado |
 | Unidade de atendimento | $f_i$ | Matriz, Filial 01 ou Filial 02 | Parâmetro definido antes da otimização, compatível com o SKU |
 | Cliente e segmento | $k_i$, $g_i$ | 5.000 clientes e cinco segmentos no cenário proposto | Identificação estável, com ACME Corporation incluída na base |
 | Quantidade cotada | $q_i$ | Unidades do SKU, positiva | Conhecida na emissão; parâmetro fixo |
 | Preço unitário ofertado | $p_i$ | BRL/unidade, positivo | Atributo histórico e variável de decisão para novas cotações |
 | Histórico de aceite anterior | $h_i$ | Taxa em $[0,1]$ e contagem | Somente propostas com desfecho conhecido antes da cotação |
 | Referência de mercado | $p_i^{ref}$ | BRL/unidade, positiva | Fonte sintética com data de referência e regra de comparabilidade |
-| Exposição cambial dos insumos | $a_{s,f}$, $e_t$ | Fração importada em $[0,1]$; BRL/USD | Planejada por SKU/fábrica e cenário; usada na estimativa de custo |
+| Exposição cambial dos insumos | $a_{s,f}$, $e_t$ | Fração importada em $[0,1]$; BRL/USD | Parametrizada por SKU/fábrica e cenário sintético; usada na estimativa de custo |
 | Demanda regular prevista e carga | $\widehat D_{regular,s,f}$, $\widehat L_{regular,f,m}$ | Unidades do SKU por fábrica e horas por recurso no horizonte | Fonte externa simulada, independente da carteira em otimização |
 | Capacidade nominal e efetiva | $C_{nominal,f,m}$, $C_{efetiva,f,m}$, $B_{efetiva,f,m}$ | Unidades homogêneas ou horas produtivas no horizonte | Derivadas de produtividade, horas e eficiência |
 | Capacidade normal | $Q_{normal,f,m}$ | Unidades na base temporal do rateio | Referência de produção normal para apropriação contábil |
@@ -50,25 +50,25 @@ Cotações sem desfecho conhecido não devem ser rotuladas automaticamente como 
 
 ### 2.3. Protocolo de geração reproduzível
 
-A geração comercial v1 utiliza sementes registradas, configuração versionada, identificadores estáveis e datas de referência explícitas. A geração industrial adicional permanece futura. As distribuições de quantidades, segmentos, referências de mercado, eficiência, demanda e câmbio serão hipóteses experimentais documentadas; a configuração v1 fixa uma hipótese reproduzível para o experimento offline, sem estabelecer parâmetros industriais definitivos.
+A geração comercial v1 utiliza sementes registradas, configuração versionada, identificadores estáveis e datas de referência explícitas. A geração industrial adicional está implementada em `industrial/`, com configuração versionada e evidência na seção 14. As distribuições de quantidades, segmentos, referências de mercado, eficiência, demanda e câmbio serão hipóteses experimentais documentadas; a configuração v1 fixa uma hipótese reproduzível para o experimento offline, sem estabelecer parâmetros industriais definitivos.
 
 O protocolo deverá registrar tamanho da carteira, horizonte, versões do gerador e das dependências, sementes de cada etapa, critérios de qualidade e separação temporal. Um mecanismo sintético poderá gerar $Y_i$ por uma distribuição de Bernoulli cuja probabilidade dependa negativamente do preço relativo e de atributos comerciais. Os coeficientes do gerador v1 são premissas configuradas, distintos dos coeficientes estimados pelo modelo. Não se deve fornecer a probabilidade latente como atributo de treinamento.
 
 Além de um cenário compatível com a regressão logística, deverão ser previstos cenários de especificação imperfeita e dependência entre aceites. Isso permite investigar a sensibilidade a hipóteses favoráveis ao estimador, sem alegar representatividade comercial real.
 
-O simulador de telemetria atual utiliza aleatoriedade sem semente configurável e probabilidade de anomalia fixa em `0.05`. A reprodução já implementada nesta etapa cobre os dados comerciais; a parametrização da telemetria continua futura. Permanecem pendentes a validação da idempotência da Bronze e a parametrização da taxa de anomalias.
+O simulador legado de telemetria utiliza aleatoriedade sem semente configurável e probabilidade fixa em `0.05`, preservadas para reprodução da Entrega 1. A Entrega 2 acrescenta geração industrial por semente, taxa parametrizável e Bronze imutável por dataset, com reexecução e extremos de anomalias validados. Os lotes anteriores não são alterados retroativamente.
 
-### 2.4. Estrutura industrial proposta
+### 2.4. Estrutura industrial parametrizada
 
 | Unidade fabril | Linhas previstas | SKUs elegíveis | Situação |
 | --- | --- | --- | --- |
-| Matriz | Resinas, polímeros e solventes | SKU-100, SKU-200 e SKU-300 | Associação conceitual das três máquinas originais à matriz; vínculo ainda não implementado |
-| Filial 01 | Resinas e polímeros | SKU-100 e SKU-200 | Recursos e capacidades a parametrizar |
-| Filial 02 | Polímeros e solventes | SKU-200 e SKU-300 | Recursos e capacidades a parametrizar |
+| Matriz | Resinas, polímeros e solventes | SKU-100, SKU-200 e SKU-300 | M-01 a M-03 vinculadas à matriz no snapshot industrial; cadastro legado preservado |
+| Filial 01 | Resinas e polímeros | SKU-100 e SKU-200 | Recursos e capacidades sintéticas parametrizados na Entrega 2 |
+| Filial 02 | Polímeros e solventes | SKU-200 e SKU-300 | Recursos e capacidades sintéticas parametrizados na Entrega 2 |
 
-Os identificadores M-01, M-02 e M-03, seus parâmetros e os três SKUs serão preservados. Associá-los conceitualmente à matriz é uma hipótese da expansão, não uma alteração do cadastro atual. Novos equipamentos deverão receber identificadores próprios; não se presume que as filiais possuam cópias das máquinas ou capacidades já disponíveis.
+Os identificadores M-01, M-02 e M-03, seus parâmetros e os três SKUs serão preservados. A associação à matriz foi implementada no novo snapshot industrial, sem alteração do cadastro legado. M-04 a M-07 possuem identificadores próprios e parâmetros sintéticos explícitos; não são cópias implícitas de capacidade.
 
-O parque industrial futuro será parametrizável por unidade, quantidade de recursos, elegibilidade de SKU e roteiro produtivo fixo. Produtividade, horas, eficiência, tarifas energéticas, matéria-prima, mão de obra e custos indiretos poderão variar entre fábricas e recursos. Seus valores ainda serão especificados. Não se deve inferir capacidade de uma filial apenas porque ela aparece no cenário.
+O parque industrial da Entrega 2 é parametrizável por unidade, quantidade de recursos, elegibilidade de SKU e roteiro produtivo fixo. Produtividade, horas, eficiência, tarifas energéticas, matéria-prima, mão de obra e custos indiretos poderão variar entre fábricas e recursos. Seus valores estão registrados em `configs/industrial-v1.json` como hipóteses sintéticas. A validação do pipeline não demonstra capacidade industrial real.
 
 ### 2.5. Estrutura comercial e escalas de dados
 
@@ -437,9 +437,9 @@ A capacidade em expectativa não garante atendimento em todas as realizações, 
 | SD | Cotação, cliente/segmento/Key Account, fábrica atribuída, preço candidato, contexto, probabilidade e versão do modelo/pipeline | Contrato, sinal da sensibilidade a preço, calibração e rastreabilidade |
 | OS | Carteira com atendimento fixo, preços conjuntos centralizados, contribuição esperada, carga por fábrica/recurso e diagnóstico de viabilidade | Restrições originais, cenários, tolerâncias e reprodutibilidade |
 
-O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação existente da expansão fabril e comercial planejada; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
+O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação, a expansão industrial implementada e as integrações futuras; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
 
-O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Gateway, serviço de inferência e lotes comerciais Kafka estão validados; unidades fabris, custo consolidado, solver e experimentos industriais/Kubernetes permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
+O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Gateway, serviço de inferência e lotes comerciais Kafka estão validados. O cenário fabril sintético, custos e capacidade consolidados estão implementados na Entrega 2; solver, streaming industrial definitivo e experimentos Kubernetes permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
 
 ## 11. Arquitetura distribuída e validade dos experimentos
 
@@ -451,7 +451,7 @@ A execução integralmente local é a decisão definitiva desta versão acadêmi
 
 O Makefile centraliza operação, testes, reprodução dos experimentos e, conforme implementadas, demonstrações por disciplina. `make help` lista apenas comandos existentes. O GitHub mantém código, configuração, documentação e evidências pequenas; grandes bases locais permanecem fora do Git. Containerização, configuração externa, dependências fixadas e API S3 preservam portabilidade futura, fora do escopo acadêmico atual.
 
-A Fundação, o pipeline comercial, gateway/inferência FastAPI e Kafka comercial com consumidor são as implementações existentes. Produtores por fábrica e telemetria Kafka, Spark/Airflow, Kubernetes/HPA, Prometheus/Grafana, solver e interface final ainda precisam de implementação e evidência. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
+A Fundação, o pipeline comercial, gateway/inferência FastAPI e Kafka comercial com consumidor são as implementações existentes. A Entrega 2 acrescenta geração industrial em lote, Spark/Airflow e portal de indicadores. Produtores independentes por fábrica via Kafka, Kubernetes/HPA, Prometheus/Grafana, solver e interface final de precificação ainda precisam de implementação e evidência. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
 
 ### 11.2. Controle experimental
 
@@ -521,7 +521,7 @@ Ambos superaram o baseline em log loss, Brier e discriminação. Foram verificad
 
 A participação de receita da ACME foi 20,0322% no desenvolvimento e, no experimental, média por instância de 18,9706% (16,6140%–22,2547%). A referência sintética da matriz foi excedida em 23 células mês/SKU entre as instâncias experimentais, evidência de pressão de capacidade, sem forçar recusa de cotações. Nenhuma capacidade de filial foi inventada ou validada. A referência de horas/eficiência/reserva não é um forecast nem substitui a modelagem industrial futura.
 
-Na primeira etapa, 27 testes passaram e a evidência cobriu geração/predição offline. Gateway, API e Kafka foram validados posteriormente, conforme a seção 13, preservando os resultados anteriores. Forecast, CPV e otimização continuam pendentes; AWS está fora do escopo.
+Na primeira etapa, 27 testes passaram e a evidência cobriu geração/predição offline. Gateway, API e Kafka foram validados posteriormente, conforme a seção 13, preservando os resultados anteriores. Naquela etapa, forecast, CPV e otimização continuavam pendentes; o CPV foi implementado posteriormente na seção 14. AWS está fora do escopo.
 
 ## 13. Checkpoint 2 — inferência distribuída e mensageria local
 
@@ -533,6 +533,39 @@ A avaliação compara probabilidades síncronas e em lote para as mesmas cotaç�
 
 A evidência real inclui rejeição de entrada inválida, conflito de UUID/conteúdo, reentrega com offset confirmado sem segundo efeito lógico e parada/retomada de inferência, consumidor, Kafka e MongoDB. Idempotência é validada para lotes comerciais, sem transferir essa conclusão à Bronze de sensores. Não há transação distribuída MongoDB/Kafka, garantia global exatamente uma vez ou alta disponibilidade física com broker/host únicos.
 
-Bases comerciais de desenvolvimento e experimental foram publicadas como Parquet no SeaweedFS, com manifesto e hashes reconciliados. As 50 instâncias experimentais mantêm separação e não são somadas como receita, demanda ou capacidade industrial única. Camadas Silver/Gold, CPV e plausibilidade das filiais permanecem pendentes.
+Bases comerciais de desenvolvimento e experimental foram publicadas como Parquet no SeaweedFS, com manifesto e hashes reconciliados. As 50 instâncias experimentais mantêm separação e não são somadas como receita, demanda ou capacidade industrial única. No escopo histórico do Checkpoint 2, Silver/Gold, CPV e plausibilidade das filiais permaneciam pendentes. A evolução sintética de ID está na seção 14, sem validar uma indústria real.
 
 JSONs de [integração](entregas/integracao-sd.json), [falhas](entregas/falhas-sd.json) e [ambiente/testes](entregas/validacao-sd.json) registram os resultados efetivos. A entrega não antecipa Spark, Airflow, Kubernetes, solver ou interface final, nem altera a meta interna integral de 06/12 e os prazos oficiais.
+
+
+## 14. Entrega 2 de ID: implementação industrial e validação
+
+A [Entrega 2](entregas/entrega-2.md) implementa o cenário de três fábricas e sete recursos, preservando integralmente M-01 a M-03 e os três SKUs da Fundação. Os novos recursos são M-04/Filial 01/SKU-100/100 un/h, M-05/Filial 01/SKU-200/180 un/h, M-06/Filial 02/SKU-200/220 un/h e M-07/Filial 02/SKU-300/300 un/h. Todos mantêm quatro sensores. Novos parâmetros de eficiência, horas, tarifas, custos, CIF e exposição cambial são hipóteses sintéticas versionadas, não estimativas reais.
+
+As novas coleções `industrial_produtos`, `industrial_fabricas`, `industrial_maquinas`, `industrial_roteiros`, `industrial_custos` e `industrial_clientes` preservam snapshots por hash da configuração. O legado `maquinas`/`custos_sku` permanece intacto. O contrato v1 utiliza um recurso dedicado por SKU/fábrica e roteiro fixo; não decide fábrica ou preço.
+
+A ACME Corporation é registrada como cliente cativo intragrupo, com fornecimento exclusivo pela AcmeTech. Necessidades regulares já comprometidas da ACME são separadas da previsão concorrencial. A fração de unidades regulares configurada não equivale à participação histórica no faturamento, cuja referência de 20% continua hipótese comercial. A demanda regular exclui a carteira futura e não é calculada somando cotações do gerador comercial. O modelo comercial v1 permanece inalterado; exclusividade não implica aceite obrigatório de novas cotações. Antes dos experimentos de OS, avaliar e versionar eventuais mudanças desse mecanismo.
+
+### 14.1. Reprodução e qualidade
+
+O gerador industrial usa sementes por fábrica/recurso, intervalos e IDs estáveis; produz telemetria, registros de produção, horas e demanda regular em tabelas separadas. Quantidade produzida deriva de horas, produtividade e eficiência, sem inferência a partir da potência. Taxas de anomalias, lacunas e duplicatas são configuráveis. Uma mesma configuração reproduz os bytes Bronze; conteúdo divergente no mesmo endereço é recusado.
+
+Spark 3.5.5 lê Parquet pelo S3A do SeaweedFS, enriquece com o snapshot MongoDB e valida tipos, chaves, duplicatas, referências, limites e datas. Silver preserva rejeitados e todos os motivos. A reconciliação efetiva foi 690 amostras de telemetria = 649 aprovadas + 41 rejeitadas, 21 registros produtivos aprovados e sete registros de demanda aprovados. Contagens de motivos podem se sobrepor; não são somadas como se fossem registros distintos.
+
+### 14.2. Apuração econômica implementada
+
+A integração energética usa retenção de ordem zero apenas entre amostras válidas consecutivas dentro do período produtivo. Lacunas superiores ao passo configurado, com tolerância de 1%, não são atravessadas. A cobertura relaciona as horas integradas às horas operadas. Com cobertura mínima de 80%, a energia total é estimada por `energia_integrada / cobertura`, assumindo representatividade da potência média dos intervalos válidos; integral observada e estimativa são publicadas separadamente. A menor cobertura observada foi 82,2917%. A ausência não aleatória de medições pode enviesar a extrapolação e deverá integrar análises de sensibilidade.
+
+O CPV implementa material ajustado pelo cenário cambial, MOD, energia e CIF fixo dividido pela capacidade normal do mesmo horizonte. O custo incremental inclui material, energia e somente a fração evitável da MOD; a hipótese padrão dessa fração é zero, e CIF comprometido fica excluído. Não se usa a residual no denominador do CIF. A configuração padrão produz abaixo da base normal; produção acima dessa base é sinalizada como indisponível para revisão do rateio, sem apropriação excessiva silenciosa.
+
+Capacidade nominal, efetiva, normal e residual seguem a seção 4. O contrato publica carga regular e residual em horas por fábrica/recurso, além das quantidades dedicadas por SKU. Déficits permanecem negativos. Ausência de demanda torna a capacidade residual indisponível; não invalida por si só um custo calculável. Ausência de produção ou cobertura suficiente torna o custo indisponível, sem converter valores faltantes em zero.
+
+### 14.3. Contratos, temporalidade e evidências
+
+O contrato `gold-industrial-1.0.0` possui [schema versionado](../contratos/gold-industrial-v1.schema.json) e validação Pydantic. Identifica dataset, fábrica, recurso, SKU, roteiro fixo, unidades, qualidade, observação, horizonte e corte informacional. O manifesto inclui configuração, hashes, origem Silver e instante físico de publicação. Consumidores de OS devem congelar o manifesto e conferir que observações, demanda e publicação já estavam disponíveis na decisão. O ponteiro atual do portal não substitui esse congelamento experimental.
+
+A DAG Airflow `acmetech_industrial_v1` executou Bronze, Silver, Gold e validação em 34,17 s; a reexecução levou 8,94 s, com sucesso das quatro tarefas em ambas. Os 22 objetos do dataset permaneceram idênticos após reexecução, e 68 objetos anteriores foram conferidos sem alteração. Esses tempos são descritivos do host local, sem benchmark de escalabilidade ou garantia operacional. A amostra independente de M-01 reconciliou CPV de 15,2310310579 BRL/un, incremental de 12,9921421690 BRL/un e residual de 2,7666666667 h, com tolerância absoluta de 1e-9.
+
+Evidências: [integração e cálculo manual](entregas/entrega-2/integracao-id.json), [contratos publicados](entregas/entrega-2/contratos-gold.json) e [testes industriais](entregas/entrega-2/junit-id.xml). Foram aprovados 23 testes industriais/Fundação e os 53 testes anteriores. O portal usa exclusivamente os Parquets Gold publicados, com filtros e interfaces administrativas; não é uma interface de recomendação de preços.
+
+Spark executa em `local[2]`; Airflow usa LocalExecutor/PostgreSQL. A publicação de Parquet utiliza staging local e manifesto final, pois o rename de diretórios do committer padrão falhou no SeaweedFS 3.79. Tentativas incompletas sem manifesto não são consumidas. Streaming industrial definitivo, API externa, solver, Kubernetes/HPA, observabilidade final e validação econômica do aceite intragrupo permanecem nas próximas etapas, sem AWS e sem mudança do objetivo interno de 06/12/2026.

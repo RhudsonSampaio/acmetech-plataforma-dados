@@ -18,3 +18,8 @@ Todas as cargas usam escrita idempotente (`upsert` por chave natural `maquina_id
 ## Consequências
 * **Positivas:** leitura única por máquina sem *joins*, flexibilidade para adicionar novos tipos de sensores e atualização segura via `upsert`.
 * **Negativas:** exige validação de esquema na aplicação para evitar inconsistência de tipos entre documentos.
+
+
+## Evolução na Entrega 2
+
+O [ADR-004](004-pipeline-industrial-e-contratos-gold.md) acrescenta coleções versionadas `industrial_produtos`, `industrial_fabricas`, `industrial_maquinas`, `industrial_roteiros`, `industrial_custos` e `industrial_clientes`. Snapshots têm índices únicos por dataset/chave natural e inserção imutável. As coleções legadas `maquinas` e `custos_sku` e os parâmetros originais são preservados, sem migração destrutiva ou mudança dos contratos comerciais de SD.

@@ -10,22 +10,22 @@
 
 | Componente | Tecnologia e execução previstas | Estado atual |
 | --- | --- | --- |
-| Lakehouse | SeaweedFS, API S3, Parquet e camadas Bronze/Silver/Gold | Armazenamento e Bronze implementados; Silver/Gold pendentes |
-| Catálogo operacional | MongoDB em Docker Compose | Fundação implementada; expansão fabril pendente |
+| Lakehouse | SeaweedFS, API S3, Parquet e camadas Bronze/Silver/Gold | Bronze/Silver/Gold industriais implementados e validados em cenário sintético |
+| Catálogo operacional | MongoDB em Docker Compose | Fundação preservada; expansão industrial sintética em snapshots próprios |
 | Mensageria e streaming | Kafka local | Mensageria comercial validada; telemetria industrial pendente |
-| Processamento distribuído | Spark em containers locais | Pendente |
-| Orquestração | Airflow em containers locais | Pendente |
+| Processamento distribuído | Spark em containers locais | Spark 3.5.5 em local[2] validado; cluster multinó não executado |
+| Orquestração | Airflow em containers locais | Airflow 2.10.5, DAG e reexecução validadas |
 | Inferência | Scikit-learn em serviço FastAPI containerizado | Pipeline, gateway e inferência validados sem retreinamento |
 | Otimização | Python; serviço containerizado previsto | Pendente |
-| Execução de serviços | Docker Compose | Fundação e serviços de SD implementados; Spark/Airflow e demais etapas pendentes |
+| Execução de serviços | Docker Compose | Fundação, SD e perfil id com Spark/Airflow/portal implementados; integração final pendente |
 | Replicação e recuperação | Kubernetes local com kind e HPA | Pendente |
 | Observabilidade | Prometheus e Grafana, logs e rastreabilidade | Pendente |
-| Precificação | Interface web acessível via localhost | Pendente |
+| Precificação | Interface web acessível via localhost | Portal de indicadores implementado; recomendação de preços pendente |
 | Operação e versionamento | Makefile e GitHub | Makefile e repositório existentes; comandos evoluem com as implementações |
 
 Representar as três fábricas por produtores IoT com identidade, configuração e ciclo de execução independentes. Não se exige host físico por fábrica. Centralizar logicamente processamento analítico, custo/capacidade, inferência, otimização e precificação; réplicas não alteram a fábrica de atendimento fixada previamente nem criam capacidade industrial.
 
-Kafka deverá separar telemetria e lotes comerciais por contratos/tópicos. O envelope proposto identifica `evento_id`, `unidade_fabril_id`, `maquina_id`, `origem`, `timestamp_evento` e versão do esquema; registrar recepção, correlação de lotes, particionamento, offsets, confirmações e reentregas. Não presumir ordem global ou processamento exatamente uma vez. Idempotência da Bronze e taxa de anomalias parametrizável continuam pendentes.
+Kafka deverá separar telemetria e lotes comerciais por contratos/tópicos. O envelope proposto identifica `evento_id`, `unidade_fabril_id`, `maquina_id`, `origem`, `timestamp_evento` e versão do esquema; registrar recepção, correlação de lotes, particionamento, offsets, confirmações e reentregas. Não presumir ordem global ou processamento exatamente uma vez. O protocolo Bronze industrial da Entrega 2 possui idempotência e taxa de anomalias parametrizável validadas; streaming Kafka industrial continua pendente.
 
 Docker Compose sustenta a operação local. Kubernetes com kind atende aos requisitos acadêmicos de replicação, escalabilidade, HPA e recuperação; não é eliminado pela retirada da nuvem. Dimensionar workers, brokers e réplicas à CPU, memória e disco disponíveis. Registrar a topologia realmente executada e qualquer ensaio não realizado. Não reduzir os critérios de conclusão apenas porque o host tem recursos limitados.
 
@@ -72,3 +72,8 @@ Preservar etapas intermediárias com documentação específica, testes, evidên
 * **Positivas:** operação local reproduzível, sem custos ou permissões de nuvem, comandos centralizados e evidências acadêmicas versionadas no GitHub; contratos preservam portabilidade futura.
 * **Negativas:** recursos do host são compartilhados, exigindo dimensionamento e controle de contenção; falha física do host afeta toda a plataforma, mesmo com múltiplos nós kind.
 * **Pendências:** implementar os serviços restantes de ID/OS, Kubernetes/HPA, Prometheus/Grafana, segurança, persistência/recuperação e interface; validar integração e experimentos. A mudança documental não comprova execução desses componentes.
+
+
+## Evidência posterior: Entrega 2 de ID
+
+O perfil `id` acrescenta Spark, Airflow, PostgreSQL e portal industrial, com limites de recursos e volumes próprios. `make subir-id`, `make pipeline-id`, `make testar-id`, `make integrar-id` e `make demo-id` operam componentes implementados. A [Entrega 2](../entregas/entrega-2.md) registra 23 testes industriais/Fundação, duas DAGs reais, contratos Gold, reconciliação e preservação dos dados anteriores. As responsabilidades de Kubernetes, streaming definitivo, solver, observabilidade e interface de precificação permanecem futuras, sem AWS.

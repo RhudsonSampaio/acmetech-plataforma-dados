@@ -80,29 +80,29 @@ id: Integração de Dados II {
     stroke: "#6E9BCA"
     font-color: "#245383"
   }
-  fontes: "Catálogo e telemetria\nFundação · 3 máquinas" {
+  fontes: "Catálogo industrial\n3 fábricas · 7 recursos" {
     class: implementado
     top: 0
     left: 0
   }
-  bronze: Ingestão Bronze {
+  bronze: "Bronze industrial\nTelemetria · produção · demanda" {
     class: implementado
     top: 110
     left: 0
   }
-  custo: "Silver e Gold\nCustos e capacidade" {
-    class: pendente
+  custo: "Gold e portal industrial\nCustos e capacidade" {
+    class: implementado
     top: 330
     left: 0
   }
-  expansao: "Dados da matriz e duas filiais\nExpansão parametrizável" {
-    class: pendente
+  expansao: "Spark e Airflow\nSilver · rejeitados · qualidade" {
+    class: implementado
     top: 220
     left: 0
   }
   fontes -> bronze: {class: fluxo}
-  bronze -> expansao: {class: previsto}
-  expansao -> custo: {class: previsto}
+  bronze -> expansao: {class: fluxo}
+  expansao -> custo: {class: fluxo}
 }
 
 sd: Sistemas Distribuídos {
