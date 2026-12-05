@@ -16,11 +16,11 @@
 | Processamento distribuído | Spark em containers locais | Spark 3.5.5 em local[2] validado; cluster multinó não executado |
 | Orquestração | Airflow em containers locais | Airflow 2.10.5, DAG e reexecução validadas |
 | Inferência | Scikit-learn em serviço FastAPI containerizado | Pipeline, gateway e inferência validados sem retreinamento |
-| Otimização | Python; serviço containerizado previsto | Pendente |
+| Otimização | Python em serviço local containerizado | Gradiente com penalidades, SA e experimentos implementados |
 | Execução de serviços | Docker Compose | Fundação, SD e perfil id com Spark/Airflow/portal implementados; integração final pendente |
 | Replicação e recuperação | Kubernetes local com kind e HPA | Pendente |
 | Observabilidade | Prometheus e Grafana, logs e rastreabilidade | Pendente |
-| Precificação | Interface web acessível via localhost | Portal de indicadores implementado; recomendação de preços pendente |
+| Precificação | Interface web acessível via localhost | Indicadores e recomendação experimental de preços implementados |
 | Operação e versionamento | Makefile e GitHub | Makefile e repositório existentes; comandos evoluem com as implementações |
 
 Representar as três fábricas por produtores IoT com identidade, configuração e ciclo de execução independentes. Não se exige host físico por fábrica. Centralizar logicamente processamento analítico, custo/capacidade, inferência, otimização e precificação; réplicas não alteram a fábrica de atendimento fixada previamente nem criam capacidade industrial.
@@ -77,3 +77,8 @@ Preservar etapas intermediárias com documentação específica, testes, evidên
 ## Evidência posterior: Entrega 2 de ID
 
 O perfil `id` acrescenta Spark, Airflow, PostgreSQL e portal industrial, com limites de recursos e volumes próprios. `make subir-id`, `make pipeline-id`, `make testar-id`, `make integrar-id` e `make demo-id` operam componentes implementados. A [Entrega 2](../entregas/entrega-2.md) registra 23 testes industriais/Fundação, duas DAGs reais, contratos Gold, reconciliação e preservação dos dados anteriores. As responsabilidades de Kubernetes, streaming definitivo, solver, observabilidade e interface de precificação permanecem futuras, sem AWS.
+
+
+## Evidência posterior: Otimização de Sistemas
+
+O perfil `os` acrescenta serviço de recomendação e integra a precificação ao portal existente. O [ADR-005](005-otimizacao-comercial-com-penalidades.md) registra métodos, congelamento e validação de viabilidade. Makefile cobre subida, testes, experimentos e demonstração. Não altera o modelo v1, os volumes ou as tags anteriores. Artigo, revisão final e requisitos pendentes de Kubernetes/streaming/observabilidade seguem seus respectivos marcos.

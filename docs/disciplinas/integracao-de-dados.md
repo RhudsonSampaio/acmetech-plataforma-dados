@@ -67,3 +67,8 @@ Na validação local, 23 testes industriais/Fundação e os 53 anteriores passar
 6. Ampliar qualidade, atualidade, backup/restauração, observabilidade e experimentos de escalabilidade conforme os próximos marcos.
 
 Dependências e critérios no [roadmap](../roadmap.md). A meta interna de 06/12/2026 e os prazos oficiais permanecem preservados.
+
+
+## Integração validada com OS
+
+A [etapa de OS](../entregas/otimizacao-de-sistemas.md) congela a Gold da Entrega 2 e reutiliza o modelo de aceite v1, sem retreinamento ou mudança dos contratos anteriores. O portal já recomenda preços com fábrica e recurso fixos, compara estratégias e informa inviabilidade e sobrecarga simulada. Compromissos regulares da ACME permanecem fora da carteira. A hipótese probabilística do aceite intragrupo é preservada explicitamente nesta versão, sem tornar toda nova cotação obrigatória. Artigo e revisão final de OS permanecem pendentes. Os prazos oficiais e a meta interna de 06/12 são mantidos.

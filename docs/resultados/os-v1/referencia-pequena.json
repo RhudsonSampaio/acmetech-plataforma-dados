@@ -1,0 +1,217 @@
+{
+  "carteira": {
+    "carteira_id": "ociosa-20261235",
+    "cenario": "ociosa",
+    "cotacoes": [
+      {
+        "cliente_id": "CLI-00000",
+        "contexto_disponivel_em": "2026-11-30T20:14:05+00:00",
+        "cotacao_id": "OS-20261235-000",
+        "historico_aceite": 0.619047619047619,
+        "key_account": true,
+        "maquina_id": "M-01",
+        "preco_candidato": 24.301931638938253,
+        "preco_referencia": 24.301931638938253,
+        "quantidade": 108,
+        "referencia_disponivel_em": "2026-11-30T20:14:05+00:00",
+        "segmento": "Fabricantes de engenhocas",
+        "sku": "SKU-100",
+        "ultimo_desfecho_historico": "2026-11-28T15:45:04.000Z",
+        "unidade_fabril_id": "MATRIZ"
+      },
+      {
+        "cliente_id": "CLI-04725",
+        "contexto_disponivel_em": "2026-11-30T20:14:05+00:00",
+        "cotacao_id": "OS-20261235-001",
+        "historico_aceite": 0.0,
+        "key_account": false,
+        "maquina_id": "M-01",
+        "preco_candidato": 23.830902601174177,
+        "preco_referencia": 23.830902601174177,
+        "quantidade": 72,
+        "referencia_disponivel_em": "2026-11-30T20:14:05+00:00",
+        "segmento": "Fabricantes de revestimentos",
+        "sku": "SKU-100",
+        "ultimo_desfecho_historico": "2024-03-19T20:10:20.000Z",
+        "unidade_fabril_id": "MATRIZ"
+      }
+    ],
+    "dataset_gold": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "horizonte_fim": "2026-12-08T08:00:00Z",
+    "horizonte_inicio": "2026-12-07T08:00:00Z",
+    "instante_decisao": "2026-12-05T00:00:00Z",
+    "semente": 20261235
+  },
+  "resultados": [
+    {
+      "carga_h": [
+        0.8167049318967072,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contribuicao_esperada_brl": 1183.3111415167073,
+      "contribuicao_iterado_final_brl": 1183.3111415167073,
+      "faturamento_esperado_brl": 2456.6007317561503,
+      "iteracoes": 12,
+      "metodo": "gradiente",
+      "norma_final_caixa": 7.724892211669054e-05,
+      "participacao_receita_acme": 0.6449124965471585,
+      "precos": [
+        25.75385436395472,
+        23.906795602306616
+      ],
+      "probabilidade_media": 0.5381876407366087,
+      "probabilidades": [
+        0.5695992100426978,
+        0.5067760714305197
+      ],
+      "reparo_avaliado": true,
+      "rho_final": 1,
+      "status": "estacionariedade_caixa",
+      "tempo_s": 0.0014631069934694096,
+      "utilizacao_residual": [
+        0.295194553697605,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "viavel": true,
+      "violacao_iterado_final_h": 0.0,
+      "violacao_maxima_h": 0.0,
+      "violacao_preco_brl": 0.0,
+      "violacao_total_h": 0.0
+    },
+    {
+      "aceitos": 2366,
+      "carga_h": [
+        0.8165263886467138,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contribuicao_esperada_brl": 1183.3111206202184,
+      "faturamento_esperado_brl": 2456.322351745194,
+      "metodo": "annealing",
+      "participacao_receita_acme": 0.6449885496124088,
+      "precos": [
+        25.753738118139022,
+        23.913375552485544
+      ],
+      "probabilidade_media": 0.5380375575839934,
+      "probabilidades": [
+        0.5696043984865143,
+        0.5064707166814725
+      ],
+      "reparo_avaliado": true,
+      "semente": 20261206,
+      "status": "temperatura_minima",
+      "temperatura_final": 9.838743178144151e-07,
+      "tempo_s": 0.2558064960030606,
+      "tentativas": 7290,
+      "utilizacao_residual": [
+        0.2951300199927881,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "viavel": true,
+      "violacao_maxima_h": 0.0,
+      "violacao_preco_brl": 0.0,
+      "violacao_total_h": 0.0
+    },
+    {
+      "carga_h": [
+        0.8166262788518229,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contribuicao_esperada_brl": 1183.311168497551,
+      "faturamento_esperado_brl": 2456.4781341520547,
+      "iteracoes": 9,
+      "metodo": "slsqp",
+      "participacao_receita_acme": 0.6449446542048906,
+      "precos": [
+        25.75385548397192,
+        23.909618763840236
+      ],
+      "probabilidade_media": 0.5381221090300958,
+      "probabilidades": [
+        0.5695991600524687,
+        0.5066450580077229
+      ],
+      "status": "Optimization terminated successfully",
+      "sucesso_numerico": true,
+      "tempo_s": 0.0018966480129165575,
+      "utilizacao_residual": [
+        0.29516612488620103,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "viavel": true,
+      "violacao_maxima_h": 0.0,
+      "violacao_preco_brl": 0.0,
+      "violacao_total_h": 0.0
+    },
+    {
+      "carga_h": [
+        0.8151974854396892,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contribuicao_esperada_brl": 1183.30135329726,
+      "faturamento_esperado_brl": 2454.2407484948944,
+      "metodo": "grade",
+      "participacao_receita_acme": 0.644472542747879,
+      "pontos_por_eixo": 121,
+      "precos": [
+        25.795222980782018,
+        23.90122167015475
+      ],
+      "probabilidade_media": 0.5373932812622473,
+      "probabilidades": [
+        0.5677518264167503,
+        0.5070347361077442
+      ],
+      "status": "melhor_ponto_amostrado",
+      "tempo_s": 0.48799969999527093,
+      "utilizacao_residual": [
+        0.2946496935324177,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "viavel": true,
+      "violacao_maxima_h": 0.0,
+      "violacao_preco_brl": 0.0,
+      "violacao_total_h": 0.0
+    }
+  ]
+}

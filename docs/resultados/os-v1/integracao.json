@@ -1,0 +1,155 @@
+{
+  "cenarios": {
+    "gargalo": {
+      "cotacoes": 21,
+      "estrategias": [
+        {
+          "contribuicao_esperada_brl": 35522.19553388448,
+          "metodo": "markup",
+          "tempo_s": 4.51139931101352e-05,
+          "viavel": false,
+          "violacao_maxima_h": 1.1256069686525558
+        },
+        {
+          "contribuicao_esperada_brl": 42563.382820097846,
+          "metodo": "markup_viavel",
+          "tempo_s": 4.3765001464635134e-05,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 42820.739402161475,
+          "metodo": "individual",
+          "tempo_s": 0.0005503150023287162,
+          "viavel": false,
+          "violacao_maxima_h": 0.13439413989584947
+        },
+        {
+          "contribuicao_esperada_brl": 42798.468505511,
+          "metodo": "gradiente",
+          "tempo_s": 0.02192861700314097,
+          "viavel": true,
+          "violacao_maxima_h": 5.166417587787464e-05
+        },
+        {
+          "contribuicao_esperada_brl": 42784.65275854382,
+          "metodo": "annealing",
+          "tempo_s": 0.3513440810056636,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        }
+      ],
+      "http": 200,
+      "inferencia": {
+        "cotacoes": 21,
+        "erro_maximo_probabilidade": 3.3306690738754696e-16,
+        "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec"
+      },
+      "latencia_portal_s": 1.700367,
+      "recursos": 7
+    },
+    "limite": {
+      "cotacoes": 21,
+      "estrategias": [
+        {
+          "contribuicao_esperada_brl": 25789.72342030365,
+          "metodo": "markup",
+          "tempo_s": 5.5046999477781355e-05,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 25789.72342030365,
+          "metodo": "markup_viavel",
+          "tempo_s": 4.124199040234089e-05,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 31138.695638868187,
+          "metodo": "individual",
+          "tempo_s": 0.0005544570012716576,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 31138.651542487514,
+          "metodo": "gradiente",
+          "tempo_s": 0.016732571995817125,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 31137.17734184394,
+          "metodo": "annealing",
+          "tempo_s": 0.3584647060051793,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        }
+      ],
+      "http": 200,
+      "inferencia": {
+        "cotacoes": 21,
+        "erro_maximo_probabilidade": 2.220446049250313e-16,
+        "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec"
+      },
+      "latencia_portal_s": 2.094041,
+      "recursos": 7
+    },
+    "ociosa": {
+      "cotacoes": 21,
+      "estrategias": [
+        {
+          "contribuicao_esperada_brl": 11855.246588468639,
+          "metodo": "markup",
+          "tempo_s": 4.736900154966861e-05,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 11855.246588468639,
+          "metodo": "markup_viavel",
+          "tempo_s": 4.256800457369536e-05,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 14370.890352335882,
+          "metodo": "individual",
+          "tempo_s": 0.0005625480116577819,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 14370.869523941368,
+          "metodo": "gradiente",
+          "tempo_s": 0.016701875007129274,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        },
+        {
+          "contribuicao_esperada_brl": 14370.216949036629,
+          "metodo": "annealing",
+          "tempo_s": 0.3583725880016573,
+          "viavel": true,
+          "violacao_maxima_h": 0.0
+        }
+      ],
+      "http": 200,
+      "inferencia": {
+        "cotacoes": 21,
+        "erro_maximo_probabilidade": 2.220446049250313e-16,
+        "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec"
+      },
+      "latencia_portal_s": 1.264208,
+      "recursos": 7
+    }
+  },
+  "dataset_gold": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+  "entrada_invalida_http": 422,
+  "executado_em": "2026-12-05T21:54:50.693841+00:00",
+  "inviavel_sem_recomendacao": true,
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "objetos_lakehouse_preservados": 116,
+  "vendas_executadas": false
+}

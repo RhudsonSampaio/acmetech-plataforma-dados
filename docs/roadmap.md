@@ -2,7 +2,7 @@
 
 ## Escopo e situação
 
-Estado documental de referência: 04/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação, a Entrega 2 de ID e os serviços do Checkpoint 2 de SD, além do gerador/modelo comercial; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
+Estado documental de referência: 05/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação, a Entrega 2 de ID e os serviços do Checkpoint 2 de SD, além do gerador/modelo comercial e da implementação técnica de OS; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
 
 ## Evolução conceitual da modelagem
 
@@ -16,7 +16,7 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 - [x] Consolidar CPV e custo incremental separadamente, com cenários cambiais e classificação de evitabilidade.
 - [x] Calcular capacidade nominal, efetiva e residual por fábrica/recurso; manter capacidade normal como referência do rateio e reportar déficits.
 - [x] Treinar e avaliar regressão logística multivariada offline, verificar sensibilidade negativa ao preço e prevenir vazamento temporal; serviço de inferência validado no Checkpoint 2.
-- [ ] Validar conjunto viável e comparar métodos de solução antes da escolha definitiva, incluindo análise da projeção se gradiente projetado for considerado.
+- [x] Implementar formulação não linear, gradiente com penalidades e SA; verificar viabilidade e referências SLSQP/grade sem declarar ótimo global.
 - [ ] Executar comparação de markup fixo, otimização individual e conjunta em cenários de capacidade, câmbio e incerteza da demanda.
 
 **Entregas previstas:** geradores e contratos versionados; base de custos e capacidade; modelo probabilístico avaliado; solver justificado; relatório experimental e artigo. A documentação conceitual não altera o status de implementação dos componentes ou diagramas.
@@ -40,12 +40,12 @@ Esta evolução não amplia retroativamente a Entrega 1: o catálogo, as três m
 - [x] Implementar base de 5.000 clientes, cinco segmentos e 36 meses, com ACME como Key Account e hipótese aproximada de 20% da receita; valores observados reportados sem imposição.
 - [x] Parametrizar os perfis de 10 mil, 500 mil e 5 milhões, com configuração e sementes versionadas; executar apenas desenvolvimento e experimental nesta etapa.
 - [ ] Calibrar quantidades, frequência e aceite à capacidade de cada período; identificar réplicas de teste para não somar carga computacional à demanda industrial.
-- [ ] Congelar fábrica e roteiro antes do solver; manter somente preços como decisão, sem escolha conjunta fábrica–preço.
+- [x] Congelar fábrica e roteiro antes do solver; manter somente preços como decisão, sem escolha conjunta fábrica-preço.
 - [ ] Executar cenários de diferenças de custos fabris, gargalos e concentração comercial; registrar a participação realizada da ACME sem impor o valor de 20%.
 
 **Dependências:** contratos por fábrica/recurso, parque industrial configurado, custos/tempos técnicos e gerador comercial reproduzível. **Entregas:** configuração e mapeamento de atendimento, bases rastreáveis, diagrama integrado atualizado e relatórios econômicos e computacionais separados.
 
-**Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. Geração e avaliação comercial offline e expansão industrial sintética estão validadas; calibração do cenário comercial ampliado e experimentos de otimização permanecem pendentes.
+**Critérios de validação:** preservar identificadores originais; rejeitar atribuição de SKU a fábrica inelegível; reproduzir custos e cargas por recurso; diagnosticar déficit local mesmo com ociosidade em outra unidade; verificar atendimento fixo e restrições de preço; avaliar receita/concentração, calibração por segmento/Key Account, vazão, memória e tempo por perfil. Instâncias com mesmo histórico econômico não podem acumular demanda de réplicas computacionais. Geração e avaliação comercial offline e expansão industrial sintética estão validadas; as carteiras de OS foram dimensionadas ao horizonte publicado; calibração empresarial e cenários adicionais de concentração permanecem pendentes.
 
 ## Estratégia de desenvolvimento e entregas acadêmicas
 
@@ -113,11 +113,12 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 Evolução dos comandos, sem criar alvos fictícios:
 
 - [x] Adicionar execução de Spark/Silver/Gold e DAGs somente após pipelines e reexecução validados.
-- [ ] Adicionar execução da otimização após solver e verificações de viabilidade disponíveis.
+- [x] Adicionar execução da otimização após solver e verificações de viabilidade disponíveis.
 - [ ] Adicionar implantação/remoção kind após manifestos, persistência, HPA e recuperação testados.
 - [ ] Adicionar operação de Prometheus/Grafana e novas interfaces após configuração e evidências disponíveis.
 - [x] Disponibilizar demonstração e integração real do Checkpoint 2 de SD, com evidências de latência, equivalência de probabilidades, reentrega, falhas e interfaces.
-- [ ] Adicionar demonstrações de ID, OS e integração final após validação dos respectivos requisitos.
+- [x] Adicionar demonstrações de ID e OS após validação dos respectivos requisitos.
+- [ ] Concluir demonstração final com os requisitos pendentes de SD/ID.
 
 **Critério de inclusão:** alvo executa funcionalidade existente, documenta pré-requisitos, propaga falhas e aparece em `make help`. Validar os comandos do roteiro de cada entrega e guardar resultados junto à documentação do marco.
 
@@ -202,24 +203,30 @@ A reprodução histórica mantém o simulador legado. Idempotência e taxa de an
 
 **Critérios de validação:** medir atraso entre evento e disponibilização; demonstrar eventos válidos, duplicados, fora de ordem e anômalos; verificar disparo de alertas; simular falha da API externa; registrar indicadores de completude, validade e unicidade.
 
-## OS — Trabalho final e artigo científico, 06/12
+## OS: trabalho final e artigo científico, 06/12
 
-- [ ] Validar variáveis, objetivo e restrições da carteira: limites comerciais, margem sobre receita e capacidade residual em expectativa, com unidades e horizonte definidos.
-- [ ] Avaliar programação não linear e gradiente projetado como alternativas em discussão.
-- [ ] Implementar o método escolhido após justificar hipóteses e critérios de seleção.
-- [ ] Integrar custo estimado de ID e probabilidade de aceite de SD.
-- [ ] Executar experimentos reproduzíveis e análise de sensibilidade.
-- [ ] Redigir artigo científico com modelo, método, resultados e limitações.
+Implementação e experimentos técnicos validados em cenário sintético. [Reprodução e evidências](entregas/otimizacao-de-sistemas.md), [substrato do artigo](artigo-os/substrato.md), [resultados](resultados/os-v1/) e [ADR-005](adr/005-otimizacao-comercial-com-penalidades.md). Artigo definitivo e revisão de submissão permanecem pendentes; não foi criada tag final de OS.
 
-**Dependências:** CPV e custo incremental por SKU/período em ID, demanda regular externa simulada e capacidade residual por fábrica/recurso, atendimento previamente fixado, inferência condicionada ao preço em SD, dados e modelo versionados, limites de preço e base da margem sobre receita acordados.
+- [x] Validar preços como únicas decisões, CPV no piso de margem sobre receita e custo incremental no objetivo.
+- [x] Implementar programação não linear por gradiente com penalidades e SA comparativo, com parâmetros e critérios de parada registrados.
+- [x] Validar probabilidades contra pipeline/inferência e gradientes por diferenças finitas.
+- [x] Integrar contratos Gold congelados e modelo v1 preservado ao portal local.
+- [x] Tratar custo indisponível, horizonte incompatível, piso acima do teto, déficit e inviabilidade produtiva.
+- [x] Comparar markup, individual e conjunta; manter referência comercial viável e identificar violações originais.
+- [x] Executar 30 carteiras pareadas em cada cenário, SLSQP, grade pequena e simulação de aceites com números aleatórios comuns.
+- [x] Produzir tabelas CSV/LaTeX, quatro figuras PDF/SVG e substrato técnico para o artigo.
+- [ ] Redigir e revisar o artigo definitivo, confirmar template, parecer da proposta e condições de submissão.
+- [ ] Publicar a tag definitiva de OS somente após revisão autoral do artigo e dos requisitos.
 
-**Critérios de validação:** comparar com preços de referência e busca em grade em casos controlados; verificar viabilidade das soluções, ganho esperado e critério de parada; reportar tempo, sensibilidade e limitações. Não há decisão definitiva sobre formulação ou algoritmo.
+**Dependências atendidas:** Gold publicada, modelo v1, fábrica/recurso e horizonte fixos, contexto anterior ao corte, política de margem e limites explícitos. A capacidade continua restrita em expectativa, sem garantia operacional.
+
+**Limitações:** dados sintéticos, risco de sobrecarga realizada, hipótese de independência na simulação e ausência de certificado global. Kubernetes, streaming e observabilidade não foram antecipados. Meta interna de 06/12 e prazos oficiais preservados.
 
 ## Integração entre disciplinas
 
 - [x] Acordar contrato de custo e capacidade: SKU/fábrica/recurso, roteiro fixo, horas técnicas por unidade, CPV, custo incremental em BRL, exposição cambial, horizonte, capacidade normal/efetiva/residual, demanda regular, versão e qualidade.
-- [ ] Acordar contrato de inferência: cotação, cliente/segmento/Key Account, fábrica atribuída, preço candidato, contexto, probabilidade de aceite e versão do modelo.
-- [ ] Acordar contrato da otimização: carteira com atendimento fixo, restrições por fábrica/recurso, preços centralizados recomendados, contribuição esperada, diagnóstico de inviabilidade e versões das entradas.
-- [ ] Demonstrar fluxo ID → OS → SD → OS com rastreabilidade de uma recomendação.
+- [x] Reutilizar contrato de inferência: cotação, cliente/segmento/Key Account, fábrica atribuída, preço candidato, contexto, probabilidade de aceite e versão do modelo.
+- [x] Implementar contrato da otimização: carteira com atendimento fixo, restrições por fábrica/recurso, preços centralizados recomendados, contribuição esperada, diagnóstico de inviabilidade e versões das entradas.
+- [x] Demonstrar fluxo ID → OS → SD → OS com rastreabilidade de uma recomendação.
 
 **Critério de validação:** reconstruir uma recomendação a partir do custo, modelo e restrições utilizados, com unidades compatíveis e entradas inválidas ou indisponíveis tratadas explicitamente.

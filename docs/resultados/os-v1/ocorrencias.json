@@ -1,0 +1,13 @@
+[
+  {
+    "fase": "validacao_de_desenvolvimento",
+    "falha": "Calibracao avaliava quantidades intermediarias acima de 5000 apos introducao da verificacao de dominio.",
+    "correcao": "Limitar o intervalo pelo maximo permitido e fixar a extremidade final de forma deterministica.",
+    "evidencia_revalidacao": [
+      "junit-os.xml",
+      "protocolo.json",
+      "integracao.json"
+    ],
+    "resultado_final": "31 testes aprovados e 90 carteiras concluidas sem excecoes."
+  }
+]

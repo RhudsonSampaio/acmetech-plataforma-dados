@@ -119,3 +119,20 @@ Para outro cenário, versione os parâmetros em `configs/industrial-v1.json`, co
 Em caso de falha, consulte `make logs SERVICO_LOG=spark` e `make logs SERVICO_LOG=airflow-scheduler`. O Airflow tenta novamente duas vezes. Reexecutar a DAG concluída reutiliza os manifestos imutáveis e revalida hashes/contratos. Um prefixo sem manifesto não é publicação concluída. O pipeline não remove objetos de tentativas interrompidas ou dados das entregas anteriores.
 
 Se o portal retornar 503, confira a conclusão da tarefa `validar`, o manifesto Gold e a conexão com o SeaweedFS. Não substitua indicadores indisponíveis por zero. `make parar` encerra também o perfil `id`, preservando os volumes do Airflow e os anteriores. A [documentação da entrega](entregas/entrega-2.md) detalha fórmulas, contratos, hipóteses e limitações.
+
+
+## 8. Otimização e recomendação no portal
+
+```bash
+make subir-os
+make testar-os
+make integrar-os
+make demo-os
+make experimentar-os
+```
+
+O portal de `http://localhost:8083` permite escolher cenário, método e semente. O serviço interno usa o perfil `os`; não publica outra porta no host. A recomendação depende do modelo v1 e de conferência HTTP da inferência. Falha de inferência ou divergência de versão retorna 503 e impede liberação do resultado. Carteira sem preço/capacidade admissível retorna diagnóstico de inviabilidade.
+
+O snapshot científico fica em `docs/resultados/os-v1/`, com hash, corte de 05/12 às 00:00 UTC e horizonte de 07/12 às 08:00 UTC a 08/12 às 08:00 UTC. O uso é retrospectivo. Não misturar esse snapshot com outra Gold do ponteiro corrente. `make congelar-os` consulta fontes publicadas e escreve em `artefatos/otimizacao/v1/`; outro cenário temporal exige novo congelamento válido.
+
+`make experimentar-os` preserva os resultados versionados e grava a reprodução em `artefatos/otimizacao/experimentos/`, com 30 repetições por cenário. `REPETICOES_OS=2` reduz somente a execução de verificação. Consulte `make logs SERVICO_LOG=otimizacao` para falhas; `make parar` preserva os volumes. Fórmulas, entradas e limitações estão na [entrega de OS](entregas/otimizacao-de-sistemas.md).

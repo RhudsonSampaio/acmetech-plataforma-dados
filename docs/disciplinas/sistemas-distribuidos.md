@@ -82,3 +82,8 @@ A integração depende de contratos compatíveis entre preço, contexto comercia
 ## Compatibilidade com a Entrega 2 de ID
 
 A [Entrega 2 de ID](../entregas/entrega-2.md) acrescenta recursos sintéticos nas filiais, Spark/Silver/Gold, Airflow e portal industrial, preservando o contrato HTTP, Kafka comercial e o artefato de aceite v1. O novo catálogo registra a ACME como cliente cativo intragrupo, com fornecedor exclusivo e necessidades regulares separadas; isso não muda automaticamente a probabilidade de aceite das cotações. Avaliar eventual versão posterior do mecanismo comercial antes dos experimentos de OS, com nova validação e sem sobrescrever o modelo existente. Os 53 testes anteriores passaram após a integração.
+
+
+## Integração validada com OS
+
+A [etapa de OS](../entregas/otimizacao-de-sistemas.md) congela a Gold da Entrega 2 e reutiliza o modelo de aceite v1, sem retreinamento ou mudança dos contratos anteriores. O portal já recomenda preços com fábrica e recurso fixos, compara estratégias e informa inviabilidade e sobrecarga simulada. Compromissos regulares da ACME permanecem fora da carteira. A hipótese probabilística do aceite intragrupo é preservada explicitamente nesta versão, sem tornar toda nova cotação obrigatória. Artigo e revisão final de OS permanecem pendentes. Os prazos oficiais e a meta interna de 06/12 são mantidos.

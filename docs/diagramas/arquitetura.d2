@@ -150,20 +150,20 @@ os: Otimização de Sistemas {
     font-color: "#845F21"
   }
   entradas: "Custo, capacidade e aceite\nFábrica de atendimento fixa" {
-    class: pendente
+    class: implementado
     top: 0
     left: 0
   }
-  preco: "Precificação centralizada\nPreço como decisão" {
-    class: pendente
+  preco: "Gradiente · SA · portal\nRecomendação de preços" {
+    class: implementado
     top: 110
     left: 0
   }
-  entradas -> preco: {class: previsto}
+  entradas -> preco: {class: fluxo}
 }
 
-id.custo -> os: {class: previsto}
-sd.gateway -> os: {class: previsto}
+id.custo -> os: {class: fluxo}
+sd.gateway -> os: {class: fluxo}
 
 legenda: {
   label: "Execução local · Makefile · GitHub\nSetas tracejadas: fluxos previstos"

@@ -4,7 +4,7 @@
 
 O problema consiste na precificação simultânea de uma carteira de cotações industriais B2B, sob incerteza comercial, cambial e de demanda regular, respeitando restrições produtivas e comerciais. O objetivo é maximizar a contribuição econômica esperada da carteira, integrando custo industrial, probabilidade de aceite e capacidade produtiva residual.
 
-Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica permanece preliminar. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; inferência HTTP e lotes comerciais Kafka também estão validados no Checkpoint 2. A evolução industrial de ID está implementada e validada em cenário sintético; otimização e experimentos Kubernetes continuam pendentes. As evidências estão nas seções 12, 13 e 14.
+Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica foi implementada para o cenário sintético da seção 15. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; inferência HTTP e lotes comerciais Kafka também estão validados no Checkpoint 2. A evolução industrial de ID está implementada e validada em cenário sintético; a otimização foi integrada na seção 15 e os experimentos Kubernetes continuam pendentes. As evidências estão nas seções 12 a 15.
 
 A unidade decisória é uma cotação de um SKU, com quantidade fixa e aceite integral ou recusa. Considera-se um horizonte produtivo comum previamente definido, com início, fim e duração registrados. Preços e custos são expressos em BRL por unidade de produto, na mesma base de tributos e descontos, a especificar. Capacidade e demanda devem se referir à mesma unidade fabril, recurso produtivo, unidade de medida e horizonte.
 
@@ -244,7 +244,7 @@ Separar treinamento, validação e teste por tempo de emissão, respeitando a di
 
 Registrar partições, sementes, atributos, versões do estimador e configuração. Ajustar hiperparâmetros e eventual calibração sem reutilizar o teste final. A avaliação incluirá log loss, Brier Score, ROC-AUC e curvas de calibração, globalmente, por segmento, fábrica e condição de Key Account, com amostra suficiente. Métricas agregadas deverão ser acompanhadas do desempenho dos demais clientes para detectar concentração da avaliação na ACME Corporation. Boa discriminação não implica probabilidades calibradas; Brier Score e log loss também refletem aspectos além da calibração. A comparação por faixas de probabilidade deve acompanhar esses escores, conforme a [documentação oficial de calibração do scikit-learn](https://scikit-learn.org/stable/modules/calibration.html).
 
-## 6. Formulação matemática preliminar
+## 6. Formulação matemática
 
 ### 6.1. Notação
 
@@ -273,7 +273,7 @@ Cada execução corresponde a uma carteira de um horizonte e cenário de custo. 
 
 A precificação é comercialmente centralizada; unidades fabris não escolhem preços separadamente. A fábrica $f_i$, o roteiro $R_i=R_{s_i,f_i}$, os tempos técnicos e os custos associados são entradas congeladas. Adota-se $\tau_{i,f,m}=\tau_{s_i,f_i,m}$ no roteiro previamente definido. **Não há variável de seleção de fábrica, divisão de quantidade entre fábricas ou otimização conjunta fábrica–preço nesta versão.**
 
-$c_i$ será usado na contribuição incremental. A base $b_i$ poderá ser o CPV unitário da fábrica de atendimento, com critério registrado. `margem_minima_pct` preserva os percentuais sintéticos; interpretá-los como margem sobre receita é hipótese documental a validar. Incluir CIF fixo no piso não o transforma em custo incremental.
+$c_i$ será usado na contribuição incremental. A implementação utiliza $b_i=CPV_{u,s_i,f_i}$, o CPV unitário da fábrica de atendimento. `margem_minima_pct` preserva os percentuais sintéticos, adotados como margem sobre receita nesta política experimental. Incluir CIF fixo no piso não o transforma em custo incremental.
 
 ### 6.2. Objetivo e restrições
 
@@ -322,29 +322,19 @@ Se cada probabilidade depender somente do próprio preço e for não crescente, 
 
 Reportar fábrica, recurso, déficit e restrições responsáveis, quando identificáveis. Reatribuir fábrica, rejeitar cotações, fracionar pedidos ou renegociar prazo requer política externa explícita e nova instância. Não haverá redistribuição automática de carga pelo solver nem rejeição simulada por preço infinito ou probabilidade artificialmente nula.
 
-## 7. Métodos de solução em avaliação
+## 7. Métodos de solução implementados
 
-Programação não linear é uma classe de formulações, enquanto métodos de gradiente são possíveis estratégias de solução. A escolha definitiva permanece em aberto e deverá ser compatível com o conteúdo de OS e as propriedades verificadas do problema.
+A formulação é de programação não linear. O método principal é gradiente com penalidades quadráticas progressivas e busca linear de Armijo; Simulated Annealing é comparativo. O [ADR-005](adr/005-otimizacao-comercial-com-penalidades.md) registra a decisão. SLSQP com diferenças finitas e grade bidimensional são referências de verificação, sem substituir os métodos implementados.
 
-Para probabilidades suaves, uma derivada útil à análise é:
+A derivada da contribuição por preço é:
 
 $$
-\frac{\partial F}{\partial p_i}
-=q_i\left[\widehat P_i+(p_i-c_i)
-\frac{\partial\widehat P_i}{\partial p_i}\right].
+\frac{\partial F}{\partial p_i}=q_i\left[\widehat P_i+(p_i-c_i)\frac{\partial\widehat P_i}{\partial p_i}\right].
 $$
 
-O produto entre contribuição e probabilidade logística não assegura concavidade global no domínio. As restrições produtivas acoplam os preços que utilizam o mesmo recurso na mesma fábrica; seus subníveis podem ser não convexos. Logo, o conjunto viável não é apenas uma caixa de limites comerciais.
+A probabilidade usa o coeficiente efetivo após o preprocessing do pipeline. A seção 15 explicita derivada, normalizações, penalidade e tolerâncias. Probabilidades são comparadas ao pipeline e ao serviço HTTP; derivadas são verificadas por diferenças finitas.
 
-| Alternativa | Aspecto a investigar | Limitação ou verificação necessária |
-| --- | --- | --- |
-| Programação não linear restrita, como SQP ou pontos interiores | Tratamento explícito de capacidade e margem | Inicialização, derivadas, escalonamento, tolerâncias e solução local |
-| Métodos de gradiente com penalidades ou tratamento explícito de restrições | Custo computacional e comportamento iterativo | Penalização não garante viabilidade; conferir restrições originais |
-| Gradiente projetado | Viabilidade de calcular a projeção no conjunto completo | Projeção pode exigir outro problema não linear e não ser única; limitar preços isoladamente é insuficiente |
-| Busca em grade e métodos sem derivadas | Referências em carteiras pequenas e diagnóstico | Custo crescente com a dimensão; ausência de garantia global sem condições adicionais |
-| Múltiplas inicializações | Sensibilidade a ótimos locais | Comparar soluções viáveis e registrar critérios de parada |
-
-Gradiente projetado não é uma decisão adotada. Sua avaliação requer estudar geometria do conjunto viável, diferenciabilidade, cálculo da projeção e tamanho de passo. Comparações deverão utilizar o mesmo orçamento computacional ou reportar suas diferenças, sem atribuir ótimo global a uma solução apenas convergida.
+O produto entre contribuição e probabilidade não assegura concavidade global no domínio. Limitar cada preço à caixa comercial não projeta a carteira no conjunto produtivo completo. A convergência penalizada e a viabilidade nas restrições originais são verificações distintas. Não se declara ótimo global.
 
 ## 8. Delineamento experimental planejado
 
@@ -379,7 +369,7 @@ A base de custo do markup deverá ser declarada, pois markup sobre CPV e markup 
 7. Medir processamento, armazenamento, inferência e vazão nos três perfis. Para OS, informar separadamente o número de cotações por carteira e o custo do solver. Partições ou repetições de carga não representam demanda adicional da mesma indústria.
 8. Reportar dispersão e diferenças pareadas entre estratégias, número de réplicas, falhas e tolerâncias. Separar efeitos de custo fabril, gargalo, câmbio, concentração e volume computacional.
 
-As escalas de dados e a estrutura comercial são hipóteses propostas. Permanecem a definir parâmetros de cada fábrica, distribuições, atividade dos clientes, tolerância da participação experimental próxima de 20%, sementes, algoritmos e orçamento computacional. Não há experimentos de otimização ou validação industrial executados nesta etapa. A avaliação comercial offline implementada é apresentada na seção 12.
+As escalas de dados e a estrutura comercial são hipóteses propostas. Permanecem a definir parâmetros de cada fábrica, distribuições, atividade dos clientes, tolerância da participação experimental próxima de 20%, sementes, algoritmos e orçamento computacional. O protocolo implementado de OS, com parâmetros congelados e 90 carteiras, está na seção 15. As dimensões adicionais de câmbio, correlação e escala permanecem futuras. A avaliação comercial offline está na seção 12; nenhum experimento sintético demonstra validação industrial real.
 
 ## 9. Métricas de avaliação
 
@@ -421,7 +411,7 @@ Definições e condições das métricas estão na [documentação oficial de av
 | Sensibilidade | Variação de preços, contribuição e viabilidade diante de custo, câmbio, eficiência, demanda e parâmetros do modelo |
 | Sobrecarga simulada | Frequência e magnitude de excesso de demanda realizada sobre capacidade, por fábrica/recurso e cenário |
 
-Razões com denominador nulo ou negativo devem ser reportadas como não aplicáveis, acompanhadas do diagnóstico de capacidade. Resultados de otimização não foram calculados; a tabela define seu protocolo futuro.
+Razões com denominador nulo ou negativo devem ser reportadas como não aplicáveis, acompanhadas do diagnóstico de capacidade. Os resultados implementados estão na seção 15; dimensões não executadas permanecem identificadas como futuras.
 
 ## 10. Limitações e integração
 
@@ -439,7 +429,7 @@ A capacidade em expectativa não garante atendimento em todas as realizações, 
 
 O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação, a expansão industrial implementada e as integrações futuras; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
 
-O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Gateway, serviço de inferência e lotes comerciais Kafka estão validados. O cenário fabril sintético, custos e capacidade consolidados estão implementados na Entrega 2; solver, streaming industrial definitivo e experimentos Kubernetes permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
+O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Gateway, serviço de inferência e lotes comerciais Kafka estão validados. O cenário fabril sintético, custos e capacidade consolidados estão implementados na Entrega 2; o solver está implementado na seção 15, enquanto streaming industrial definitivo e experimentos Kubernetes permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
 
 ## 11. Arquitetura distribuída e validade dos experimentos
 
@@ -451,7 +441,7 @@ A execução integralmente local é a decisão definitiva desta versão acadêmi
 
 O Makefile centraliza operação, testes, reprodução dos experimentos e, conforme implementadas, demonstrações por disciplina. `make help` lista apenas comandos existentes. O GitHub mantém código, configuração, documentação e evidências pequenas; grandes bases locais permanecem fora do Git. Containerização, configuração externa, dependências fixadas e API S3 preservam portabilidade futura, fora do escopo acadêmico atual.
 
-A Fundação, o pipeline comercial, gateway/inferência FastAPI e Kafka comercial com consumidor são as implementações existentes. A Entrega 2 acrescenta geração industrial em lote, Spark/Airflow e portal de indicadores. Produtores independentes por fábrica via Kafka, Kubernetes/HPA, Prometheus/Grafana, solver e interface final de precificação ainda precisam de implementação e evidência. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
+A Fundação, o pipeline comercial, gateway/inferência FastAPI e Kafka comercial com consumidor são as implementações existentes. A Entrega 2 acrescenta geração industrial em lote, Spark/Airflow e portal de indicadores. A seção 15 acrescenta otimização e recomendação no portal. Produtores independentes por fábrica via Kafka, Kubernetes/HPA e Prometheus/Grafana ainda precisam de implementação e evidência. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
 
 ### 11.2. Controle experimental
 
@@ -494,7 +484,7 @@ Atrasos ou ausência de telemetria podem tornar custos e capacidade desatualizad
 
 Os perfis de 10 mil, 500 mil e 5 milhões de cotações continuam escalas de geração e carga computacional. Associar eventos e cotações a uma instância econômica identificada, evitando que replay Kafka ou réplica de teste duplique demanda industrial, receita ou capacidade. Registrar separadamente histórico, taxa de submissão e dimensão da carteira otimizada.
 
-Comparações entre Compose e kind deverão explicitar recursos compartilhados, contenção, rede, colocação dos serviços e armazenamento. Desempenho em um host não demonstra disponibilidade entre hosts independentes. Implantação integrada, restauração e encerramento reproduzíveis permanecem pendentes; os ensaios locais de latência/recuperação de SD estão na seção 13; não há benchmark multinó, ganho econômico de otimização ou garantia de recuperação física demonstrados.
+Comparações entre Compose e kind deverão explicitar recursos compartilhados, contenção, rede, colocação dos serviços e armazenamento. Desempenho em um host não demonstra disponibilidade entre hosts independentes. Implantação integrada, restauração e encerramento reproduzíveis permanecem pendentes; os ensaios locais de latência/recuperação de SD estão na seção 13; não há benchmark multinó ou garantia de recuperação física demonstrados. Os ganhos de contribuição da seção 15 são exclusivamente sintéticos.
 
 ### 11.5. Prazo interno e preservação das evidências
 
@@ -568,4 +558,50 @@ A DAG Airflow `acmetech_industrial_v1` executou Bronze, Silver, Gold e validaç�
 
 Evidências: [integração e cálculo manual](entregas/entrega-2/integracao-id.json), [contratos publicados](entregas/entrega-2/contratos-gold.json) e [testes industriais](entregas/entrega-2/junit-id.xml). Foram aprovados 23 testes industriais/Fundação e os 53 testes anteriores. O portal usa exclusivamente os Parquets Gold publicados, com filtros e interfaces administrativas; não é uma interface de recomendação de preços.
 
-Spark executa em `local[2]`; Airflow usa LocalExecutor/PostgreSQL. A publicação de Parquet utiliza staging local e manifesto final, pois o rename de diretórios do committer padrão falhou no SeaweedFS 3.79. Tentativas incompletas sem manifesto não são consumidas. Streaming industrial definitivo, API externa, solver, Kubernetes/HPA, observabilidade final e validação econômica do aceite intragrupo permanecem nas próximas etapas, sem AWS e sem mudança do objetivo interno de 06/12/2026.
+Spark executa em `local[2]`; Airflow usa LocalExecutor/PostgreSQL. A publicação de Parquet utiliza staging local e manifesto final, pois o rename de diretórios do committer padrão falhou no SeaweedFS 3.79. Tentativas incompletas sem manifesto não são consumidas. O escopo da Entrega 2 não inclui solver, streaming industrial definitivo, API externa, Kubernetes/HPA ou observabilidade final. A seção 15 acrescenta o solver preservando o aceite v1 como hipótese explícita; as demais evoluções permanecem futuras, sem AWS e sem mudança do objetivo interno de 06/12/2026.
+
+
+## 15. Otimização implementada: preços, penalidades e experimentos
+
+A implementação usa a Gold efetivamente publicada, o pipeline experimental `aceite-v1` e contexto comercial disponível antes do corte de 05/12/2026 às 00:00 UTC. Fábrica, recurso e horizonte são fixados por carteira. O preço é a única variável. O artigo definitivo permanece em revisão; o [substrato técnico](artigo-os/substrato.md) contém formulação, pseudocódigo, parâmetros, resultados e referências.
+
+### 15.1. Derivada do modelo preservado
+
+Se o preprocessing transforma preço relativo em `z_preco = (p/preferencia - media_treino) / escala_treino` e o estimador tem coeficiente `w_preco`, então:
+
+$$
+\widehat P_i=\sigma(a_i+\kappa_i p_i),\qquad
+\kappa_i=\frac{w_{preco}}{escala_{treino}\,p_i^{ref}},\qquad
+\widehat P_i'=\kappa_i\widehat P_i(1-\widehat P_i).
+$$
+
+O parâmetro $\kappa_i$ representa a inclinação logística por BRL. O coeficiente efetivo relativo é -4,424444844581602. O intercepto contextual é obtido pela função de decisão do pipeline em preço relativo 1, descontando esse coeficiente. Isso preserva one-hot, log1p da quantidade, imputação, indicadores de ausência e padronização dos demais atributos.
+
+### 15.2. Função penalizada e escala
+
+No modelo matemático não normalizado, `J = -F + rho × Σ max(0,g_j)^2`, com `g_j = carga_j - B_j`. A implementação utiliza `u_i = (p_i - l_i)/(t_i - l_i)`, `s_j = max(1, abs(B_j))` horas e `S = max(1, Σ q_i max(t_i-c_i,0))` BRL. Assim:
+
+$$
+\widetilde J(\mathbf u)=-F(\mathbf p)/S+\rho\sum_j\max(0,g_j(\mathbf p)/s_j)^2,
+$$
+
+$$
+\frac{\partial\widetilde J}{\partial u_i}=(t_i-l_i)\left[-\frac{q_i(\widehat P_i+(p_i-c_i)\widehat P_i')}{S}
++2\rho\widehat P_i'\sum_j A_{ji}\frac{\max(0,g_j/s_j)}{s_j}\right],
+$$
+
+com `A_ji = horas_por_unidade × q_i` no recurso fixo da cotação. A normalização muda a interpretação numérica de `rho`; equivale a pesos `rho × S / s_j²` sobre violações originais, não a uma penalidade monetária única não escalada.
+
+O gradiente usa Armijo, caixa `[0,1]`, penalidades 1, 10, 100, 1.000 e 10.000 e até 1.600 iterações por penalidade. A norma de referência é `||u - clip(u - gradiente, 0, 1)||_infinito <= 1e-4`, adequada a preços no limite. A capacidade é validada separadamente em horas com tolerância absoluta de `1e-4`; preços usam `1e-8` BRL. Estados penalizados inviáveis não são apresentados como recomendações. O melhor candidato viável e o iterado penalizado final têm métricas distintas.
+
+O reparo explícito interpola preços até os tetos e encontra por bisseção um ponto com carga admissível, quando o diagnóstico monotônico confirma viabilidade. O uso é registrado e a referência comercial reparada permanece separada do markup original.
+
+### 15.3. Carteiras, comparação e risco
+
+São 21 cotações por carteira, três por recurso, em 30 sementes para cada cenário. Quantidades são calibradas à residual da Gold para atingir aproximadamente 45%, 98% ou 135% de utilização sob markup, sem alterar probabilidade ou capacidade. Os cenários são instâncias alternativas do mesmo horizonte. Referências de mercado derivam de observações anteriores ao corte; histórico usa somente desfechos disponíveis da instância comercial 0. Novas cotações não entram na demanda regular e os compromissos intragrupo permanecem separados.
+
+Comparam-se estratégias comerciais (markup de 35% sobre CPV, individual e conjunta) e, separadamente, algoritmos conjuntos (gradiente e SA). O SA inicia no mesmo markup viável, perturba um preço normalizado por vez em até 0,12, usa `T0=0,02`, resfriamento 0,96, 30 tentativas por temperatura, `Tmin=1e-6` e penalidade 10.000. Isso resulta em 7.290 tentativas por execução. Critério de Metropolis: aceitar melhoria ou piora com probabilidade `exp(-deltaJ/T)`.
+
+As 30 repetições variam carteiras e sementes, preservando a mesma carteira entre métodos. Não isolam somente a aleatoriedade do SA em uma instância fixa. A simulação complementar usa 5.000 vetores uniformes comuns entre estratégias por carteira, com aceites integrais Bernoulli independentes. A frequência de qualquer excesso entre sete recursos pode ser elevada mesmo com viabilidade em expectativa; não é uma garantia operacional.
+
+A [entrega técnica](entregas/otimizacao-de-sistemas.md) registra reprodução e integração. Resultados completos, contagens de viabilidade, dispersão, tabelas LaTeX e quatro figuras estão em [os-v1](resultados/os-v1/). As limitações do modelo v1 e da exclusividade intragrupo são preservadas; não houve retreinamento. O artigo definitivo e a política para risco produtivo permanecem pendentes.

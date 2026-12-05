@@ -1,0 +1,23 @@
+{
+  "python": "3.13.5",
+  "plataforma": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.36",
+  "processadores_visiveis": 12,
+  "cpu_max": "100000 100000",
+  "memoria_max_bytes": "805306368",
+  "codigo_sha256": {
+    "otimizacao/__init__.py": "27e8febb48ada44153ea2add9969a2c50a9831a74d9755fdd53c549a888b1cc2",
+    "otimizacao/__main__.py": "10bb82554d68050c08a684e0547d1fdf4c92fe9d446769efee352c7557595c12",
+    "otimizacao/algoritmos.py": "213698de383b5763da67525e9ceb2b1e12003ada991b75472c575b01b12b52f2",
+    "otimizacao/carteiras.py": "a843775b1e4ed6e891eef0fcb5cc5371015a8c22fbd0c85c6193977cdf801c70",
+    "otimizacao/experimentos.py": "c0760fe350891292feebdcf6b4f9a06ba6a82eddd94db3799c6e1017f0ef767c",
+    "otimizacao/figuras.py": "231b0da46a24ac14125bbdb89669d411c6a2b6286effd5fa93fcdb9039a4361c",
+    "otimizacao/integracao.py": "73f1234fbca0528d7fcff3f521a016e1684dc089021a79487494599186f2d9d1",
+    "otimizacao/modelagem.py": "f3d8e1ac8cc95de8511d4c27ddc7d3824358dcb7089e5aadfec95622b5b6d329",
+    "otimizacao/preditor.py": "0ebe9c7aa50f547aaada00d30feb929adf4bdb43a35b822a31d0b3acfaafba46",
+    "otimizacao/servico.py": "97b9fbf67d554540a25e420a4905835da06625fa0af6b923468f8f41d570afd7",
+    "otimizacao/validar_integracao.py": "a9db3217adf9a14241878a9d1117c7683e456711f2a568b05b818e56eb5cab33"
+  },
+  "threads_blas": "1",
+  "servicos_compartilhados": true,
+  "commit_codigo_validado": "75c98cf99b6e14b716c71cb3205a8faa50311ae6"
+}

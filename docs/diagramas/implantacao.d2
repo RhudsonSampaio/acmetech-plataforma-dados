@@ -132,14 +132,14 @@ local: Local · dados e serviços {
     top: 220
     left: 0
   }
-  servicos: "Otimização · interface web\nPrecificação futura" {
-    class: pendente
+  servicos: "Otimização · portal web\nPreços recomendados" {
+    class: implementado
     top: 330
     left: 0
   }
   fundacao -> pipelines: {class: fluxo}
   pipelines -> modelo: {class: previsto}
-  modelo -> servicos: {class: previsto}
+  modelo -> servicos: {class: fluxo}
 }
 
 distribuicao: Local · distribuição e observabilidade {

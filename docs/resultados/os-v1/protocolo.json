@@ -1,0 +1,70 @@
+{
+  "carteiras": 90,
+  "comparacoes": 540,
+  "configuracao": {
+    "annealing": {
+      "amplitude_vizinhanca": 0.12,
+      "penalidade": 10000,
+      "resfriamento": 0.96,
+      "temperatura_inicial": 0.02,
+      "temperatura_minima": 1e-06,
+      "tentativas_por_temperatura": 30
+    },
+    "cenarios": {
+      "gargalo": 1.35,
+      "limite": 0.98,
+      "ociosa": 0.45
+    },
+    "clientes_contexto": 256,
+    "cotacoes_por_recurso": 3,
+    "gradiente": {
+      "armijo": 0.0001,
+      "iteracoes_por_penalidade": 1600,
+      "passo_inicial": 1.0,
+      "penalidades": [
+        1,
+        10,
+        100,
+        1000,
+        10000
+      ],
+      "reducao_passo": 0.5,
+      "tolerancia": 0.0001
+    },
+    "manifesto_comercial": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/manifesto-lakehouse.json",
+    "manifesto_gold": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+    "margens_minimas": {
+      "SKU-100": 0.18,
+      "SKU-200": 0.2,
+      "SKU-300": 0.15
+    },
+    "markup_cpv": 0.35,
+    "modelo_commit": "43f1ec7f86c3fc89f55ee0ff16def4df64e80132",
+    "modelo_disponivel_em": "2026-12-04T13:42:44-03:00",
+    "preco_relativo_maximo": 1.45,
+    "preco_relativo_minimo": 0.75,
+    "repeticoes": 30,
+    "semente": 20261206,
+    "simulacoes_aceite": 5000,
+    "tolerancia_preco_brl": 1e-08,
+    "tolerancia_viabilidade_h": 0.0001,
+    "versao": "otimizacao-1.0.0"
+  },
+  "dataset_gold": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+  "dependencias": {
+    "matplotlib": "3.10.1",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3"
+  },
+  "entradas_sha256": "997909a6e9f62d7719f923530965d2ad04effb47ad701a4e7236aa79ccee38bf",
+  "falhas": [],
+  "independencia_aceites_simulada": true,
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "plataforma": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.36",
+  "python": "3.13.5",
+  "repeticoes_por_cenario": 30,
+  "simulacoes_por_carteira": 5000,
+  "versao": "otimizacao-1.0.0"
+}

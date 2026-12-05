@@ -12,13 +12,13 @@ O repositório integra três disciplinas em torno de um problema de precificaç�
 - **Sistemas Distribuídos (SD):** expõe uma regressão logística para estimar a probabilidade de aceite das cotações.
 - **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual por fábrica e recurso.
 
-Hoje o repositório preserva a **Fundação de ID** com suas três máquinas e já implementa a evolução da **Entrega 2**: sete recursos nas três fábricas, quatro sensores por máquina, geração industrial reproduzível, Spark, Silver/Gold, Airflow e portal industrial. SD já reúne geração comercial sintética, regressão logística validada, gateway FastAPI, inferência síncrona e lotes assíncronos via Kafka, com estados e resultados no MongoDB. As demais etapas seguem pendentes — um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
+Hoje o repositório preserva a **Fundação de ID** com suas três máquinas e já implementa a evolução da **Entrega 2**: sete recursos nas três fábricas, quatro sensores por máquina, geração industrial reproduzível, Spark, Silver/Gold, Airflow e portal industrial. SD já reúne geração comercial sintética, regressão logística validada, gateway FastAPI, inferência síncrona e lotes assíncronos via Kafka, com estados e resultados no MongoDB. OS também já recomenda preços com contratos congelados e validação experimental. As demais etapas seguem pendentes; um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
 
 A expansão industrial já está parametrizada como cenário sintético, com diferenças de produtividade, eficiência, tarifas e custos. Os três SKUs, M-01 a M-03 e seus parâmetros originais continuam preservados; M-04 a M-07 pertencem à evolução da Entrega 2. O cenário comercial mantém os perfis de desenvolvimento e experimental executados; o de 5 milhões ainda não foi executado. Isso não muda o escopo da Fundação já entregue.
 
 ## Arquitetura Integrada
 
-![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. O cenário industrial, Spark/Silver/Gold, Airflow, portal, geração comercial, gateway, inferência e lotes Kafka estão implementados. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
+![Arquitetura integrada: ID à esquerda e SD à direita fornecem custo e probabilidade de aceite à OS, centralizada abaixo. O cenário industrial, Spark/Silver/Gold, Airflow, portal, geração comercial, gateway, inferência, lotes Kafka e recomendação de preços estão implementados. Verde indica componentes implementados; neutro, pendentes.](docs/diagramas/arquitetura.svg)
 
 Fonte: [arquitetura.d2](docs/diagramas/arquitetura.d2). Para gerar o SVG de novo, instale o [D2 0.9+](https://d2lang.com/releases/0.9.0/) (com TALA) e rode `make diagramas` (se o binário estiver fora do `PATH`, use `make diagramas D2=/caminho/para/d2`).
 
@@ -26,7 +26,7 @@ A cada nova entrega, atualize o `.d2`, gere o SVG novamente e ajuste o [roadmap]
 
 - **Legenda:** verde com borda contínua = implementado; neutro tracejado = pendente. Setas contínuas indicam fluxos ativos; tracejadas, integrações previstas.
 - **Execução atual:** o Compose sobe a Fundação de ID e os serviços do Checkpoint 2 de SD; `make subir-id` acrescenta Spark, Airflow e portal pelo perfil `id`, preservando os volumes na parada normal.
-- **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo e a capacidade residual da fábrica de atendimento vindos de ID. O algoritmo de otimização segue em aberto (programação não linear e gradiente projetado estão em avaliação).
+- **Ciclo de precificação:** para avaliar preços candidatos, OS consulta a probabilidade de aceite em SD e cruza o resultado com o custo e a capacidade residual da fábrica de atendimento vindos de ID. A formulação não linear utiliza gradiente com penalidades como método principal e Simulated Annealing na comparação, com validação por SLSQP e grade em caso pequeno.
 
 ## Modelo de Aceite Comercial (SD)
 
@@ -42,13 +42,19 @@ O [Checkpoint 2 de SD](docs/entregas/checkpoint-2.md) reúne contrato HTTP, lote
 
 O Swagger recebeu um tema visual de cânions, com adaptação aos modos claro e escuro. A documentação continua interativa, com as mesmas rotas e contratos.
 
-A [Entrega 2 de ID](docs/entregas/entrega-2.md) publica CPV, custo incremental e capacidade residual em contratos Gold versionados. Use `make subir-id`, `make testar-id`, `make pipeline-id`, `make integrar-id` e `make demo-id`. O portal industrial fica em `http://localhost:8083` e o Airflow em `http://localhost:8084`. O portal lê os dados publicados e reúne os links das interfaces; a precificação final continua nas próximas etapas.
+A [Entrega 2 de ID](docs/entregas/entrega-2.md) publica CPV, custo incremental e capacidade residual em contratos Gold versionados. Use `make subir-id`, `make testar-id`, `make pipeline-id`, `make integrar-id` e `make demo-id`. O portal industrial fica em `http://localhost:8083` e o Airflow em `http://localhost:8084`. O portal lê os dados publicados e reúne os links das interfaces; a recomendação de preços está integrada na etapa de OS abaixo.
+
+## Recomendação de preços (OS)
+
+A etapa de OS já recomenda preços no mesmo portal de `http://localhost:8083`. A carteira mantém cliente, quantidade, SKU, fábrica e máquina fixos; CPV define o piso comercial e custo incremental entra na contribuição esperada. O serviço combina a Gold congelada e a regressão logística v1, confere a probabilidade na inferência HTTP e informa capacidade e inviabilidade. Nenhuma venda é executada.
+
+Use `make subir-os`, `make testar-os`, `make integrar-os`, `make demo-os` e `make experimentar-os`. Os experimentos comparam markup, otimização individual e conjunta em 30 carteiras por cenário. Capacidade em expectativa não garante atendimento: a frequência simulada de sobrecarga acompanha os resultados. O artigo e a revisão final permanecem pendentes. [Reprodução, decisões e evidências](docs/entregas/otimizacao-de-sistemas.md). [Substrato técnico para o artigo](docs/artigo-os/substrato.md).
 
 ## Implantação e Portabilidade
 
 A proposta é ter produtores IoT independentes na matriz e nas duas filiais, comunicando-se por Kafka com o processamento analítico e a precificação centralizados. Essa separação é lógica; não exige uma máquina física por fábrica. O desenvolvimento segue local, com Compose e kind multinó quando os recursos permitirem.
 
-A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação, o cenário industrial, Spark, Airflow, portal de indicadores, modelo, gateway, inferência, Kafka e consumidor de lotes já existem; kind, observabilidade, solver e interface final de precificação continuam pendentes.
+A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana darão suporte à observabilidade. A Fundação, o cenário industrial, Spark, Airflow, portal de indicadores, modelo, gateway, inferência, Kafka e consumidor de lotes já existem; kind, observabilidade e streaming industrial definitivo continuam pendentes; a recomendação de preços já está integrada ao portal em cenário sintético.
 
 O Makefile centraliza a operação, e o GitHub mantém o versionamento. Gateway, inferência e consumidor possuem Dockerfiles próprios em `sd/docker/`; dependências e artefato do modelo permanecem iguais. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
 
@@ -56,7 +62,7 @@ O Makefile centraliza a operação, e o GitHub mantém o versionamento. Gateway,
 
 Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) consolida a execução local, a persistência e a portabilidade. O nome histórico do arquivo foi preservado; a estratégia AWS foi substituída.
 
-Use `make help` para consultar os comandos disponíveis. Os alvos de SD cobrem testes, demonstração, falhas e publicação comercial; os de ID já cobrem Spark, DAG, contratos e portal. Comandos de otimização, kind e observabilidade serão incorporados conforme validação.
+Use `make help` para consultar os comandos disponíveis. Os alvos de SD cobrem testes, demonstração, falhas e publicação comercial; os de ID já cobrem Spark, DAG, contratos e portal. Os comandos de OS cobrem recomendação, testes, experimentos e integração; kind e observabilidade serão incorporados conforme validação.
 
 ## Entregas e Documentação
 
@@ -65,7 +71,7 @@ Use `make help` para consultar os comandos disponíveis. Os alvos de SD cobrem t
 | 21/11/2026 | SD | Checkpoint 1 | Entregue (conforme cronograma) |
 | 24/11/2026 | ID | Entrega 1 — Fundação | Entregue |
 | 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | [Validado localmente](docs/entregas/checkpoint-2.md) |
-| 06/12/2026 | OS | Trabalho final e artigo científico | Pendente |
+| 06/12/2026 | OS | Trabalho final e artigo científico | Implementação e experimentos validados; artigo em revisão |
 | 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | [Validado localmente](docs/entregas/entrega-2.md) |
 | 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
 | 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
@@ -74,6 +80,8 @@ O prazo interno pretendido é **06/12/2026 (domingo)** para concluir a versão f
 
 Documentação do projeto:
 
+- [OS: implementação, experimentos e reprodução](docs/entregas/otimizacao-de-sistemas.md)
+- [Substrato técnico do artigo](docs/artigo-os/substrato.md)
 - [Entrega 2 de ID: reprodução, contratos e evidências](docs/entregas/entrega-2.md)
 - [ADR-004: pipeline industrial e contratos Gold](docs/adr/004-pipeline-industrial-e-contratos-gold.md)
 - [Checkpoint 2 de SD: reprodução, demonstração e evidências](docs/entregas/checkpoint-2.md)
@@ -136,6 +144,8 @@ Fonte: [fundacao.d2](docs/diagramas/fundacao.d2) (`make diagramas` atualiza os d
 
 Consulte `make interfaces`. Com os containers em execução (`make subir`), acesse:
 
+* **Portal industrial e precificação:** http://localhost:8083 (com `make subir-id` e `make subir-os`)
+* **Airflow:** http://localhost:8084 (com `make subir-id`)
 * **Gateway / Swagger UI:** http://localhost:8080/docs
 * **Kafka UI:** http://localhost:8082
 * **SeaweedFS Filer UI (buckets e arquivos Parquet):** http://localhost:8888

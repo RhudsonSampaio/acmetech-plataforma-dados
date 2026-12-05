@@ -1,0 +1,28 @@
+\begin{table}
+\caption{Comparação em carteiras sintéticas pareadas. Valores inviáveis são identificados na coluna de viabilidade.}
+\label{tab:resultados-os}
+\begin{tabular}{llrrrrrr}
+\toprule
+Cenário & Método & Execuções & Viáveis & Contribuição (BRL) & Desvio (BRL) & Tempo (s) & Sobrecarga \\
+\midrule
+gargalo & annealing & 30 & 30 & 42700.6233 & 476.2876 & 0.3048 & 0.9933 \\
+gargalo & gradiente & 30 & 30 & 42708.5679 & 475.7738 & 0.0159 & 0.9933 \\
+gargalo & individual & 30 & 0 & 42729.0610 & 472.7121 & 0.0005 & 0.9944 \\
+gargalo & markup & 30 & 0 & 35520.4815 & 4.6916 & 0.0000 & 1.0000 \\
+gargalo & markup\_viavel & 30 & 30 & 42493.3378 & 498.8591 & 0.0000 & 0.9913 \\
+gargalo & slsqp & 30 & 30 & 42708.6054 & 475.7667 & 0.0248 & 0.9933 \\
+limite & annealing & 30 & 30 & 31072.1235 & 346.0952 & 0.3332 & 0.8803 \\
+limite & gradiente & 30 & 30 & 31073.6385 & 346.1613 & 0.0161 & 0.8807 \\
+limite & individual & 30 & 30 & 31073.6870 & 346.1599 & 0.0006 & 0.8803 \\
+limite & markup & 30 & 30 & 25789.8900 & 3.7808 & 0.0000 & 0.9903 \\
+limite & markup\_viavel & 30 & 30 & 25789.8900 & 3.7808 & 0.0000 & 0.9903 \\
+limite & slsqp & 30 & 30 & 31073.6870 & 346.1599 & 0.0241 & 0.8803 \\
+ociosa & annealing & 30 & 30 & 14337.5970 & 160.1800 & 0.3308 & 0.0000 \\
+ociosa & gradiente & 30 & 30 & 14338.2813 & 160.1530 & 0.0160 & 0.0000 \\
+ociosa & individual & 30 & 30 & 14338.3033 & 160.1522 & 0.0005 & 0.0000 \\
+ociosa & markup & 30 & 30 & 11853.5276 & 4.4974 & 0.0000 & 0.0000 \\
+ociosa & markup\_viavel & 30 & 30 & 11853.5276 & 4.4974 & 0.0000 & 0.0000 \\
+ociosa & slsqp & 30 & 30 & 14338.3033 & 160.1522 & 0.0243 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
