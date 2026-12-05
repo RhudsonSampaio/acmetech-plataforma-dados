@@ -202,7 +202,142 @@ services:
       - ./docs/entregas:/evidencias
     command: ['python', '-m', 'scripts.demonstrar_sd']
 
+  spark:
+    profiles: ['id']
+    build:
+      context: .
+      dockerfile: industrial/Dockerfile
+    image: acmetech-industrial:entrega-2
+    init: true
+    restart: unless-stopped
+    environment: &industrial
+      URI_MONGO: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
+      BANCO_MONGO: acmetech
+      ENDPOINT_S3: http://seaweedfs:8333
+      AWS_ACCESS_KEY_ID: ${CHAVE_ACESSO_S3:-acmetech}
+      AWS_SECRET_ACCESS_KEY: ${CHAVE_SECRETA_S3:-acmetech123}
+      BUCKET_S3: acmetech-lake
+      URL_SPARK: http://spark:8000
+      URL_AIRFLOW: http://airflow:8080
+      USUARIO_AIRFLOW: ${USUARIO_AIRFLOW:-acmetech}
+      SENHA_AIRFLOW: ${SENHA_AIRFLOW:-acmetech-local}
+    volumes:
+      - ./docs/entregas/entrega-2:/evidencias
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    mem_limit: 3g
+    cpus: 2.0
+    stop_grace_period: 30s
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
+
+  portal:
+    profiles: ['id']
+    image: acmetech-industrial:entrega-2
+    command: ['uvicorn', 'industrial.portal:app', '--host', '0.0.0.0', '--port', '8000']
+    environment:
+      <<: *industrial
+      PORTA_GATEWAY: ${PORTA_GATEWAY:-8080}
+      PORTA_KAFKA_UI: ${PORTA_KAFKA_UI:-8082}
+      PORTA_MONGO_EXPRESS: ${PORTA_MONGO_EXPRESS:-8081}
+      PORTA_FILER: ${PORTA_FILER:-8888}
+      PORTA_MASTER: ${PORTA_MASTER:-9333}
+      PORTA_AIRFLOW: ${PORTA_AIRFLOW:-8084}
+    ports:
+      - '127.0.0.1:${PORTA_PORTAL:-8083}:8000'
+    depends_on:
+      spark:
+        condition: service_healthy
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+
+  postgres-airflow:
+    profiles: ['id']
+    image: postgres:16.8-bookworm
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${SENHA_POSTGRES_AIRFLOW:-acmetech-local}
+    volumes:
+      - dados_airflow_postgres:/var/lib/postgresql/data
+    mem_limit: 384m
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U airflow -d airflow']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  airflow-init:
+    profiles: ['id']
+    image: apache/airflow:2.10.5-python3.11
+    environment: &airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${SENHA_POSTGRES_AIRFLOW:-acmetech-local}@postgres-airflow/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      AIRFLOW__CORE__PARALLELISM: 2
+      AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: 1
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${CHAVE_WEB_AIRFLOW:-acmetech-local-academico}
+      AIRFLOW__WEBSERVER__WORKERS: 1
+      URL_SPARK: http://spark:8000
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: ${USUARIO_AIRFLOW:-acmetech}
+      _AIRFLOW_WWW_USER_PASSWORD: ${SENHA_AIRFLOW:-acmetech-local}
+    command: ['version']
+    depends_on:
+      postgres-airflow:
+        condition: service_healthy
+    volumes: &volumes-airflow
+      - ./infra/airflow/dags:/opt/airflow/dags:ro
+      - dados_airflow_logs:/opt/airflow/logs
+    mem_limit: 768m
+
+  airflow:
+    profiles: ['id']
+    image: apache/airflow:2.10.5-python3.11
+    environment:
+      <<: *airflow
+      _AIRFLOW_DB_MIGRATE: 'false'
+      _AIRFLOW_WWW_USER_CREATE: 'false'
+    command: ['webserver']
+    ports:
+      - '127.0.0.1:${PORTA_AIRFLOW:-8084}:8080'
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    volumes: *volumes-airflow
+    mem_limit: 1g
+    restart: unless-stopped
+
+  airflow-scheduler:
+    profiles: ['id']
+    image: apache/airflow:2.10.5-python3.11
+    environment:
+      <<: *airflow
+      _AIRFLOW_DB_MIGRATE: 'false'
+      _AIRFLOW_WWW_USER_CREATE: 'false'
+    command: ['scheduler']
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+      spark:
+        condition: service_healthy
+    volumes: *volumes-airflow
+    mem_limit: 1536m
+    cpus: 1.5
+    restart: unless-stopped
+
 volumes:
   dados_mongo:
   dados_seaweedfs:
   dados_kafka:
+  dados_airflow_postgres:
+  dados_airflow_logs:

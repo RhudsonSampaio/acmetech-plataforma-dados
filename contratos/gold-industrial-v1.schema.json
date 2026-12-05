@@ -1,0 +1,394 @@
+{
+  "$defs": {
+    "CapacidadeGold": {
+      "additionalProperties": true,
+      "properties": {
+        "dataset_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "versao_contrato": {
+          "const": "gold-industrial-1.0.0",
+          "title": "Versao Contrato",
+          "type": "string"
+        },
+        "unidade_fabril_id": {
+          "enum": [
+            "MATRIZ",
+            "FILIAL-01",
+            "FILIAL-02"
+          ],
+          "title": "Unidade Fabril Id",
+          "type": "string"
+        },
+        "maquina_id": {
+          "title": "Maquina Id",
+          "type": "string"
+        },
+        "sku": {
+          "enum": [
+            "SKU-100",
+            "SKU-200",
+            "SKU-300"
+          ],
+          "title": "Sku",
+          "type": "string"
+        },
+        "horizonte_inicio": {
+          "title": "Horizonte Inicio",
+          "type": "string"
+        },
+        "horizonte_fim": {
+          "title": "Horizonte Fim",
+          "type": "string"
+        },
+        "instante_decisao": {
+          "title": "Instante Decisao",
+          "type": "string"
+        },
+        "disponivel_em": {
+          "title": "Disponivel Em",
+          "type": "string"
+        },
+        "status_qualidade": {
+          "enum": [
+            "apto",
+            "indisponivel"
+          ],
+          "title": "Status Qualidade",
+          "type": "string"
+        },
+        "motivos_qualidade": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Motivos Qualidade",
+          "type": "array"
+        },
+        "hipotese_sintetica": {
+          "const": true,
+          "title": "Hipotese Sintetica",
+          "type": "boolean"
+        },
+        "horas_por_unidade": {
+          "exclusiveMinimum": 0.0,
+          "title": "Horas Por Unidade",
+          "type": "number"
+        },
+        "capacidade_nominal_un": {
+          "exclusiveMinimum": 0.0,
+          "title": "Capacidade Nominal Un",
+          "type": "number"
+        },
+        "capacidade_efetiva_un": {
+          "exclusiveMinimum": 0.0,
+          "title": "Capacidade Efetiva Un",
+          "type": "number"
+        },
+        "capacidade_normal_un": {
+          "exclusiveMinimum": 0.0,
+          "title": "Capacidade Normal Un",
+          "type": "number"
+        },
+        "capacidade_efetiva_h": {
+          "exclusiveMinimum": 0.0,
+          "title": "Capacidade Efetiva H",
+          "type": "number"
+        },
+        "capacidade_residual_h": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Capacidade Residual H"
+        },
+        "carga_regular_h": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Carga Regular H"
+        },
+        "compromisso_acme_un": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Compromisso Acme Un"
+        },
+        "demanda_concorrencial_un": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Demanda Concorrencial Un"
+        },
+        "carteira_excluida": {
+          "const": true,
+          "title": "Carteira Excluida",
+          "type": "boolean"
+        },
+        "deficit_previo": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deficit Previo"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "versao_contrato",
+        "unidade_fabril_id",
+        "maquina_id",
+        "sku",
+        "horizonte_inicio",
+        "horizonte_fim",
+        "instante_decisao",
+        "disponivel_em",
+        "status_qualidade",
+        "motivos_qualidade",
+        "hipotese_sintetica",
+        "horas_por_unidade",
+        "capacidade_nominal_un",
+        "capacidade_efetiva_un",
+        "capacidade_normal_un",
+        "capacidade_efetiva_h",
+        "capacidade_residual_h",
+        "carga_regular_h",
+        "compromisso_acme_un",
+        "demanda_concorrencial_un",
+        "carteira_excluida",
+        "deficit_previo"
+      ],
+      "title": "CapacidadeGold",
+      "type": "object"
+    },
+    "CustoGold": {
+      "additionalProperties": true,
+      "properties": {
+        "dataset_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "versao_contrato": {
+          "const": "gold-industrial-1.0.0",
+          "title": "Versao Contrato",
+          "type": "string"
+        },
+        "unidade_fabril_id": {
+          "enum": [
+            "MATRIZ",
+            "FILIAL-01",
+            "FILIAL-02"
+          ],
+          "title": "Unidade Fabril Id",
+          "type": "string"
+        },
+        "maquina_id": {
+          "title": "Maquina Id",
+          "type": "string"
+        },
+        "sku": {
+          "enum": [
+            "SKU-100",
+            "SKU-200",
+            "SKU-300"
+          ],
+          "title": "Sku",
+          "type": "string"
+        },
+        "horizonte_inicio": {
+          "title": "Horizonte Inicio",
+          "type": "string"
+        },
+        "horizonte_fim": {
+          "title": "Horizonte Fim",
+          "type": "string"
+        },
+        "instante_decisao": {
+          "title": "Instante Decisao",
+          "type": "string"
+        },
+        "disponivel_em": {
+          "title": "Disponivel Em",
+          "type": "string"
+        },
+        "status_qualidade": {
+          "enum": [
+            "apto",
+            "indisponivel"
+          ],
+          "title": "Status Qualidade",
+          "type": "string"
+        },
+        "motivos_qualidade": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Motivos Qualidade",
+          "type": "array"
+        },
+        "hipotese_sintetica": {
+          "const": true,
+          "title": "Hipotese Sintetica",
+          "type": "boolean"
+        },
+        "material_brl_un": {
+          "exclusiveMinimum": 0.0,
+          "title": "Material Brl Un",
+          "type": "number"
+        },
+        "mod_brl_un": {
+          "minimum": 0.0,
+          "title": "Mod Brl Un",
+          "type": "number"
+        },
+        "energia_brl_un": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Energia Brl Un"
+        },
+        "cif_brl_un": {
+          "minimum": 0.0,
+          "title": "Cif Brl Un",
+          "type": "number"
+        },
+        "cpv_brl_un": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cpv Brl Un"
+        },
+        "incremental_brl_un": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incremental Brl Un"
+        },
+        "fracao_importada": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Fracao Importada",
+          "type": "number"
+        },
+        "fracao_mod_evitavel": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Fracao Mod Evitavel",
+          "type": "number"
+        },
+        "cobertura_energia": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cobertura Energia"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "versao_contrato",
+        "unidade_fabril_id",
+        "maquina_id",
+        "sku",
+        "horizonte_inicio",
+        "horizonte_fim",
+        "instante_decisao",
+        "disponivel_em",
+        "status_qualidade",
+        "motivos_qualidade",
+        "hipotese_sintetica",
+        "material_brl_un",
+        "mod_brl_un",
+        "energia_brl_un",
+        "cif_brl_un",
+        "cpv_brl_un",
+        "incremental_brl_un",
+        "fracao_importada",
+        "fracao_mod_evitavel",
+        "cobertura_energia"
+      ],
+      "title": "CustoGold",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "versao_contrato": {
+      "const": "gold-industrial-1.0.0",
+      "default": "gold-industrial-1.0.0",
+      "title": "Versao Contrato",
+      "type": "string"
+    },
+    "custos": {
+      "items": {
+        "$ref": "#/$defs/CustoGold"
+      },
+      "title": "Custos",
+      "type": "array"
+    },
+    "capacidade": {
+      "items": {
+        "$ref": "#/$defs/CapacidadeGold"
+      },
+      "title": "Capacidade",
+      "type": "array"
+    }
+  },
+  "required": [
+    "custos",
+    "capacidade"
+  ],
+  "title": "ContratoGold",
+  "type": "object"
+}

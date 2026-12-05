@@ -17,8 +17,9 @@ def calcular_recurso(recurso, medicao, demanda, config):
         or medicao["periodos"] != config["dias_observados"]
     ):
         motivos.append("producao_incompleta")
-    if demanda is None:
-        motivos.append("demanda_indisponivel")
+    normal = r["produtividade_unid_h"] * r["horas_normais_equivalentes"]
+    if medicao and medicao["quantidade_produzida"] > normal * config["dias_observados"]:
+        motivos.append("producao_acima_base_normal_requer_revisao_do_rateio")
     if medicao and any(
         not math.isfinite(float(medicao[k]))
         for k in [
@@ -37,8 +38,8 @@ def calcular_recurso(recurso, medicao, demanda, config):
         "horizonte_fim": config["horizonte_fim"],
         "instante_decisao": config["instante_decisao"],
         "hipotese_sintetica": True,
-        "status_qualidade": "indisponivel" if motivos else "apto",
-        "motivos_qualidade": motivos,
+        "moeda": "BRL",
+        "unidade_produto": "un",
     }
     mp = r["material_base_brl_un"] * (
         (1 - r["fracao_importada"])
@@ -46,7 +47,6 @@ def calcular_recurso(recurso, medicao, demanda, config):
         * config["cambio_cenario_brl_usd"]
         / config["cambio_base_brl_usd"]
     )
-    normal = r["produtividade_unid_h"] * r["horas_normais_equivalentes"]
     cif = r["cif_fixo_brl"] / normal
     energia_total = (
         medicao["energia_kwh_integrada"] / cobertura if not motivos else None
@@ -58,6 +58,10 @@ def calcular_recurso(recurso, medicao, demanda, config):
     )
     custo = {
         **base,
+        "status_qualidade": "indisponivel" if motivos else "apto",
+        "motivos_qualidade": motivos,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "cif_base_rateio": "capacidade_normal",
         "material_brl_un": mp,
         "mod_brl_un": r["mod_brl_un"],
         "energia_brl_un": energia_unitaria,
@@ -99,6 +103,8 @@ def calcular_recurso(recurso, medicao, demanda, config):
     )
     capacidade = {
         **base,
+        "status_qualidade": "indisponivel" if demanda is None else "apto",
+        "motivos_qualidade": ["demanda_indisponivel"] if demanda is None else [],
         "produtividade_unid_h": r["produtividade_unid_h"],
         "eficiencia": r["eficiencia"],
         "horas_programadas": r["horas_programadas"],

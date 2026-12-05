@@ -68,9 +68,13 @@ class Lakehouse:
         }
 
     def tabela(self, prefixo):
-        objetos = self.s3.list_objects_v2(Bucket=self.bucket, Prefix=prefixo).get(
-            "Contents", []
-        )
+        objetos = [
+            o
+            for p in self.s3.get_paginator("list_objects_v2").paginate(
+                Bucket=self.bucket, Prefix=prefixo
+            )
+            for o in p.get("Contents", [])
+        ]
         partes = [
             pd.read_parquet(io.BytesIO(self.ler(o["Key"])))
             for o in objetos
@@ -139,7 +143,15 @@ def publicar_spark(df, prefixo, lake):
             chave = prefixo + arquivo.name
             corpo = arquivo.read_bytes()
             lake.imutavel(chave, corpo)
-            objetos.append({"chave": chave, "sha256": hashlib.sha256(corpo).hexdigest()})
+            objetos.append(
+                {"chave": chave, "sha256": hashlib.sha256(corpo).hexdigest()}
+            )
     if not objetos:
         raise ValueError("Spark não produziu arquivos Parquet.")
     return objetos
+
+
+def conferir_hashes(lake, objetos):
+    for objeto in objetos:
+        if hashlib.sha256(lake.ler(objeto["chave"])).hexdigest() != objeto["sha256"]:
+            raise ValueError(f"Objeto divergente do manifesto: {objeto['chave']}")

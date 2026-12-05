@@ -4,7 +4,7 @@ import sys
 
 def main():
     config = json.load(sys.stdin)
-    print("Interfaces locais — requerem make subir:")
+    print("Interfaces locais — make subir; portal e Airflow requerem make subir-id:")
     for nome, servico, caminho in [
         ("Gateway / Swagger", "gateway", "/docs"),
         ("Gateway / saúde", "gateway", "/health/ready"),
@@ -12,6 +12,8 @@ def main():
         ("Mongo Express", "mongo-express", ""),
         ("SeaweedFS Filer", "seaweedfs", ""),
         ("SeaweedFS Master", "seaweedfs", ""),
+        ("Portal industrial", "portal", "/"),
+        ("Airflow", "airflow", ""),
     ]:
         alvo = {"SeaweedFS Filer": 8888, "SeaweedFS Master": 9333}.get(nome)
         portas = config["services"][servico]["ports"]

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AcmeTech · Portal industrial</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light dark; --bg:#f5f1e9; --card:#fffefa; --ink:#25343a; --muted:#596970; --border:#dcded7; --accent:#93472d; --soft:#f5f3ee; --good:#24634f; --sky:#f4eee1; --rock:#bc8a6b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .paisagem { position:absolute; inset:0 0 auto; height:430px; z-index:-1; background:linear-gradient(180deg,transparent,var(--bg)); overflow:hidden; }
+    .paisagem svg { width:100%; height:100%; opacity:.24; }
+    header,main,footer { width:min(1320px,calc(100% - 48px)); margin:auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1px solid var(--border); gap:16px; }
+    .marca { font-size:21px; font-weight:750; letter-spacing:-.6px; }
+    .marca span,.sobretitulo { color:var(--accent); }
+    .selo { font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
+    .intro { padding:34px 0 26px; }
+    .sobretitulo { font-size:11px; letter-spacing:2px; font-weight:700; text-transform:uppercase; margin:0 0 8px; }
+    h1 { font-size:clamp(30px,4vw,42px); line-height:1.2; letter-spacing:-1px; margin:0; }
+    h2 { font-size:18px; margin:0 0 16px; }
+    p { margin:10px 0; }
+    .muted { color:var(--muted); }
+    section,.filtros { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:18px; }
+    .filtros { display:grid; grid-template-columns:repeat(4,1fr) auto; gap:16px; align-items:end; }
+    label { font-size:12px; font-weight:650; }
+    select,button { display:block; width:100%; border:1px solid var(--border); border-radius:6px; padding:10px; background:var(--card); color:var(--ink); font:inherit; }
+    select { margin-top:5px; }
+    button { background:var(--accent); color:var(--card); cursor:pointer; font-weight:600; }
+    button:disabled { opacity:.6; cursor:wait; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .metricas { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px; }
+    .metrica { padding:20px 24px; background:var(--card); border:1px solid var(--border); border-radius:12px; }
+    .metrica span { display:block; color:var(--muted); font-size:12px; }
+    .metrica strong { font-size:28px; font-weight:600; }
+    .tabela { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th { text-align:left; color:var(--muted); font-weight:650; font-size:11px; letter-spacing:.3px; }
+    th,td { padding:12px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+    tr:last-child td { border-bottom:0; }
+    .numero { text-align:right; font-variant-numeric:tabular-nums; }
+    .positivo { color:var(--good); font-weight:600; }
+    .alerta { color:var(--accent); }
+    .links { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .links a { text-decoration:none; color:var(--ink); background:var(--soft); border:1px solid var(--border); border-radius:8px; padding:14px 16px; display:flex; justify-content:space-between; }
+    .links a:hover { border-color:var(--accent); }
+    .fonte { font-size:12px; overflow-wrap:anywhere; }
+    code { font-size:11px; }
+    [hidden] { display:none !important; }
+    footer { padding:8px 0 28px; color:var(--muted); font-size:12px; }
+    @media(prefers-color-scheme:dark) {
+      :root { --bg:#151e24; --card:#1e2930; --ink:#ecece5; --muted:#b3c0c4; --border:#3e4c54; --accent:#e9af86; --soft:#26333b; --good:#9ed3ba; --sky:#1d282e; --rock:#77553f; }
+    }
+    @media(max-width:850px) { .filtros { grid-template-columns:repeat(2,1fr); } .metricas { grid-template-columns:repeat(2,1fr); } .links { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:480px) { header,main,footer { width:calc(100% - 24px); } section,.filtros { padding:16px; } .links { grid-template-columns:1fr; } .metrica { padding:16px; } .metrica strong { font-size:24px; } }
+  </style>
+</head>
+<body>
+  <div class="paisagem" aria-hidden="true"><svg viewBox="0 0 1440 430" preserveAspectRatio="xMidYMin slice"><path fill="var(--sky)" d="M0 0h1440v430H0z"/><circle fill="var(--rock)" cx="1210" cy="130" r="44"/><path fill="var(--rock)" d="M0 270 60 210h92l42 85 86 35 135 100H0zm930 160 122-130 60-15 38-98h94l45 95 63 32 88-70v186z"/></svg></div>
+  <header>
+    <nav><div class="marca">Acme<span>Tech</span></div><span class="selo">Dados sintéticos · Gold v1</span></nav>
+    <div class="intro"><p class="sobretitulo">Plataforma de dados industriais</p><h1>Visão industrial</h1><p class="muted">Custos, capacidade e qualidade dos dados publicados no Lakehouse.</p></div>
+  </header>
+  <main>
+    <section id="estado" role="status">Carregando os contratos Gold...</section>
+    <div class="filtros" id="filtros" hidden>
+      <label>Fábrica<select id="fabrica"><option value="">Todas</option></select></label>
+      <label>Máquina<select id="maquina"><option value="">Todas</option></select></label>
+      <label>SKU<select id="sku"><option value="">Todos</option></select></label>
+      <label>Horizonte produtivo<select id="periodo"></select></label>
+      <button id="atualizar" type="button">Atualizar</button>
+    </div>
+    <div id="dados" hidden>
+      <div class="metricas" id="metricas"></div>
+      <section><h2>Custos e capacidade por recurso</h2><p class="muted fonte">Valores em BRL por unidade. Capacidade e carga em horas produtivas equivalentes do horizonte selecionado. Fábricas permanecem separadas.</p><div class="tabela"><table id="economia"></table></div></section>
+      <section><h2>Composição do custo industrial</h2><div class="tabela"><table id="custos"></table></div><p class="muted fonte">CIF fixo apropriado pela capacidade normal. O custo incremental inclui material, energia e apenas a fração evitável da MOD. Não inclui CIF já comprometido.</p></section>
+      <section><h2>Energia e demanda regular</h2><div class="tabela"><table id="energia"></table></div><p class="muted fonte">A energia estimada usa a potência integrada nos intervalos válidos e a cobertura observada. Compromissos intragrupo da ACME são separados da demanda concorrencial. A carteira futura de otimização está excluída.</p></section>
+      <section><h2>Qualidade e reconciliação</h2><div class="tabela"><table id="qualidade"></table></div><div id="rejeicoes" class="fonte muted"></div></section>
+      <section><h2>Origem e rastreabilidade</h2><div id="origem" class="fonte"></div></section>
+    </div>
+    <section><h2>Interfaces da plataforma</h2><div class="links" id="interfaces"></div><p class="fonte muted">Os links abrem serviços locais. Consulte o Makefile para iniciar os respectivos componentes.</p></section>
+  </main>
+  <footer>AcmeTech · Projeto interdisciplinar · Integração de Dados II</footer>
+  <script>
+    const $ = id => document.getElementById(id);
+    let dados;
+    const numero = (v, casas=2) => v == null || !Number.isFinite(v) ? 'Indisponível' : v.toLocaleString('pt-BR',{minimumFractionDigits:casas,maximumFractionDigits:casas});
+    const texto = (tag, valor, classe) => { const e=document.createElement(tag);e.textContent=valor;if(classe)e.className=classe;return e; };
+    function tabela(id, titulos, linhas) {
+      const tabela=$(id);tabela.replaceChildren();
+      const cab=document.createElement('thead'),tr=document.createElement('tr');
+      titulos.forEach(t=>tr.append(texto('th',t)));cab.append(tr);tabela.append(cab);
+      const corpo=document.createElement('tbody');
+      linhas.forEach(l=>{const tr=document.createElement('tr');l.forEach((v,i)=>tr.append(texto('td',v,i>2?'numero':'')));corpo.append(tr);});tabela.append(corpo);
+    }
+    function renderizar() {
+      const filtrados=dados.custos.filter(c=>(!$('fabrica').value||c.unidade_fabril_id===$('fabrica').value)&&(!$('maquina').value||c.maquina_id===$('maquina').value)&&(!$('sku').value||c.sku===$('sku').value)&&c.horizonte_inicio===$('periodo').value);
+      const capacidade=new Map(dados.capacidade.map(c=>[c.maquina_id,c]));
+      const qualidade=Object.entries(dados.qualidade.tabelas_silver);
+      const coberturas=filtrados.map(c=>c.cobertura_energia).filter(c=>c!=null);
+      $('metricas').replaceChildren();
+      [['Recursos selecionados',filtrados.length],['Menor cobertura energética',coberturas.length?numero(Math.min(...coberturas)*100,1)+'%':'Indisponível'],['Registros recebidos na Silver',numero(qualidade.reduce((s,[,q])=>s+q.recebidos,0),0)],['Registros rejeitados',numero(qualidade.reduce((s,[,q])=>s+q.rejeitados,0),0)]].forEach(([nome,valor])=>{const e=document.createElement('div');e.className='metrica';e.append(texto('span',nome),texto('strong',valor));$('metricas').append(e);});
+      tabela('economia',['Fábrica','Máquina','SKU','CPV (BRL/un)','Incremental (BRL/un)','Efetiva (h)','Regular (h)','Residual (h)'],filtrados.map(c=>{const k=capacidade.get(c.maquina_id);return[c.unidade_fabril_id,c.maquina_id,c.sku,numero(c.cpv_brl_un),numero(c.incremental_brl_un),numero(k.capacidade_efetiva_h),numero(k.carga_regular_h),numero(k.capacidade_residual_h)];}));
+      tabela('custos',['Fábrica','Máquina','SKU','Material','MOD','Energia','CIF','Fração importada'],filtrados.map(c=>[c.unidade_fabril_id,c.maquina_id,c.sku,...['material_brl_un','mod_brl_un','energia_brl_un','cif_brl_un'].map(k=>numero(c[k])),numero(c.fracao_importada*100,0)+'%']));
+      tabela('energia',['Fábrica','Máquina','SKU','Produção observada (un)','Energia integrada (kWh)','Energia estimada (kWh)','Compromisso ACME (un)','Concorrencial (un)'],filtrados.map(c=>{const k=capacidade.get(c.maquina_id);return[c.unidade_fabril_id,c.maquina_id,c.sku,numero(c.quantidade_observada_un,0),numero(c.energia_kwh_integrada),numero(c.energia_kwh_estimada),numero(k.compromisso_acme_un,0),numero(k.demanda_concorrencial_un,0)];}));
+      tabela('qualidade',['Tabela','Recebidos','Aprovados','Rejeitados'],qualidade.map(([n,q])=>[n,numero(q.recebidos,0),numero(q.aprovados,0),numero(q.rejeitados,0)]));
+      $('rejeicoes').replaceChildren(...qualidade.map(([n,q])=>texto('p',n+': '+(Object.entries(q.motivos).map(([m,c])=>m+' ('+c+')').join('; ')||'Sem rejeições'))));
+      $('origem').replaceChildren(texto('p','Dataset: '+dados.dataset_id),texto('p','Publicado em: '+dados.publicado_em),texto('p','Corte informacional: '+dados.instante_decisao),texto('p','Horizonte: '+dados.horizonte_inicio+' a '+dados.horizonte_fim),texto('p','Observação: '+dados.custos[0].observacao_inicio+'. Parâmetros industriais e câmbio são hipóteses sintéticas.'));
+    }
+    async function carregar() {
+      $('atualizar').disabled=true;
+      try {
+        const resposta=await fetch('/api/indicadores');if(!resposta.ok)throw Error('Gold indisponível. Execute make pipeline-id ou a DAG industrial no Airflow.');
+        dados=await resposta.json();
+        for(const [id,chave] of [['fabrica','unidade_fabril_id'],['maquina','maquina_id'],['sku','sku'],['periodo','horizonte_inicio']]) {
+          const anterior=$(id).value;$(id).replaceChildren();if(id!=='periodo')$(id).append(new Option(id==='sku'?'Todos':'Todas',''));
+          [...new Set(dados.custos.map(c=>c[chave]))].sort().forEach(v=>$(id).append(new Option(v,v)));if([...$(id).options].some(o=>o.value===anterior))$(id).value=anterior;
+        }
+        renderizar();$('dados').hidden=false;$('filtros').hidden=false;$('estado').hidden=true;
+      } catch(erro) { $('estado').textContent=erro.message;$('estado').hidden=false;$('dados').hidden=true; }
+      finally { $('atualizar').disabled=false; }
+    }
+    ['fabrica','maquina','sku','periodo'].forEach(id=>$(id).addEventListener('change',renderizar));
+    $('atualizar').addEventListener('click',carregar);
+    fetch('/api/interfaces').then(r=>r.json()).then(links=>links.forEach(l=>{const a=document.createElement('a');a.href=location.protocol+'//'+location.hostname+':'+l.porta+l.caminho;a.target='_blank';a.rel='noopener noreferrer';a.append(texto('span',l.nome),texto('span','↗'));$('interfaces').append(a);})).catch(()=>{$('interfaces').textContent='Não foi possível consultar as interfaces.';});
+    carregar();
+  </script>
+</body>
+</html>

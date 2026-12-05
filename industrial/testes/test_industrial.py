@@ -164,11 +164,27 @@ def test_dados_indisponiveis_nao_viram_zero(falha):
     else:
         demanda = None
     custo, capacidade = calcular_recurso(config["recursos"][0], m, demanda, config)
-    assert custo["cpv_brl_un"] is None
-    assert custo["incremental_brl_un"] is None
-    assert custo["status_qualidade"] == "indisponivel"
     if falha == "sem_demanda":
         assert capacidade["capacidade_residual_h"] is None
+        assert capacidade["status_qualidade"] == "indisponivel"
+        assert custo["cpv_brl_un"] is not None
+    else:
+        assert custo["cpv_brl_un"] is None
+        assert custo["incremental_brl_un"] is None
+        assert custo["status_qualidade"] == "indisponivel"
+
+
+def test_producao_acima_da_base_normal_exige_revisao_do_rateio():
+    config = carregar()
+    m = {**medicao(), "quantidade_produzida": 3000}
+    custo, _ = calcular_recurso(
+        config["recursos"][0], m, gerar(config)["demanda"][0], config
+    )
+    assert custo["cpv_brl_un"] is None
+    assert (
+        "producao_acima_base_normal_requer_revisao_do_rateio"
+        in custo["motivos_qualidade"]
+    )
 
 
 def test_contrato_gold_rejeita_futuro_e_custo_indevido():

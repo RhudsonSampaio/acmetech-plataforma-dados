@@ -123,7 +123,7 @@ def bronze(config):
     lake.json(prefixo + "configuracao.json", config)
     manifesto = {
         "dataset_id": dataset,
-        "versao": "industrial-1.0.0",
+        "versao": config["versao"],
         "arquivos": arquivos,
         "semente": config["semente"],
         "hipotese_sintetica": True,

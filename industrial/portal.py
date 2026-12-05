@@ -1,0 +1,67 @@
+import json
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
+
+from industrial.armazenamento import Lakehouse
+
+app = FastAPI(title="Portal AcmeTech", docs_url=None, redoc_url=None)
+
+
+@app.get("/", response_class=HTMLResponse)
+def pagina():
+    return Path(__file__).with_name("portal.html").read_text(encoding="utf-8")
+
+
+@app.get("/health/live")
+def saude():
+    return {"status": "vivo"}
+
+
+@app.get("/api/indicadores")
+def indicadores():
+    lake = Lakehouse()
+    try:
+        atual = json.loads(lake.ler("gold/industrial/v1/atual.json"))
+        manifesto = json.loads(lake.ler(atual["manifesto"]))
+        validacao = json.loads(
+            lake.ler(atual["manifesto"].replace("manifesto.json", "validacao.json"))
+        )
+        tabelas = {
+            a["tabela"]: json.loads(
+                lake.tabela(a["prefixo"]).to_json(orient="records", double_precision=15)
+            )
+            for a in manifesto["arquivos"]
+        }
+    except Exception as erro:
+        raise HTTPException(
+            503,
+            "Gold indisponível. Execute o pipeline industrial e consulte seus logs.",
+        ) from erro
+    return {
+        "dataset_id": atual["dataset_id"],
+        "publicado_em": manifesto["publicado_em"],
+        "instante_decisao": manifesto["instante_decisao"],
+        "horizonte_inicio": manifesto["horizonte_inicio"],
+        "horizonte_fim": manifesto["horizonte_fim"],
+        "hipotese_sintetica": True,
+        "qualidade": validacao,
+        **tabelas,
+    }
+
+
+@app.get("/api/interfaces")
+def interfaces():
+    return [
+        {"nome": nome, "porta": int(os.getenv(variavel, padrao)), "caminho": caminho}
+        for nome, variavel, padrao, caminho in [
+            ("Swagger", "PORTA_GATEWAY", "8080", "/docs"),
+            ("Kafka UI", "PORTA_KAFKA_UI", "8082", "/"),
+            ("Mongo Express", "PORTA_MONGO_EXPRESS", "8081", "/"),
+            ("SeaweedFS Filer", "PORTA_FILER", "8888", "/"),
+            ("SeaweedFS Master", "PORTA_MASTER", "9333", "/"),
+            ("Airflow", "PORTA_AIRFLOW", "8084", "/"),
+        ]
+    ]
