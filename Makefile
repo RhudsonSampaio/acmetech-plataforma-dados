@@ -5,7 +5,7 @@ COMPOSE_SD = docker compose
 .PHONY: help subir parar logs testar inspecionar derrubar interfaces
 help:
 	@printf '%s\n' \
-	  'AcmeTech — comandos disponíveis' \
+	  'AcmeTech: comandos disponíveis' \
 	  '  make subir              Constrói e inicia Fundação e serviços de SD' \
 	  '  make parar              Encerra o Compose preservando os volumes' \
 	  '  make derrubar           Encerra o Compose e APAGA os volumes locais, incluindo Airflow' \
@@ -27,6 +27,12 @@ help:
 	  '  make testar-id          Executa testes industriais e da Fundação' \
 	  '  make integrar-id        Valida DAG real, reexecução e contratos Gold' \
 	  '  make demo-id            Exibe os contratos e métricas da Gold publicada' \
+	  '  make subir-os           Constrói e inicia otimização e atualiza o portal' \
+	  '  make congelar-os        Congela Gold e contexto comercial publicados' \
+	  '  make experimentar-os    Reproduz experimentos e figuras do snapshot de OS' \
+	  '  make testar-os          Executa testes de modelagem, métodos e serviço' \
+	  '  make integrar-os        Confere Gold, inferência e portal reais' \
+	  '  make demo-os            Demonstra a recomendação no portal' \
 	  '  make diagramas          Regenera os três SVGs usando D2 e TALA' \
 	  '' \
 	  'Comercial: PYTHON_COMERCIAL, PERFIL_COMERCIAL, DADOS_COMERCIAIS, MODELO_COMERCIAL.' \
@@ -37,7 +43,7 @@ subir:
 	$(COMPOSE_SD) up --build -d
 
 parar:
-	$(COMPOSE_SD) --profile id down
+	$(COMPOSE_SD) --profile id --profile os down
 
 SERVICO_LOG ?= ingestao
 logs:
@@ -58,7 +64,7 @@ inspecionar:
 	$(COMPOSE_SD) run --rm --no-deps ingestao python -c "import io, os, boto3, pandas as pd; from botocore.config import Config; s3=boto3.client('s3', endpoint_url=os.getenv('ENDPOINT_S3','http://seaweedfs:8333'), aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID','acmetech'), aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY','acmetech123'), config=Config(s3={'addressing_style':'path'})); bucket=os.getenv('BUCKET_S3','acmetech-lake'); objs=s3.list_objects_v2(Bucket=bucket, Prefix='bronze/sensores/').get('Contents', []); print('Objetos na Bronze de sensores:', len(objs)); [print(' -', o['Key'], o['Size'], 'bytes') for o in objs]; obj=s3.get_object(Bucket=bucket, Key=objs[-1]['Key']) if objs else None; print('\nAmostra do último lote:\n', pd.read_parquet(io.BytesIO(obj['Body'].read())).head(10).to_string(index=False)) if obj else None"
 
 derrubar:
-	$(COMPOSE_SD) --profile id down -v
+	$(COMPOSE_SD) --profile id --profile os down -v
 
 D2 ?= d2
 
@@ -117,3 +123,25 @@ integrar-id:
 
 demo-id:
 	$(COMPOSE_SD) --profile id exec -T portal python -c "import json,urllib.request; d=json.load(urllib.request.urlopen('http://localhost:8000/api/indicadores')); print(json.dumps(d,ensure_ascii=False,indent=2))"
+
+REPETICOES_OS ?= 30
+.PHONY: subir-os congelar-os experimentar-os testar-os integrar-os demo-os
+subir-os:
+	$(COMPOSE_SD) --profile os build otimizacao
+	$(COMPOSE_SD) --profile id build spark
+	$(COMPOSE_SD) --profile id --profile os up -d otimizacao portal
+
+congelar-os:
+	$(COMPOSE_SD) --profile os run --rm --no-deps otimizacao python -m otimizacao congelar --saida /dados/otimizacao/v1
+
+experimentar-os:
+	$(COMPOSE_SD) --profile os run --rm --no-deps otimizacao python -m otimizacao experimentos --entradas /evidencias/os-v1 --saida /dados/otimizacao/experimentos --repeticoes $(REPETICOES_OS)
+
+testar-os:
+	$(COMPOSE_SD) --profile os run --build --rm --no-deps otimizacao python -m pytest -q otimizacao/testes --junitxml=/evidencias/os-v1/junit-os.xml
+
+integrar-os:
+	$(COMPOSE_SD) --profile os exec -T otimizacao python -m otimizacao.validar_integracao
+
+demo-os:
+	$(COMPOSE_SD) --profile os exec -T otimizacao python -m otimizacao.validar_integracao --demonstrar

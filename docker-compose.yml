@@ -243,6 +243,7 @@ services:
     command: ['uvicorn', 'industrial.portal:app', '--host', '0.0.0.0', '--port', '8000']
     environment:
       <<: *industrial
+      URL_OTIMIZACAO: http://otimizacao:8000
       PORTA_GATEWAY: ${PORTA_GATEWAY:-8080}
       PORTA_KAFKA_UI: ${PORTA_KAFKA_UI:-8082}
       PORTA_MONGO_EXPRESS: ${PORTA_MONGO_EXPRESS:-8081}
@@ -257,6 +258,39 @@ services:
     mem_limit: 512m
     cpus: 1.0
     restart: unless-stopped
+
+  otimizacao:
+    profiles: ['os']
+    build:
+      context: .
+      dockerfile: otimizacao/Dockerfile
+    image: acmetech-otimizacao:1.0.0
+    init: true
+    restart: unless-stopped
+    environment:
+      ENDPOINT_S3: http://seaweedfs:8333
+      AWS_ACCESS_KEY_ID: ${CHAVE_ACESSO_S3:-acmetech}
+      AWS_SECRET_ACCESS_KEY: ${CHAVE_SECRETA_S3:-acmetech123}
+      BUCKET_S3: acmetech-lake
+      URL_INFERENCIA: http://inferencia:8000
+      URL_OTIMIZACAO: http://otimizacao:8000
+      URL_PORTAL: http://portal:8000
+      PASTA_ENTRADAS_OS: /evidencias/os-v1
+    volumes:
+      - ./artefatos:/dados
+      - ./docs/resultados:/evidencias
+    depends_on:
+      inferencia:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    mem_limit: 768m
+    cpus: 1.0
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
 
   postgres-airflow:
     profiles: ['id']

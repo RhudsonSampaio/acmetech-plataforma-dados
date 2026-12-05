@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>AcmeTech · Portal industrial</title>
+  <title>AcmeTech · Indústria e precificação</title>
   <link rel="icon" href="data:,">
   <style>
     :root { color-scheme: light dark; --bg:#f5f1e9; --card:#fffefa; --ink:#25343a; --muted:#596970; --border:#dcded7; --accent:#93472d; --soft:#f5f3ee; --good:#24634f; --sky:#f4eee1; --rock:#bc8a6b; }
@@ -25,9 +25,10 @@
     .muted { color:var(--muted); }
     section,.filtros { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:18px; }
     .filtros { display:grid; grid-template-columns:repeat(4,1fr) auto; gap:16px; align-items:end; }
-    label { font-size:12px; font-weight:650; }
-    select,button { display:block; width:100%; border:1px solid var(--border); border-radius:6px; padding:10px; background:var(--card); color:var(--ink); font:inherit; }
-    select { margin-top:5px; }
+    label { font-size:12px; font-weight:650; min-width:0; }
+    select,input,button { display:block; width:100%; border:1px solid var(--border); border-radius:6px; padding:10px; background:var(--card); color:var(--ink); font:inherit; }
+    select { margin-top:5px; min-width:0; }
+    input { min-width:0; margin-top:5px; }
     button { background:var(--accent); color:var(--card); cursor:pointer; font-weight:600; }
     button:disabled { opacity:.6; cursor:wait; }
     :focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
@@ -47,13 +48,17 @@
     .links a { text-decoration:none; color:var(--ink); background:var(--soft); border:1px solid var(--border); border-radius:8px; padding:14px 16px; display:flex; justify-content:space-between; }
     .links a:hover { border-color:var(--accent); }
     .fonte { font-size:12px; overflow-wrap:anywhere; }
+    .parametros-os { display:grid; grid-template-columns:repeat(3,1fr) auto; align-items:end; gap:16px; margin:20px 0; }
+    .resultado-os { border-top:1px solid var(--border); margin-top:20px; padding-top:20px; }
+    .resultado-os h3 { font-size:15px; margin:22px 0 8px; }
+    .aviso { background:var(--soft); padding:12px 16px; border-radius:8px; }
     code { font-size:11px; }
     [hidden] { display:none !important; }
     footer { padding:8px 0 28px; color:var(--muted); font-size:12px; }
     @media(prefers-color-scheme:dark) {
       :root { --bg:#151e24; --card:#1e2930; --ink:#ecece5; --muted:#b3c0c4; --border:#3e4c54; --accent:#e9af86; --soft:#26333b; --good:#9ed3ba; --sky:#1d282e; --rock:#77553f; }
     }
-    @media(max-width:850px) { .filtros { grid-template-columns:repeat(2,1fr); } .metricas { grid-template-columns:repeat(2,1fr); } .links { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:850px) { .filtros,.parametros-os { grid-template-columns:repeat(2,1fr); } .metricas { grid-template-columns:repeat(2,1fr); } .links { grid-template-columns:repeat(2,1fr); } }
     @media(max-width:480px) { header,main,footer { width:calc(100% - 24px); } section,.filtros { padding:16px; } .links { grid-template-columns:1fr; } .metrica { padding:16px; } .metrica strong { font-size:24px; } }
   </style>
 </head>
@@ -61,7 +66,7 @@
   <div class="paisagem" aria-hidden="true"><svg viewBox="0 0 1440 430" preserveAspectRatio="xMidYMin slice"><path fill="var(--sky)" d="M0 0h1440v430H0z"/><circle fill="var(--rock)" cx="1210" cy="130" r="44"/><path fill="var(--rock)" d="M0 270 60 210h92l42 85 86 35 135 100H0zm930 160 122-130 60-15 38-98h94l45 95 63 32 88-70v186z"/></svg></div>
   <header>
     <nav><div class="marca">Acme<span>Tech</span></div><span class="selo">Dados sintéticos · Gold v1</span></nav>
-    <div class="intro"><p class="sobretitulo">Plataforma de dados industriais</p><h1>Visão industrial</h1><p class="muted">Custos, capacidade e qualidade dos dados publicados no Lakehouse.</p></div>
+    <div class="intro"><p class="sobretitulo">Plataforma de dados industriais</p><h1>Indústria e precificação</h1><p class="muted">Custos, capacidade e recomendação de preços com entradas versionadas.</p></div>
   </header>
   <main>
     <section id="estado" role="status">Carregando os contratos Gold...</section>
@@ -80,9 +85,27 @@
       <section><h2>Qualidade e reconciliação</h2><div class="tabela"><table id="qualidade"></table></div><div id="rejeicoes" class="fonte muted"></div></section>
       <section><h2>Origem e rastreabilidade</h2><div id="origem" class="fonte"></div></section>
     </div>
+    <section id="precificacao">
+      <p class="sobretitulo">Otimização de Sistemas</p><h2>Recomendação de preços</h2>
+      <p class="muted">Compare estratégias para uma carteira sintética com fábrica e recurso previamente definidos. O sistema recomenda preços; nenhuma venda é executada.</p>
+      <div class="parametros-os">
+        <label>Cenário<select id="cenario-os"><option value="ociosa">Capacidade ociosa</option><option value="limite">Próxima do limite</option><option value="gargalo" selected>Gargalos produtivos</option></select></label>
+        <label>Método<select id="metodo-os"><option value="gradiente">Gradiente com penalidades</option><option value="annealing">Simulated Annealing</option></select></label>
+        <label>Semente<input id="semente-os" type="number" value="20261206" min="0" max="4294967295" step="1"></label>
+        <button id="recomendar" type="button">Calcular recomendação</button>
+      </div>
+      <p id="estado-os" role="status" class="fonte muted">A recomendação utiliza um snapshot experimental congelado da Gold e o modelo de aceite v1.</p>
+      <div id="resultado-os" class="resultado-os" hidden>
+        <p class="aviso fonte">Capacidade restrita em expectativa. Aceites realizados podem causar sobrecarga. ACME permanece com aceite probabilístico; seus compromissos regulares já estão descontados da capacidade.</p>
+        <h3>Comparação entre estratégias</h3><div class="tabela"><table id="estrategias-os"></table></div>
+        <h3>Capacidade por fábrica e recurso</h3><div class="tabela"><table id="capacidade-os"></table></div>
+        <h3>Carteira e preços recomendados</h3><div class="tabela"><table id="cotacoes-os"></table></div>
+        <div id="origem-os" class="fonte muted"></div>
+      </div>
+    </section>
     <section><h2>Interfaces da plataforma</h2><div class="links" id="interfaces"></div><p class="fonte muted">Os links abrem serviços locais. Consulte o Makefile para iniciar os respectivos componentes.</p></section>
   </main>
-  <footer>AcmeTech · Projeto interdisciplinar · Integração de Dados II</footer>
+  <footer>AcmeTech · Projeto interdisciplinar · ID, SD e OS</footer>
   <script>
     const $ = id => document.getElementById(id);
     let dados;
@@ -124,6 +147,23 @@
     }
     ['fabrica','maquina','sku','periodo'].forEach(id=>$(id).addEventListener('change',renderizar));
     $('atualizar').addEventListener('click',carregar);
+    $('recomendar').addEventListener('click',async()=>{
+      $('recomendar').disabled=true;$('resultado-os').hidden=true;$('estado-os').textContent='Calculando estratégias e verificando a inferência...';
+      try {
+        const semente=Number($('semente-os').value);
+        if(!Number.isInteger(semente)||semente<0||semente>4294967295)throw Error('Informe uma semente inteira entre 0 e 4294967295.');
+        const r=await fetch('/api/precificacao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cenario:$('cenario-os').value,metodo:$('metodo-os').value,semente})});
+        const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Não foi possível validar a solicitação.');
+        if(d.status==='inviavel') { $('estado-os').textContent='Carteira inviável: '+d.diagnostico.map(x=>[x.tipo,x.unidade_fabril_id,x.maquina_id,x.cotacao_id].filter(Boolean).join(' · ')).join('; ');return; }
+        const nomes={markup:'Markup fixo',markup_viavel:'Markup com ajuste de capacidade',individual:'Otimização individual',gradiente:'Gradiente com penalidades',annealing:'Simulated Annealing'};
+        tabela('estrategias-os',['Estratégia','Contribuição (BRL)','Receita esperada (BRL)','Aceite médio','Sobrecarga simulada','Violação (h)','Situação'],d.estrategias.map(e=>[nomes[e.metodo],numero(e.contribuicao_esperada_brl),numero(e.faturamento_esperado_brl),numero(e.probabilidade_media*100,1)+'%',numero(e.sobrecarga_frequencia*100,1)+'%',numero(e.violacao_maxima_h,6),e.viavel?'Viável na tolerância':'Inviável']));
+        tabela('capacidade-os',['Fábrica','Máquina','Regular (h)','Residual disponível (h)','Carteira esperada (h)','Utilização residual'],d.capacidade.map(c=>[c.unidade_fabril_id,c.maquina_id,numero(c.carga_regular_h,3),numero(c.residual_h,3),numero(c.carga_carteira_h,3),numero(c.utilizacao_residual*100,2)+'%']));
+        tabela('cotacoes-os',['Fábrica','Máquina','SKU','Cliente','Quantidade','CPV','Incremental','Tradicional','Recomendado','Aceite','Margem sobre receita','Contribuição (BRL)'],d.cotacoes.map(c=>[c.unidade_fabril_id,c.maquina_id,c.sku,c.cliente_id+(c.key_account?' · ACME':''),numero(c.quantidade,0),numero(c.cpv_brl_un),numero(c.incremental_brl_un),numero(c.preco_tradicional),numero(c.preco_recomendado),numero(c.probabilidade_aceite*100,1)+'%',numero(c.margem_sobre_receita*100,1)+'%',numero(c.contribuicao_esperada_brl)]));
+        $('origem-os').replaceChildren(texto('p','Dataset Gold: '+d.versoes.dataset_gold),texto('p','Modelo: '+d.versoes.modelo_id),texto('p','Corte: '+d.versoes.instante_decisao+'. Horizonte: '+d.versoes.horizonte_inicio+' a '+d.versoes.horizonte_fim+'. Experimento sintético retrospectivo.'));
+        $('estado-os').textContent='Recomendação viável por '+nomes[d.metodo]+'. Probabilidades conferidas no serviço de inferência.';$('resultado-os').hidden=false;
+      } catch(e) { $('estado-os').textContent=e.message; }
+      finally { $('recomendar').disabled=false; }
+    });
     fetch('/api/interfaces').then(r=>r.json()).then(links=>links.forEach(l=>{const a=document.createElement('a');a.href=location.protocol+'//'+location.hostname+':'+l.porta+l.caminho;a.target='_blank';a.rel='noopener noreferrer';a.append(texto('span',l.nome),texto('span','↗'));$('interfaces').append(a);})).catch(()=>{$('interfaces').textContent='Não foi possível consultar as interfaces.';});
     carregar();
   </script>

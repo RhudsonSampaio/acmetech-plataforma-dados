@@ -1,6 +1,8 @@
 import json
 import os
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -18,6 +20,26 @@ def pagina():
 @app.get("/health/live")
 def saude():
     return {"status": "vivo"}
+
+
+@app.post("/api/precificacao")
+def precificar(entrada: dict):
+    url = os.getenv("URL_OTIMIZACAO", "http://otimizacao:8000")
+    requisicao = Request(
+        url + "/v1/recomendacoes",
+        data=json.dumps(entrada).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urlopen(requisicao, timeout=120) as resposta:
+            return json.load(resposta)
+    except HTTPError as erro:
+        detalhe = json.loads(erro.read()).get("detail", "Recomendação indisponível.")
+        raise HTTPException(erro.code, detalhe) from erro
+    except (URLError, TimeoutError) as erro:
+        raise HTTPException(
+            503, "Serviço de otimização indisponível. Execute make subir-os."
+        ) from erro
 
 
 @app.get("/api/indicadores")
