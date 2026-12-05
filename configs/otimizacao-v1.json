@@ -1,0 +1,21 @@
+{
+  "versao": "otimizacao-1.0.0",
+  "modelo_disponivel_em": "2026-12-04T13:42:44-03:00",
+  "modelo_commit": "43f1ec7f86c3fc89f55ee0ff16def4df64e80132",
+  "semente": 20261206,
+  "repeticoes": 30,
+  "cotacoes_por_recurso": 3,
+  "clientes_contexto": 256,
+  "manifesto_gold": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+  "manifesto_comercial": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/manifesto-lakehouse.json",
+  "preco_relativo_minimo": 0.75,
+  "preco_relativo_maximo": 1.45,
+  "markup_cpv": 0.35,
+  "margens_minimas": {"SKU-100": 0.18, "SKU-200": 0.20, "SKU-300": 0.15},
+  "cenarios": {"ociosa": 0.45, "limite": 0.98, "gargalo": 1.35},
+  "tolerancia_viabilidade_h": 0.0001,
+  "tolerancia_preco_brl": 1e-8,
+  "gradiente": {"tolerancia": 0.0001, "iteracoes_por_penalidade": 1600, "penalidades": [1, 10, 100, 1000, 10000], "passo_inicial": 1.0, "armijo": 0.0001, "reducao_passo": 0.5},
+  "annealing": {"penalidade": 10000, "temperatura_inicial": 0.02, "temperatura_minima": 0.000001, "resfriamento": 0.96, "tentativas_por_temperatura": 30, "amplitude_vizinhanca": 0.12},
+  "simulacoes_aceite": 5000
+}

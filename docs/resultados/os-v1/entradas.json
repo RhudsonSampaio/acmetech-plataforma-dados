@@ -1,0 +1,2746 @@
+{
+  "comercial_sha256": "05cb6603cad061f3b3055e6f3ad51fc4d6a72da369cefbe0a30c5f450804bf56",
+  "configuracao": {
+    "annealing": {
+      "amplitude_vizinhanca": 0.12,
+      "penalidade": 10000,
+      "resfriamento": 0.96,
+      "temperatura_inicial": 0.02,
+      "temperatura_minima": 1e-06,
+      "tentativas_por_temperatura": 30
+    },
+    "cenarios": {
+      "gargalo": 1.35,
+      "limite": 0.98,
+      "ociosa": 0.45
+    },
+    "clientes_contexto": 256,
+    "cotacoes_por_recurso": 3,
+    "gradiente": {
+      "armijo": 0.0001,
+      "iteracoes_por_penalidade": 1600,
+      "passo_inicial": 1.0,
+      "penalidades": [
+        1,
+        10,
+        100,
+        1000,
+        10000
+      ],
+      "reducao_passo": 0.5,
+      "tolerancia": 0.0001
+    },
+    "manifesto_comercial": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/manifesto-lakehouse.json",
+    "manifesto_gold": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+    "margens_minimas": {
+      "SKU-100": 0.18,
+      "SKU-200": 0.2,
+      "SKU-300": 0.15
+    },
+    "markup_cpv": 0.35,
+    "modelo_commit": "43f1ec7f86c3fc89f55ee0ff16def4df64e80132",
+    "modelo_disponivel_em": "2026-12-04T13:42:44-03:00",
+    "preco_relativo_maximo": 1.45,
+    "preco_relativo_minimo": 0.75,
+    "repeticoes": 30,
+    "semente": 20261206,
+    "simulacoes_aceite": 5000,
+    "tolerancia_preco_brl": 1e-08,
+    "tolerancia_viabilidade_h": 0.0001,
+    "versao": "otimizacao-1.0.0"
+  },
+  "contexto_disponivel_em": "2026-11-30T20:14:05+00:00",
+  "contextos": [
+    {
+      "cliente_id": "CLI-00000",
+      "historico_aceite": 0.619047619047619,
+      "key_account": true,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-11-28T15:45:04.000Z"
+    },
+    {
+      "cliente_id": "CLI-00001",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2024-05-10T08:22:26.000Z"
+    },
+    {
+      "cliente_id": "CLI-00003",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-06-19T21:58:13.000Z"
+    },
+    {
+      "cliente_id": "CLI-00007",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-01-28T19:16:08.000Z"
+    },
+    {
+      "cliente_id": "CLI-00054",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-10-09T05:44:57.000Z"
+    },
+    {
+      "cliente_id": "CLI-00058",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-01-28T14:38:01.000Z"
+    },
+    {
+      "cliente_id": "CLI-00064",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00081",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-10-11T14:02:19.000Z"
+    },
+    {
+      "cliente_id": "CLI-00093",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-03-01T08:42:01.000Z"
+    },
+    {
+      "cliente_id": "CLI-00125",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-01-23T02:00:34.000Z"
+    },
+    {
+      "cliente_id": "CLI-00135",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00148",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-02-28T16:08:11.000Z"
+    },
+    {
+      "cliente_id": "CLI-00150",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00194",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00208",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00234",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00237",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00241",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00254",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00279",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-04-26T22:03:26.000Z"
+    },
+    {
+      "cliente_id": "CLI-00291",
+      "historico_aceite": 0.8,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-06-15T19:33:22.000Z"
+    },
+    {
+      "cliente_id": "CLI-00301",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00320",
+      "historico_aceite": 0.428571428571429,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-09-16T03:01:35.000Z"
+    },
+    {
+      "cliente_id": "CLI-00357",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00385",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-03-28T02:05:43.000Z"
+    },
+    {
+      "cliente_id": "CLI-00393",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-09-13T20:36:04.000Z"
+    },
+    {
+      "cliente_id": "CLI-00395",
+      "historico_aceite": 0.75,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-11-08T09:16:35.000Z"
+    },
+    {
+      "cliente_id": "CLI-00420",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-08-28T08:14:07.000Z"
+    },
+    {
+      "cliente_id": "CLI-00424",
+      "historico_aceite": 0.25,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-01-01T14:58:12.000Z"
+    },
+    {
+      "cliente_id": "CLI-00432",
+      "historico_aceite": 0.833333333333333,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-11-03T14:18:09.000Z"
+    },
+    {
+      "cliente_id": "CLI-00435",
+      "historico_aceite": 0.25,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-05-21T03:48:39.000Z"
+    },
+    {
+      "cliente_id": "CLI-00444",
+      "historico_aceite": 0.8,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-01-31T14:30:47.000Z"
+    },
+    {
+      "cliente_id": "CLI-00507",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-07-12T21:34:11.000Z"
+    },
+    {
+      "cliente_id": "CLI-00528",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-05-14T12:27:33.000Z"
+    },
+    {
+      "cliente_id": "CLI-00539",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-02-26T05:41:45.000Z"
+    },
+    {
+      "cliente_id": "CLI-00551",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-03-08T16:52:45.000Z"
+    },
+    {
+      "cliente_id": "CLI-00558",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-06-30T06:28:36.000Z"
+    },
+    {
+      "cliente_id": "CLI-00598",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00600",
+      "historico_aceite": 0.6,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-07-29T00:13:09.000Z"
+    },
+    {
+      "cliente_id": "CLI-00616",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-09-03T04:22:18.000Z"
+    },
+    {
+      "cliente_id": "CLI-00620",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-05-07T12:04:09.000Z"
+    },
+    {
+      "cliente_id": "CLI-00626",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2024-12-23T01:57:45.000Z"
+    },
+    {
+      "cliente_id": "CLI-00641",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2024-09-18T05:11:50.000Z"
+    },
+    {
+      "cliente_id": "CLI-00647",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-10-15T21:41:38.000Z"
+    },
+    {
+      "cliente_id": "CLI-00649",
+      "historico_aceite": 0.666666666666667,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-11-01T07:08:50.000Z"
+    },
+    {
+      "cliente_id": "CLI-00659",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-09-24T21:26:35.000Z"
+    },
+    {
+      "cliente_id": "CLI-00663",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00672",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00705",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-01-29T03:14:53.000Z"
+    },
+    {
+      "cliente_id": "CLI-00739",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00748",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-03-06T05:08:54.000Z"
+    },
+    {
+      "cliente_id": "CLI-00768",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00794",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-02-06T06:33:23.000Z"
+    },
+    {
+      "cliente_id": "CLI-00806",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2025-12-29T12:37:55.000Z"
+    },
+    {
+      "cliente_id": "CLI-00849",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-11-17T20:25:43.000Z"
+    },
+    {
+      "cliente_id": "CLI-00881",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00918",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-00925",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2025-11-08T14:15:06.000Z"
+    },
+    {
+      "cliente_id": "CLI-00944",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-03-05T21:00:39.000Z"
+    },
+    {
+      "cliente_id": "CLI-00996",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-10-13T01:10:18.000Z"
+    },
+    {
+      "cliente_id": "CLI-01033",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-05-04T14:35:57.000Z"
+    },
+    {
+      "cliente_id": "CLI-01036",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01053",
+      "historico_aceite": 0.2,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-06-26T18:34:02.000Z"
+    },
+    {
+      "cliente_id": "CLI-01059",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-08-14T05:42:13.000Z"
+    },
+    {
+      "cliente_id": "CLI-01084",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2025-10-12T03:54:27.000Z"
+    },
+    {
+      "cliente_id": "CLI-01130",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01155",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-11-21T10:12:54.000Z"
+    },
+    {
+      "cliente_id": "CLI-01201",
+      "historico_aceite": 0.444444444444444,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-04-22T01:12:02.000Z"
+    },
+    {
+      "cliente_id": "CLI-01253",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01332",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-03-04T08:21:18.000Z"
+    },
+    {
+      "cliente_id": "CLI-01401",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-06-30T11:32:58.000Z"
+    },
+    {
+      "cliente_id": "CLI-01402",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2024-12-18T16:00:02.000Z"
+    },
+    {
+      "cliente_id": "CLI-01434",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01455",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-02-08T18:04:28.000Z"
+    },
+    {
+      "cliente_id": "CLI-01486",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-06-06T15:14:22.000Z"
+    },
+    {
+      "cliente_id": "CLI-01567",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01585",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01588",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01591",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01611",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01638",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-10-17T03:51:07.000Z"
+    },
+    {
+      "cliente_id": "CLI-01644",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2025-09-11T03:04:20.000Z"
+    },
+    {
+      "cliente_id": "CLI-01662",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01696",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-08-04T09:03:08.000Z"
+    },
+    {
+      "cliente_id": "CLI-01698",
+      "historico_aceite": 0.428571428571429,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-08-28T14:55:28.000Z"
+    },
+    {
+      "cliente_id": "CLI-01746",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-06-24T17:20:54.000Z"
+    },
+    {
+      "cliente_id": "CLI-01766",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2024-11-11T19:49:59.000Z"
+    },
+    {
+      "cliente_id": "CLI-01785",
+      "historico_aceite": 0.666666666666667,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-09-06T10:08:14.000Z"
+    },
+    {
+      "cliente_id": "CLI-01789",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-01-06T17:24:47.000Z"
+    },
+    {
+      "cliente_id": "CLI-01805",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2025-06-01T22:07:50.000Z"
+    },
+    {
+      "cliente_id": "CLI-01811",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-11-16T23:23:02.000Z"
+    },
+    {
+      "cliente_id": "CLI-01824",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01855",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01858",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01869",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-08-30T23:20:07.000Z"
+    },
+    {
+      "cliente_id": "CLI-01936",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-08-11T00:58:28.000Z"
+    },
+    {
+      "cliente_id": "CLI-01940",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-05-07T18:23:55.000Z"
+    },
+    {
+      "cliente_id": "CLI-01950",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01957",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01971",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-01976",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2024-02-14T16:30:51.000Z"
+    },
+    {
+      "cliente_id": "CLI-01999",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-08-11T12:09:41.000Z"
+    },
+    {
+      "cliente_id": "CLI-02038",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-05-27T15:22:29.000Z"
+    },
+    {
+      "cliente_id": "CLI-02064",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-05-25T04:44:36.000Z"
+    },
+    {
+      "cliente_id": "CLI-02079",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-03-28T07:33:52.000Z"
+    },
+    {
+      "cliente_id": "CLI-02089",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02111",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02153",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-03-02T21:02:30.000Z"
+    },
+    {
+      "cliente_id": "CLI-02158",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02167",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2024-03-29T04:37:21.000Z"
+    },
+    {
+      "cliente_id": "CLI-02172",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-02-14T03:37:36.000Z"
+    },
+    {
+      "cliente_id": "CLI-02180",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02186",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-10-09T22:23:05.000Z"
+    },
+    {
+      "cliente_id": "CLI-02195",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02196",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2025-10-22T03:42:09.000Z"
+    },
+    {
+      "cliente_id": "CLI-02223",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02237",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02240",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-12-16T18:03:58.000Z"
+    },
+    {
+      "cliente_id": "CLI-02244",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-05-19T06:40:59.000Z"
+    },
+    {
+      "cliente_id": "CLI-02254",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2024-06-11T21:52:57.000Z"
+    },
+    {
+      "cliente_id": "CLI-02334",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02413",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02418",
+      "historico_aceite": 0.357142857142857,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-11-27T13:12:24.000Z"
+    },
+    {
+      "cliente_id": "CLI-02435",
+      "historico_aceite": 0.75,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-09-11T01:30:23.000Z"
+    },
+    {
+      "cliente_id": "CLI-02436",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2024-08-17T03:07:32.000Z"
+    },
+    {
+      "cliente_id": "CLI-02444",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02463",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-11-25T17:09:02.000Z"
+    },
+    {
+      "cliente_id": "CLI-02469",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2024-03-04T03:11:54.000Z"
+    },
+    {
+      "cliente_id": "CLI-02471",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-11-19T02:30:25.000Z"
+    },
+    {
+      "cliente_id": "CLI-02480",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2024-09-11T18:47:34.000Z"
+    },
+    {
+      "cliente_id": "CLI-02509",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02540",
+      "historico_aceite": 0.428571428571429,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-09-27T20:52:04.000Z"
+    },
+    {
+      "cliente_id": "CLI-02560",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-03-05T18:56:37.000Z"
+    },
+    {
+      "cliente_id": "CLI-02569",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-11-04T17:58:49.000Z"
+    },
+    {
+      "cliente_id": "CLI-02575",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02603",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-04-10T16:50:04.000Z"
+    },
+    {
+      "cliente_id": "CLI-02618",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-10-06T03:41:12.000Z"
+    },
+    {
+      "cliente_id": "CLI-02657",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-02-06T01:42:17.000Z"
+    },
+    {
+      "cliente_id": "CLI-02669",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-02-15T10:13:11.000Z"
+    },
+    {
+      "cliente_id": "CLI-02680",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-01-25T23:35:40.000Z"
+    },
+    {
+      "cliente_id": "CLI-02681",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-06-13T20:18:13.000Z"
+    },
+    {
+      "cliente_id": "CLI-02682",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-01-10T08:39:16.000Z"
+    },
+    {
+      "cliente_id": "CLI-02711",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02751",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-05-08T00:38:32.000Z"
+    },
+    {
+      "cliente_id": "CLI-02774",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02779",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02781",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-10-25T16:54:29.000Z"
+    },
+    {
+      "cliente_id": "CLI-02786",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-12-03T15:39:26.000Z"
+    },
+    {
+      "cliente_id": "CLI-02804",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-09-24T09:08:21.000Z"
+    },
+    {
+      "cliente_id": "CLI-02806",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2024-12-06T07:26:41.000Z"
+    },
+    {
+      "cliente_id": "CLI-02826",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-03-31T10:05:01.000Z"
+    },
+    {
+      "cliente_id": "CLI-02829",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-02-08T19:59:27.000Z"
+    },
+    {
+      "cliente_id": "CLI-02885",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-06-03T00:06:03.000Z"
+    },
+    {
+      "cliente_id": "CLI-02916",
+      "historico_aceite": 0.25,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-10-22T06:29:30.000Z"
+    },
+    {
+      "cliente_id": "CLI-02927",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-08-16T00:04:38.000Z"
+    },
+    {
+      "cliente_id": "CLI-02932",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-02934",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-05-08T23:24:39.000Z"
+    },
+    {
+      "cliente_id": "CLI-02939",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2024-07-13T21:49:01.000Z"
+    },
+    {
+      "cliente_id": "CLI-02954",
+      "historico_aceite": 0.25,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-02-05T04:35:06.000Z"
+    },
+    {
+      "cliente_id": "CLI-02957",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-10-12T20:42:29.000Z"
+    },
+    {
+      "cliente_id": "CLI-03004",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03022",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-02-03T02:40:36.000Z"
+    },
+    {
+      "cliente_id": "CLI-03037",
+      "historico_aceite": 0.75,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-03-02T23:31:19.000Z"
+    },
+    {
+      "cliente_id": "CLI-03050",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03052",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2024-07-25T03:02:03.000Z"
+    },
+    {
+      "cliente_id": "CLI-03080",
+      "historico_aceite": 0.25,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-11-16T04:37:04.000Z"
+    },
+    {
+      "cliente_id": "CLI-03086",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2024-07-25T09:20:21.000Z"
+    },
+    {
+      "cliente_id": "CLI-03090",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03102",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03104",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-08-12T16:32:06.000Z"
+    },
+    {
+      "cliente_id": "CLI-03119",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-04-03T22:12:29.000Z"
+    },
+    {
+      "cliente_id": "CLI-03171",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2024-02-11T04:30:11.000Z"
+    },
+    {
+      "cliente_id": "CLI-03188",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03244",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-01-29T01:22:09.000Z"
+    },
+    {
+      "cliente_id": "CLI-03321",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03340",
+      "historico_aceite": 0.75,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-05-27T03:59:16.000Z"
+    },
+    {
+      "cliente_id": "CLI-03344",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03354",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-04-02T03:43:19.000Z"
+    },
+    {
+      "cliente_id": "CLI-03358",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2023-12-07T21:37:10.000Z"
+    },
+    {
+      "cliente_id": "CLI-03417",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03448",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-11-23T05:16:22.000Z"
+    },
+    {
+      "cliente_id": "CLI-03457",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2024-08-19T21:03:35.000Z"
+    },
+    {
+      "cliente_id": "CLI-03489",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-01-26T18:21:01.000Z"
+    },
+    {
+      "cliente_id": "CLI-03526",
+      "historico_aceite": 0.181818181818182,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-09-07T21:21:23.000Z"
+    },
+    {
+      "cliente_id": "CLI-03561",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03584",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-02-01T00:00:24.000Z"
+    },
+    {
+      "cliente_id": "CLI-03606",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-02-24T07:57:57.000Z"
+    },
+    {
+      "cliente_id": "CLI-03617",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03631",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03634",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-02-25T00:28:45.000Z"
+    },
+    {
+      "cliente_id": "CLI-03679",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03693",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-09-21T18:11:50.000Z"
+    },
+    {
+      "cliente_id": "CLI-03708",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2025-10-16T05:59:39.000Z"
+    },
+    {
+      "cliente_id": "CLI-03727",
+      "historico_aceite": 0.166666666666667,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2025-09-12T00:31:11.000Z"
+    },
+    {
+      "cliente_id": "CLI-03751",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-03-31T04:31:50.000Z"
+    },
+    {
+      "cliente_id": "CLI-03758",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03759",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2025-11-17T13:48:16.000Z"
+    },
+    {
+      "cliente_id": "CLI-03762",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03824",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-06-04T16:12:48.000Z"
+    },
+    {
+      "cliente_id": "CLI-03829",
+      "historico_aceite": 0.8,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-11-02T20:36:17.000Z"
+    },
+    {
+      "cliente_id": "CLI-03833",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03834",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03863",
+      "historico_aceite": 0.833333333333333,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-08-18T01:43:46.000Z"
+    },
+    {
+      "cliente_id": "CLI-03931",
+      "historico_aceite": 0.75,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-07-08T01:20:47.000Z"
+    },
+    {
+      "cliente_id": "CLI-03938",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03965",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-03987",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-02-20T21:30:07.000Z"
+    },
+    {
+      "cliente_id": "CLI-04101",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04109",
+      "historico_aceite": 0.25,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-04-19T04:17:12.000Z"
+    },
+    {
+      "cliente_id": "CLI-04142",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-09-02T00:54:41.000Z"
+    },
+    {
+      "cliente_id": "CLI-04158",
+      "historico_aceite": 0.333333333333333,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2025-11-30T04:53:20.000Z"
+    },
+    {
+      "cliente_id": "CLI-04168",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-06-16T04:40:50.000Z"
+    },
+    {
+      "cliente_id": "CLI-04173",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04186",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04206",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04210",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04228",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04244",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": "2026-04-12T18:59:15.000Z"
+    },
+    {
+      "cliente_id": "CLI-04248",
+      "historico_aceite": 0.714285714285714,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-01-01T18:02:14.000Z"
+    },
+    {
+      "cliente_id": "CLI-04307",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2026-11-02T02:08:38.000Z"
+    },
+    {
+      "cliente_id": "CLI-04311",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-11-05T18:16:18.000Z"
+    },
+    {
+      "cliente_id": "CLI-04369",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2024-08-25T02:11:07.000Z"
+    },
+    {
+      "cliente_id": "CLI-04377",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-05-14T11:35:51.000Z"
+    },
+    {
+      "cliente_id": "CLI-04385",
+      "historico_aceite": 0.375,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-11-09T16:07:42.000Z"
+    },
+    {
+      "cliente_id": "CLI-04430",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04438",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04474",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04478",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-07-13T06:12:07.000Z"
+    },
+    {
+      "cliente_id": "CLI-04546",
+      "historico_aceite": 0.666666666666667,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-06-09T01:17:33.000Z"
+    },
+    {
+      "cliente_id": "CLI-04584",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-01-26T05:46:33.000Z"
+    },
+    {
+      "cliente_id": "CLI-04595",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04597",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2024-03-24T03:06:00.000Z"
+    },
+    {
+      "cliente_id": "CLI-04603",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2024-06-22T03:25:59.000Z"
+    },
+    {
+      "cliente_id": "CLI-04618",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-06-04T13:31:54.000Z"
+    },
+    {
+      "cliente_id": "CLI-04630",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-05-28T03:22:57.000Z"
+    },
+    {
+      "cliente_id": "CLI-04641",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04670",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-12-05T21:29:53.000Z"
+    },
+    {
+      "cliente_id": "CLI-04682",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2025-03-29T13:42:10.000Z"
+    },
+    {
+      "cliente_id": "CLI-04685",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04692",
+      "historico_aceite": 0.5,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-02-07T00:18:34.000Z"
+    },
+    {
+      "cliente_id": "CLI-04694",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-10-01T14:49:29.000Z"
+    },
+    {
+      "cliente_id": "CLI-04697",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2024-01-04T21:10:53.000Z"
+    },
+    {
+      "cliente_id": "CLI-04703",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2025-10-03T17:21:23.000Z"
+    },
+    {
+      "cliente_id": "CLI-04709",
+      "historico_aceite": 0.75,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-07-25T16:19:34.000Z"
+    },
+    {
+      "cliente_id": "CLI-04724",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-11-30T10:59:34.000Z"
+    },
+    {
+      "cliente_id": "CLI-04725",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2024-03-19T20:10:20.000Z"
+    },
+    {
+      "cliente_id": "CLI-04744",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04760",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04805",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-01-29T06:50:27.000Z"
+    },
+    {
+      "cliente_id": "CLI-04865",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Distribuidores industriais",
+      "ultimo_desfecho_historico": "2025-01-03T22:23:02.000Z"
+    },
+    {
+      "cliente_id": "CLI-04878",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Fabricantes de engenhocas",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04880",
+      "historico_aceite": null,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": null
+    },
+    {
+      "cliente_id": "CLI-04930",
+      "historico_aceite": 0.75,
+      "key_account": false,
+      "segmento": "Transformadores plasticos",
+      "ultimo_desfecho_historico": "2026-04-18T14:23:00.000Z"
+    },
+    {
+      "cliente_id": "CLI-04935",
+      "historico_aceite": 0.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-08-26T06:24:42.000Z"
+    },
+    {
+      "cliente_id": "CLI-04947",
+      "historico_aceite": 0.4,
+      "key_account": false,
+      "segmento": "Formuladores quimicos",
+      "ultimo_desfecho_historico": "2026-01-23T02:16:13.000Z"
+    },
+    {
+      "cliente_id": "CLI-04991",
+      "historico_aceite": 1.0,
+      "key_account": false,
+      "segmento": "Fabricantes de revestimentos",
+      "ultimo_desfecho_historico": "2026-07-10T14:29:55.000Z"
+    }
+  ],
+  "contratos": {
+    "capacidade": [
+      {
+        "capacidade_efetiva_h": 6.4,
+        "capacidade_efetiva_un": 768.0,
+        "capacidade_nominal_un": 960,
+        "capacidade_normal_un": 864.0,
+        "capacidade_residual_h": 2.766666666666667,
+        "capacidade_residual_un": 332.00000000000006,
+        "carga_regular_h": 3.633333333333333,
+        "carteira_excluida": true,
+        "compromisso_acme_un": 87,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "deficit_previo": false,
+        "demanda_concorrencial_un": 349,
+        "demanda_regular_un": 436,
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "eficiencia": 0.8,
+        "hipotese_sintetica": true,
+        "horas_normais_equivalentes": 7.2,
+        "horas_por_unidade": 0.008333333333333,
+        "horas_programadas": 8,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-01",
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "produtividade_unid_h": 120,
+        "sku": "SKU-100",
+        "status_qualidade": "apto",
+        "unidade_fabril_id": "MATRIZ",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "capacidade_efetiva_h": 6.56,
+        "capacidade_efetiva_un": 1312.0,
+        "capacidade_nominal_un": 1600,
+        "capacidade_normal_un": 1440.0,
+        "capacidade_residual_h": 2.494999999999999,
+        "capacidade_residual_un": 498.99999999999983,
+        "carga_regular_h": 4.065,
+        "carteira_excluida": true,
+        "compromisso_acme_un": 162,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "deficit_previo": false,
+        "demanda_concorrencial_un": 651,
+        "demanda_regular_un": 813,
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "eficiencia": 0.82,
+        "hipotese_sintetica": true,
+        "horas_normais_equivalentes": 7.2,
+        "horas_por_unidade": 0.005,
+        "horas_programadas": 8,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-02",
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "produtividade_unid_h": 200,
+        "sku": "SKU-200",
+        "status_qualidade": "apto",
+        "unidade_fabril_id": "MATRIZ",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "capacidade_efetiva_h": 6.64,
+        "capacidade_efetiva_un": 2324.0,
+        "capacidade_nominal_un": 2800,
+        "capacidade_normal_un": 2520.0,
+        "capacidade_residual_h": 3.211428571428571,
+        "capacidade_residual_un": 1124.0,
+        "carga_regular_h": 3.428571428571428,
+        "carteira_excluida": true,
+        "compromisso_acme_un": 240,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "deficit_previo": false,
+        "demanda_concorrencial_un": 960,
+        "demanda_regular_un": 1200,
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "eficiencia": 0.83,
+        "hipotese_sintetica": true,
+        "horas_normais_equivalentes": 7.2,
+        "horas_por_unidade": 0.002857142857143,
+        "horas_programadas": 8,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-03",
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "produtividade_unid_h": 350,
+        "sku": "SKU-300",
+        "status_qualidade": "apto",
+        "unidade_fabril_id": "MATRIZ",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "capacidade_efetiva_h": 6.08,
+        "capacidade_efetiva_un": 608.0,
+        "capacidade_nominal_un": 800,
+        "capacidade_normal_un": 720.0,
+        "capacidade_residual_h": 2.44,
+        "capacidade_residual_un": 244.0,
+        "carga_regular_h": 3.64,
+        "carteira_excluida": true,
+        "compromisso_acme_un": 72,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "deficit_previo": false,
+        "demanda_concorrencial_un": 292,
+        "demanda_regular_un": 364,
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "eficiencia": 0.76,
+        "hipotese_sintetica": true,
+        "horas_normais_equivalentes": 7.2,
+        "horas_por_unidade": 0.01,
+        "horas_programadas": 8,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-04",
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "produtividade_unid_h": 100,
+        "sku": "SKU-100",
+        "status_qualidade": "apto",
+        "unidade_fabril_id": "FILIAL-01",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "capacidade_efetiva_h": 6.4,
+        "capacidade_efetiva_un": 1152.0,
+        "capacidade_nominal_un": 1440,
+        "capacidade_normal_un": 1296.0,
+        "capacidade_residual_h": 2.300000000000001,
+        "capacidade_residual_un": 414.0000000000001,
+        "carga_regular_h": 4.1,
+        "carteira_excluida": true,
+        "compromisso_acme_un": 147,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "deficit_previo": false,
+        "demanda_concorrencial_un": 591,
+        "demanda_regular_un": 738,
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "eficiencia": 0.8,
+        "hipotese_sintetica": true,
+        "horas_normais_equivalentes": 7.2,
+        "horas_por_unidade": 0.005555555555556,
+        "horas_programadas": 8,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-05",
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "produtividade_unid_h": 180,
+        "sku": "SKU-200",
+        "status_qualidade": "apto",
+        "unidade_fabril_id": "FILIAL-01",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "capacidade_efetiva_h": 6.72,
+        "capacidade_efetiva_un": 1478.3999999999999,
+        "capacidade_nominal_un": 1760,
+        "capacidade_normal_un": 1584.0,
+        "capacidade_residual_h": 2.279090909090909,
+        "capacidade_residual_un": 501.40000000000003,
+        "carga_regular_h": 4.44090909090909,
+        "carteira_excluida": true,
+        "compromisso_acme_un": 195,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "deficit_previo": false,
+        "demanda_concorrencial_un": 782,
+        "demanda_regular_un": 977,
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "eficiencia": 0.84,
+        "hipotese_sintetica": true,
+        "horas_normais_equivalentes": 7.2,
+        "horas_por_unidade": 0.004545454545455,
+        "horas_programadas": 8,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-06",
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "produtividade_unid_h": 220,
+        "sku": "SKU-200",
+        "status_qualidade": "apto",
+        "unidade_fabril_id": "FILIAL-02",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "capacidade_efetiva_h": 6.88,
+        "capacidade_efetiva_un": 2064.0,
+        "capacidade_nominal_un": 2400,
+        "capacidade_normal_un": 2160.0,
+        "capacidade_residual_h": 3.043333333333333,
+        "capacidade_residual_un": 913.0,
+        "carga_regular_h": 3.836666666666666,
+        "carteira_excluida": true,
+        "compromisso_acme_un": 230,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "deficit_previo": false,
+        "demanda_concorrencial_un": 921,
+        "demanda_regular_un": 1151,
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "eficiencia": 0.86,
+        "hipotese_sintetica": true,
+        "horas_normais_equivalentes": 7.2,
+        "horas_por_unidade": 0.003333333333333,
+        "horas_programadas": 8,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-07",
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "produtividade_unid_h": 300,
+        "sku": "SKU-300",
+        "status_qualidade": "apto",
+        "unidade_fabril_id": "FILIAL-02",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      }
+    ],
+    "custos": [
+      {
+        "cambio_base_brl_usd": 5,
+        "cambio_cenario_brl_usd": 5.2,
+        "cif_base_rateio": "capacidade_normal",
+        "cif_brl_un": 0.138888888888889,
+        "cif_fixo_brl_horizonte": 120,
+        "cif_nao_alocado_observacao_brl": 44.02777777777777,
+        "cobertura_energia": 0.90625,
+        "cpv_brl_un": 15.231031057892299,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "energia_brl_un": 0.44334216900341,
+        "energia_kwh_estimada": 1186.5922758620688,
+        "energia_kwh_integrada": 1075.34925,
+        "fracao_importada": 0.3,
+        "fracao_mod_evitavel": 0,
+        "hipotese_sintetica": true,
+        "horas_observadas": 24,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "incremental_brl_un": 12.99214216900341,
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-01",
+        "material_brl_un": 12.5488,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "mod_brl_un": 2.1,
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "quantidade_observada_un": 2275,
+        "sku": "SKU-100",
+        "status_qualidade": "apto",
+        "tarifa_brl_kwh": 0.85,
+        "unidade_fabril_id": "MATRIZ",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "cambio_base_brl_usd": 5,
+        "cambio_cenario_brl_usd": 5.2,
+        "cif_base_rateio": "capacidade_normal",
+        "cif_brl_un": 0.111111111111111,
+        "cif_fixo_brl_horizonte": 160,
+        "cif_nao_alocado_observacao_brl": 52.33333333333337,
+        "cobertura_energia": 0.875,
+        "cpv_brl_un": 21.31596484825991,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "energia_brl_un": 0.214653737148796,
+        "energia_kwh_estimada": 972.0026285714284,
+        "energia_kwh_integrada": 850.5022999999999,
+        "fracao_importada": 0.45,
+        "fracao_mod_evitavel": 0,
+        "hipotese_sintetica": true,
+        "horas_observadas": 24,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "incremental_brl_un": 19.4548537371488,
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-02",
+        "material_brl_un": 19.2402,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "mod_brl_un": 1.75,
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "quantidade_observada_un": 3849,
+        "sku": "SKU-200",
+        "status_qualidade": "apto",
+        "tarifa_brl_kwh": 0.85,
+        "unidade_fabril_id": "MATRIZ",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "cambio_base_brl_usd": 5,
+        "cambio_cenario_brl_usd": 5.2,
+        "cif_base_rateio": "capacidade_normal",
+        "cif_brl_un": 0.03968253968254,
+        "cif_fixo_brl_horizonte": 100,
+        "cif_nao_alocado_observacao_brl": 30.079365079365118,
+        "cobertura_energia": 0.875,
+        "cpv_brl_un": 8.947550064360154,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "energia_brl_un": 0.079867524677616,
+        "energia_kwh_estimada": 662.5108571428572,
+        "energia_kwh_integrada": 579.697,
+        "fracao_importada": 0.25,
+        "fracao_mod_evitavel": 0,
+        "hipotese_sintetica": true,
+        "horas_observadas": 24,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "incremental_brl_un": 7.957867524677616,
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-03",
+        "material_brl_un": 7.878,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "mod_brl_un": 0.95,
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "quantidade_observada_un": 6802,
+        "sku": "SKU-300",
+        "status_qualidade": "apto",
+        "tarifa_brl_kwh": 0.82,
+        "unidade_fabril_id": "MATRIZ",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "cambio_base_brl_usd": 5,
+        "cambio_cenario_brl_usd": 5.2,
+        "cif_base_rateio": "capacidade_normal",
+        "cif_brl_un": 0.152777777777778,
+        "cif_fixo_brl_horizonte": 110,
+        "cif_nao_alocado_observacao_brl": 55.30555555555554,
+        "cobertura_energia": 0.854166666666667,
+        "cpv_brl_un": 16.14442915301856,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "energia_brl_un": 0.611051375240783,
+        "energia_kwh_estimada": 1194.2069268292685,
+        "energia_kwh_integrada": 1020.0517500000002,
+        "fracao_importada": 0.35,
+        "fracao_mod_evitavel": 0,
+        "hipotese_sintetica": true,
+        "horas_observadas": 24,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "incremental_brl_un": 13.691651375240783,
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-04",
+        "material_brl_un": 13.0806,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "mod_brl_un": 2.3,
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "quantidade_observada_un": 1798,
+        "sku": "SKU-100",
+        "status_qualidade": "apto",
+        "tarifa_brl_kwh": 0.92,
+        "unidade_fabril_id": "FILIAL-01",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "cambio_base_brl_usd": 5,
+        "cambio_cenario_brl_usd": 5.2,
+        "cif_base_rateio": "capacidade_normal",
+        "cif_brl_un": 0.108024691358025,
+        "cif_fixo_brl_horizonte": 140,
+        "cif_nao_alocado_observacao_brl": 55.416666666666686,
+        "cobertura_energia": 0.854166666666667,
+        "cpv_brl_un": 22.067267905406805,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "energia_brl_un": 0.27124321404878,
+        "energia_kwh_estimada": 995.0498341463415,
+        "energia_kwh_integrada": 849.9384,
+        "fracao_importada": 0.5,
+        "fracao_mod_evitavel": 0,
+        "hipotese_sintetica": true,
+        "horas_observadas": 24,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "incremental_brl_un": 20.05924321404878,
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-05",
+        "material_brl_un": 19.788,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "mod_brl_un": 1.9,
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "quantidade_observada_un": 3375,
+        "sku": "SKU-200",
+        "status_qualidade": "apto",
+        "tarifa_brl_kwh": 0.92,
+        "unidade_fabril_id": "FILIAL-01",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "cambio_base_brl_usd": 5,
+        "cambio_cenario_brl_usd": 5.2,
+        "cif_base_rateio": "capacidade_normal",
+        "cif_brl_un": 0.107323232323232,
+        "cif_fixo_brl_horizonte": 170,
+        "cif_nao_alocado_observacao_brl": 42.60732323232327,
+        "cobertura_energia": 0.822916666666667,
+        "cpv_brl_un": 20.735353221516505,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "energia_brl_un": 0.182029989193274,
+        "energia_kwh_estimada": 1016.3341063291139,
+        "energia_kwh_integrada": 836.3582749999999,
+        "fracao_importada": 0.4,
+        "fracao_mod_evitavel": 0,
+        "hipotese_sintetica": true,
+        "horas_observadas": 24,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "incremental_brl_un": 18.978029989193274,
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-06",
+        "material_brl_un": 18.796,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "mod_brl_un": 1.65,
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "quantidade_observada_un": 4355,
+        "sku": "SKU-200",
+        "status_qualidade": "apto",
+        "tarifa_brl_kwh": 0.78,
+        "unidade_fabril_id": "FILIAL-02",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      },
+      {
+        "cambio_base_brl_usd": 5,
+        "cambio_cenario_brl_usd": 5.2,
+        "cif_base_rateio": "capacidade_normal",
+        "cif_brl_un": 0.053240740740741,
+        "cif_fixo_brl_horizonte": 115,
+        "cif_nao_alocado_observacao_brl": 21.881944444444457,
+        "cobertura_energia": 0.927083333333333,
+        "cpv_brl_un": 9.284202939633253,
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "disponivel_em": "2026-12-05T00:00:00Z",
+        "energia_brl_un": 0.084962198892511,
+        "energia_kwh_estimada": 661.0712629213482,
+        "energia_kwh_integrada": 612.8681499999999,
+        "fracao_importada": 0.3,
+        "fracao_mod_evitavel": 0,
+        "hipotese_sintetica": true,
+        "horas_observadas": 24,
+        "horizonte_fim": "2026-12-08T08:00:00Z",
+        "horizonte_inicio": "2026-12-07T08:00:00Z",
+        "incremental_brl_un": 8.180962198892512,
+        "instante_decisao": "2026-12-05T00:00:00Z",
+        "maquina_id": "M-07",
+        "material_brl_un": 8.096,
+        "metodo_energia": "integracao_retencao_ordem_zero_e_extrapolacao_por_cobertura",
+        "mod_brl_un": 1.05,
+        "moeda": "BRL",
+        "motivos_qualidade": [],
+        "observacao_inicio": "2026-11-30T08:00:00Z",
+        "quantidade_observada_un": 6069,
+        "sku": "SKU-300",
+        "status_qualidade": "apto",
+        "tarifa_brl_kwh": 0.78,
+        "unidade_fabril_id": "FILIAL-02",
+        "unidade_produto": "un",
+        "versao_contrato": "gold-industrial-1.0.0"
+      }
+    ]
+  },
+  "manifesto": {
+    "arquivos": [
+      {
+        "linhas": 7,
+        "objetos": [
+          {
+            "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/custos/part-00000-fc464ca5-d8f2-4571-960a-ae286cba71cc-c000.snappy.parquet",
+            "sha256": "86a292011d2a4bd55d9979f234680f34b5ddb046dff5dc89010c380bbd1d51a8"
+          },
+          {
+            "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/custos/part-00001-fc464ca5-d8f2-4571-960a-ae286cba71cc-c000.snappy.parquet",
+            "sha256": "ba4b38ae92af944ca86475b1776fa3680af08cb89d183a4e074797704a1e6786"
+          }
+        ],
+        "prefixo": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/custos/",
+        "tabela": "custos"
+      },
+      {
+        "linhas": 7,
+        "objetos": [
+          {
+            "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/capacidade/part-00000-e283f5e2-c5b2-4af6-bab2-bbf1c3661314-c000.snappy.parquet",
+            "sha256": "d759955ec8cd8644e923e87988a0d823d1672c3489745a81f3ae4451ff2be8cb"
+          },
+          {
+            "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/capacidade/part-00001-e283f5e2-c5b2-4af6-bab2-bbf1c3661314-c000.snappy.parquet",
+            "sha256": "1fe2294adac76f3fb23a9adf49d597fbc739509aead1d4e1a3587e31c453a5f9"
+          }
+        ],
+        "prefixo": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/capacidade/",
+        "tabela": "capacidade"
+      }
+    ],
+    "configuracao": {
+      "cambio_base_brl_usd": 5,
+      "cambio_cenario_brl_usd": 5.2,
+      "catalogo_disponivel_em": "2026-11-29T00:00:00Z",
+      "cobertura_minima_energia": 0.8,
+      "demanda_disponivel_em": "2026-12-04T00:00:00Z",
+      "dias_observados": 3,
+      "hipotese_sintetica": true,
+      "horizonte_fim": "2026-12-08T08:00:00Z",
+      "horizonte_inicio": "2026-12-07T08:00:00Z",
+      "inicio_observacao": "2026-11-30T08:00:00Z",
+      "instante_decisao": "2026-12-05T00:00:00Z",
+      "intervalo_minutos": 15,
+      "recursos": [
+        {
+          "cif_fixo_brl": 120,
+          "eficiencia": 0.8,
+          "fracao_cativa_regular": 0.2,
+          "fracao_importada": 0.3,
+          "fracao_mod_evitavel": 0,
+          "horas_normais_equivalentes": 7.2,
+          "horas_programadas": 8,
+          "maquina_id": "M-01",
+          "material_base_brl_un": 12.4,
+          "mod_brl_un": 2.1,
+          "ocupacao_regular": 0.55,
+          "produtividade_unid_h": 120,
+          "sku": "SKU-100",
+          "tarifa_brl_kwh": 0.85,
+          "unidade_fabril_id": "MATRIZ"
+        },
+        {
+          "cif_fixo_brl": 160,
+          "eficiencia": 0.82,
+          "fracao_cativa_regular": 0.2,
+          "fracao_importada": 0.45,
+          "fracao_mod_evitavel": 0,
+          "horas_normais_equivalentes": 7.2,
+          "horas_programadas": 8,
+          "maquina_id": "M-02",
+          "material_base_brl_un": 18.9,
+          "mod_brl_un": 1.75,
+          "ocupacao_regular": 0.6,
+          "produtividade_unid_h": 200,
+          "sku": "SKU-200",
+          "tarifa_brl_kwh": 0.85,
+          "unidade_fabril_id": "MATRIZ"
+        },
+        {
+          "cif_fixo_brl": 100,
+          "eficiencia": 0.83,
+          "fracao_cativa_regular": 0.2,
+          "fracao_importada": 0.25,
+          "fracao_mod_evitavel": 0,
+          "horas_normais_equivalentes": 7.2,
+          "horas_programadas": 8,
+          "maquina_id": "M-03",
+          "material_base_brl_un": 7.8,
+          "mod_brl_un": 0.95,
+          "ocupacao_regular": 0.5,
+          "produtividade_unid_h": 350,
+          "sku": "SKU-300",
+          "tarifa_brl_kwh": 0.82,
+          "unidade_fabril_id": "MATRIZ"
+        },
+        {
+          "cif_fixo_brl": 110,
+          "eficiencia": 0.76,
+          "fracao_cativa_regular": 0.2,
+          "fracao_importada": 0.35,
+          "fracao_mod_evitavel": 0,
+          "horas_normais_equivalentes": 7.2,
+          "horas_programadas": 8,
+          "maquina_id": "M-04",
+          "material_base_brl_un": 12.9,
+          "mod_brl_un": 2.3,
+          "ocupacao_regular": 0.58,
+          "produtividade_unid_h": 100,
+          "sku": "SKU-100",
+          "tarifa_brl_kwh": 0.92,
+          "unidade_fabril_id": "FILIAL-01"
+        },
+        {
+          "cif_fixo_brl": 140,
+          "eficiencia": 0.8,
+          "fracao_cativa_regular": 0.2,
+          "fracao_importada": 0.5,
+          "fracao_mod_evitavel": 0,
+          "horas_normais_equivalentes": 7.2,
+          "horas_programadas": 8,
+          "maquina_id": "M-05",
+          "material_base_brl_un": 19.4,
+          "mod_brl_un": 1.9,
+          "ocupacao_regular": 0.62,
+          "produtividade_unid_h": 180,
+          "sku": "SKU-200",
+          "tarifa_brl_kwh": 0.92,
+          "unidade_fabril_id": "FILIAL-01"
+        },
+        {
+          "cif_fixo_brl": 170,
+          "eficiencia": 0.84,
+          "fracao_cativa_regular": 0.2,
+          "fracao_importada": 0.4,
+          "fracao_mod_evitavel": 0,
+          "horas_normais_equivalentes": 7.2,
+          "horas_programadas": 8,
+          "maquina_id": "M-06",
+          "material_base_brl_un": 18.5,
+          "mod_brl_un": 1.65,
+          "ocupacao_regular": 0.64,
+          "produtividade_unid_h": 220,
+          "sku": "SKU-200",
+          "tarifa_brl_kwh": 0.78,
+          "unidade_fabril_id": "FILIAL-02"
+        },
+        {
+          "cif_fixo_brl": 115,
+          "eficiencia": 0.86,
+          "fracao_cativa_regular": 0.2,
+          "fracao_importada": 0.3,
+          "fracao_mod_evitavel": 0,
+          "horas_normais_equivalentes": 7.2,
+          "horas_programadas": 8,
+          "maquina_id": "M-07",
+          "material_base_brl_un": 8,
+          "mod_brl_un": 1.05,
+          "ocupacao_regular": 0.54,
+          "produtividade_unid_h": 300,
+          "sku": "SKU-300",
+          "tarifa_brl_kwh": 0.78,
+          "unidade_fabril_id": "FILIAL-02"
+        }
+      ],
+      "semente": 20261208,
+      "taxa_anomalias": 0.05,
+      "taxa_duplicatas": 0.01,
+      "taxa_lacunas": 0.01,
+      "versao": "industrial-1.0.1"
+    },
+    "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "hipotese_sintetica": true,
+    "horizonte_fim": "2026-12-08T08:00:00Z",
+    "horizonte_inicio": "2026-12-07T08:00:00Z",
+    "instante_decisao": "2026-12-05T00:00:00Z",
+    "publicado_em": "2026-12-04T20:43:51.329692+00:00",
+    "silver": {
+      "bronze": {
+        "arquivos": [
+          {
+            "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/telemetria/dados.parquet",
+            "linhas": 690,
+            "sha256": "35a3938261344c3fe0196a1dae8ad00dce6d3f3a554ed891c22251f43483b0c8"
+          },
+          {
+            "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/producao/dados.parquet",
+            "linhas": 21,
+            "sha256": "0e2043699499967bf7091d173306f01e1138f46bedf1b0f1ce982359bdc37cda"
+          },
+          {
+            "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/demanda/dados.parquet",
+            "linhas": 7,
+            "sha256": "bd6f2dbf58be368e99cd671017e42d9b3b143c895dfc5560176a6c44e8a88fbc"
+          }
+        ],
+        "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+        "hipotese_sintetica": true,
+        "prefixo": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/",
+        "semente": 20261208,
+        "versao": "industrial-1.0.1"
+      },
+      "catalogo_sha256": "71f0c6aed9cc86634c3126f0c91f7fe513ee3b701097e81547f67db65fe86d34",
+      "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+      "tabelas": {
+        "demanda": {
+          "aprovados": 7,
+          "motivos": {},
+          "objetos": [
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00000-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+              "sha256": "0844a3ae5699fcd9330e4cc58eab1c9e502e9fc0be5cff006ed68440bf4d2e13"
+            },
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00001-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+              "sha256": "ff641a02c4c3b7db46863128a30f1f01d4ce6d579f1b0f60d9accb23fe24cfca"
+            },
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/rejeitados/part-00000-704d0ece-6aa0-4b56-a5a7-2e5a1cc40dc0-c000.snappy.parquet",
+              "sha256": "042676130b26f9c8648d8d23b6b9357664a7b16eae2a9ef5eec91b2c1f5468c4"
+            }
+          ],
+          "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/rejeitados/",
+          "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/",
+          "recebidos": 7,
+          "rejeitados": 0
+        },
+        "producao": {
+          "aprovados": 21,
+          "motivos": {},
+          "objetos": [
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00000-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+              "sha256": "49f330d473aabbd3eaba4c141ac32658fcac1067da395548329a053e2acd03f9"
+            },
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00001-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+              "sha256": "0c2f75b44ecc269ce8ffed26b4211cb7ab1e33977ef932c11918b2943765457b"
+            },
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/rejeitados/part-00000-8170e95a-b993-406e-81ee-323eabece70f-c000.snappy.parquet",
+              "sha256": "e993bcaf8da7efea8b72a95b139534959b48ec00eeb16626396c7f7fead2843d"
+            }
+          ],
+          "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/rejeitados/",
+          "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/",
+          "recebidos": 21,
+          "rejeitados": 0
+        },
+        "telemetria": {
+          "aprovados": 649,
+          "motivos": {
+            "duplicata": 5,
+            "valor_invalido:consumo_kw": 7,
+            "valor_invalido:pressao_bar": 9,
+            "valor_invalido:temp_c": 9,
+            "valor_invalido:vibracao_mms": 11
+          },
+          "objetos": [
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00000-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+              "sha256": "9fc107492b9461d8e098ac214f13d2f1cf59dd324b10c979eb5bafa31f1eaf96"
+            },
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00001-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+              "sha256": "fa3d7792622df21d6c4e5d8a0c3d5e910bcbb04bc822284e38bea20df1439eaf"
+            },
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00000-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+              "sha256": "77150a24865fbd72b29a32edae490f2a5ba1fbed6bfd3fa2021f973ad2308b9d"
+            },
+            {
+              "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00001-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+              "sha256": "711d4ce1c649481588d629dc26c82c6d95f986de261efd04a46a867d0bfd3e67"
+            }
+          ],
+          "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/",
+          "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/",
+          "recebidos": 690,
+          "rejeitados": 41
+        }
+      }
+    },
+    "versao_contrato": "gold-industrial-1.0.0"
+  },
+  "manifesto_chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+  "manifesto_sha256": "e4d9b9d2e83f0ec5da6eaf19c5d23ded067de9d6235bb9c40f7e57d5cbdb47a8",
+  "metadados_modelo_sha256": "fb5fc49644ea66e97d2cb1c62a9ff8b4975717db8c135779adfc643698e343bb",
+  "modelo_commit": "43f1ec7f86c3fc89f55ee0ff16def4df64e80132",
+  "modelo_disponivel_em": "2026-12-04T13:42:44-03:00",
+  "modelo_id": "aceite-1.0.0-3e8331132154",
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "origens_comerciais": [
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/instancia=0000/cotacoes.parquet",
+      "sha256": "8f612cece5f8c149c3871e9689bb685f5724ccd270ce9196186b953809c1d877"
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/clientes.parquet",
+      "sha256": "2c7761e4f67ac9f573c555306446022915b4b229ecf0e503dbc7233d27733f4b"
+    }
+  ],
+  "referencia_disponivel_em": "2026-11-30T20:14:05+00:00",
+  "referencias": {
+    "SKU-100": 23.845,
+    "SKU-200": 32.394999999999996,
+    "SKU-300": 15.295
+  },
+  "validacao_gold": {
+    "cobertura_minima_observada": 0.8229166666666666,
+    "contratos_validos": true,
+    "custos_publicados": 7,
+    "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "recursos_publicados": 7,
+    "tabelas_silver": {
+      "demanda": {
+        "aprovados": 7,
+        "motivos": {},
+        "objetos": [
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00000-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+            "sha256": "0844a3ae5699fcd9330e4cc58eab1c9e502e9fc0be5cff006ed68440bf4d2e13"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00001-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+            "sha256": "ff641a02c4c3b7db46863128a30f1f01d4ce6d579f1b0f60d9accb23fe24cfca"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/rejeitados/part-00000-704d0ece-6aa0-4b56-a5a7-2e5a1cc40dc0-c000.snappy.parquet",
+            "sha256": "042676130b26f9c8648d8d23b6b9357664a7b16eae2a9ef5eec91b2c1f5468c4"
+          }
+        ],
+        "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/rejeitados/",
+        "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/",
+        "recebidos": 7,
+        "rejeitados": 0
+      },
+      "producao": {
+        "aprovados": 21,
+        "motivos": {},
+        "objetos": [
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00000-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+            "sha256": "49f330d473aabbd3eaba4c141ac32658fcac1067da395548329a053e2acd03f9"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00001-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+            "sha256": "0c2f75b44ecc269ce8ffed26b4211cb7ab1e33977ef932c11918b2943765457b"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/rejeitados/part-00000-8170e95a-b993-406e-81ee-323eabece70f-c000.snappy.parquet",
+            "sha256": "e993bcaf8da7efea8b72a95b139534959b48ec00eeb16626396c7f7fead2843d"
+          }
+        ],
+        "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/rejeitados/",
+        "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/",
+        "recebidos": 21,
+        "rejeitados": 0
+      },
+      "telemetria": {
+        "aprovados": 649,
+        "motivos": {
+          "duplicata": 5,
+          "valor_invalido:consumo_kw": 7,
+          "valor_invalido:pressao_bar": 9,
+          "valor_invalido:temp_c": 9,
+          "valor_invalido:vibracao_mms": 11
+        },
+        "objetos": [
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00000-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+            "sha256": "9fc107492b9461d8e098ac214f13d2f1cf59dd324b10c979eb5bafa31f1eaf96"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00001-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+            "sha256": "fa3d7792622df21d6c4e5d8a0c3d5e910bcbb04bc822284e38bea20df1439eaf"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00000-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+            "sha256": "77150a24865fbd72b29a32edae490f2a5ba1fbed6bfd3fa2021f973ad2308b9d"
+          },
+          {
+            "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00001-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+            "sha256": "711d4ce1c649481588d629dc26c82c6d95f986de261efd04a46a867d0bfd3e67"
+          }
+        ],
+        "prefixo_rejeitados": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/",
+        "prefixo_validos": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/",
+        "recebidos": 690,
+        "rejeitados": 41
+      }
+    }
+  },
+  "versao": "entradas-os-1.0.0"
+}
