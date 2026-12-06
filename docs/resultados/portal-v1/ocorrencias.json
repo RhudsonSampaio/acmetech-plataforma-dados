@@ -1,0 +1,16 @@
+{
+  "ocorrencias": [
+    {
+      "descricao": "Proxy novo não preservava HTTP 202; corrigido com teste automatizado.",
+      "resolvida": true
+    },
+    {
+      "descricao": "Representação científica em LaTeX corrigida e testada para expoentes negativos.",
+      "resolvida": true
+    },
+    {
+      "descricao": "Execução do validador por exec terminou com código 137 após gravar resultados. Serviço continuou ativo, sem reinício e com contadores OOM zerados. Causa não confirmada.",
+      "ajuste_validado": "make validar-portal usa run --rm --no-deps da imagem existente e terminou com código 0."
+    }
+  ]
+}

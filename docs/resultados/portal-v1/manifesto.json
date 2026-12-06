@@ -1,0 +1,36 @@
+{
+  "commit_codigo": "90f7cde749c7529554e0d6b0befaeaf0a1a84636",
+  "fontes_sha256": {
+    "otimizacao/algoritmos.py": "5ed7510d999b90de109896af53f16989f1e0864bd6f2d1cdd023d55d7d2e5789",
+    "otimizacao/auditoria.py": "97d023834fb4ac1762fdb2e66dd516b6cb3776135e05b15ec2667af3e2c7b352",
+    "otimizacao/comercial_portal.py": "8485cb07486376b8d2be817a9bfab0a137e20dcc979ffa66f613ca6eb4710bf1",
+    "otimizacao/rotas_portal.py": "e48ab21b5ac79a8e201ca65b88a331173a1134f9dc063772b227ebeb72e993e2",
+    "otimizacao/servico.py": "1aebdecd2bb0644a75bf08ebf0aae113e24b5f41e542075a814d5fa254a08d98",
+    "otimizacao/validar_portal.py": "c6786d880185576beaf4bb056b933e70b3b7b47572ac4c896329fd855f69295b",
+    "industrial/portal.py": "cf8e97e73657afe3dc9361dc33fbe68455d455fd9008035184910e8ae209dbff",
+    "industrial/portal.html": "956b7680b4d2ba46e240abf571e58312497904a612ca40add0c6a52eff3a8cc3",
+    "industrial/static/portal.js": "947a288135303d582ef4162b9ac84fc914f781bacae8039841340d42922db68e",
+    "industrial/static/portal.css": "3a583b215eeacdfd30ca8ebf01fd01bb687b356210525b0cd698aa4fce50b775",
+    "industrial/static/mathjax-config.js": "907a4d611d8e859cdc9fbd99e8902d297613b00b331895192d8db70d0f5dbe0b",
+    "scripts/inspecionar_portal.cjs": "164d3e030b00ea6b562b91ecf3a62bd544ed7b28d53fe5189095dad3ac0cdcc2",
+    "Makefile": "db93acda0118954570812b11125929160d46689354e4206694bbb7842cfe199e"
+  },
+  "navegador": {
+    "chrome": "158.0.8127.88",
+    "node": "20.19.2",
+    "ws": "8.18.1",
+    "rede_externa_bloqueada": true,
+    "viewport_movel": {
+      "largura": 390,
+      "altura": 844
+    },
+    "tela_cheia_validada": true,
+    "filtro_pioras_aceitas_validado": true
+  },
+  "evidencias_anteriores_preservadas": true,
+  "contagens_testes": {
+    "os_portal": 51,
+    "sd_fundacao": 53,
+    "id_fundacao": 23
+  }
+}

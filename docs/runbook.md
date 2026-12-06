@@ -136,3 +136,16 @@ O portal de `http://localhost:8083` permite escolher cenário, método e semente
 O snapshot científico fica em `docs/resultados/os-v1/`, com hash, corte de 05/12 às 00:00 UTC e horizonte de 07/12 às 08:00 UTC a 08/12 às 08:00 UTC. O uso é retrospectivo. Não misturar esse snapshot com outra Gold do ponteiro corrente. `make congelar-os` consulta fontes publicadas e escreve em `artefatos/otimizacao/v1/`; outro cenário temporal exige novo congelamento válido.
 
 `make experimentar-os` preserva os resultados versionados e grava a reprodução em `artefatos/otimizacao/experimentos/`, com 30 repetições por cenário. `REPETICOES_OS=2` reduz somente a execução de verificação. Consulte `make logs SERVICO_LOG=otimizacao` para falhas; `make parar` preserva os volumes. Fórmulas, entradas e limitações estão na [entrega de OS](entregas/otimizacao-de-sistemas.md).
+
+
+## Portal comercial, laboratório e auditoria
+
+Depois de publicar os dados comerciais e a Gold pelos procedimentos anteriores, execute `make subir-os`. Acesse `http://localhost:8083`: Indústria preserva os indicadores; Precificação permite pesquisar clientes, simular preços e editar a carteira; Laboratório apresenta os resultados científicos existentes e novas execuções identificadas à parte.
+
+Na Precificação, selecione cliente, SKU, fábrica elegível, recurso, quantidade e preço. A base econômica e a curva vêm de OS; a probabilidade é conferida no serviço de SD. Adicione as cotações e use Otimizar carteira para considerar a competição pelo mesmo recurso. A referência individual pode ser inviável em conjunto.
+
+Abra Auditoria matemática para uma cotação ou marque até duas cotações do mesmo recurso na carteira. Também há duas instâncias prontas: a já validada em grade e uma com restrição produtiva ativa. Execute gradiente ou Annealing. Os controles pausam e navegam pela apresentação; a computação no backend segue até concluir. Consulte o histórico para reproduzir a execução e exporte JSON ou CSV. A opção de tela cheia amplia o quadro.
+
+`make validar-portal` verifica HTTP, sete recursos, carteira, eventos, referências e dependências locais. A evidência fica em `artefatos/otimizacao/validacao-portal.json`. Os históricos completos ficam em `artefatos/otimizacao/auditorias/<id>/`, preservados pela parada normal. O serviço admite uma auditoria computacional por vez; outra solicitação recebe 429. Um reinício durante o cálculo deixa o histórico parcial identificado como interrompido, sem retomada automática.
+
+Os benchmarks e experimentos anteriores não são atualizados por esses comandos. Tempos instrumentados, valores arredondados na tela e malha visual não substituem os resultados científicos. Contratos e detalhes estão em [portal-e-auditoria](entregas/portal-e-auditoria.md).

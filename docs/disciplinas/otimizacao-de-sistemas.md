@@ -30,10 +30,13 @@ A formulação não linear utiliza gradiente analítico com penalidades quadrát
 - [Algoritmos](../../otimizacao/algoritmos.py): gradiente, SA, individual, markup, reparo explícito e referências numéricas.
 - [Experimentos](../../otimizacao/experimentos.py): 30 carteiras por cenário, estratégias pareadas, simulação de sobrecarga e resultados completos.
 - [Serviço](../../otimizacao/servico.py): container local com conferência final das probabilidades no serviço de inferência.
-- [Portal](../../industrial/portal.html): preços, custos, margens, contribuição, estratégias, risco simulado e capacidade por fábrica/máquina.
+- [Portal](../../industrial/portal.html): seleção comercial, simulação manual, carteira editável, recomendação individual/conjunta e laboratório de resultados.
+- [Auditoria](../../otimizacao/auditoria.py): eventos reais dos métodos, substituições numéricas, reprodução local, região viável bidimensional e exportação, sem mudança dos resultados ou benchmarks.
 - [Entradas e resultados congelados](../resultados/os-v1/): Gold efetivamente publicada, contexto comercial anterior ao corte, sementes, modelo e hashes.
 
 ACME Corporation permanece cliente cativo intragrupo, com fornecimento exclusivo e necessidades regulares separadas da carteira. Novas cotações mantêm aceite probabilístico v1. Sua participação de 20% no faturamento é hipótese histórica, não restrição imposta às novas carteiras.
+
+A [evolução do portal](../entregas/portal-e-auditoria.md) registra contratos, testes e limitações da interface e da instrumentação opcional. `make validar-portal` confere os sete recursos e as duas auditorias em serviços reais.
 
 Os comandos `make subir-os`, `make testar-os`, `make integrar-os`, `make demo-os` e `make experimentar-os` centralizam a operação. A [entrega técnica](../entregas/otimizacao-de-sistemas.md), o [ADR-005](../adr/005-otimizacao-comercial-com-penalidades.md) e o [substrato do artigo](../artigo-os/substrato.md) registram fórmulas, evidências e limitações. O artigo definitivo será revisado pelo autor.
 

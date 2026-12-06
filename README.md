@@ -48,7 +48,11 @@ A [Entrega 2 de ID](docs/entregas/entrega-2.md) publica CPV, custo incremental e
 
 A etapa de OS já recomenda preços no mesmo portal de `http://localhost:8083`. A carteira mantém cliente, quantidade, SKU, fábrica e máquina fixos; CPV define o piso comercial e custo incremental entra na contribuição esperada. O serviço combina a Gold congelada e a regressão logística v1, confere a probabilidade na inferência HTTP e informa capacidade e inviabilidade. Nenhuma venda é executada.
 
-Use `make subir-os`, `make testar-os`, `make integrar-os`, `make demo-os` e `make experimentar-os`. Os experimentos comparam markup, otimização individual e conjunta em 30 carteiras por cenário. Capacidade em expectativa não garante atendimento: a frequência simulada de sobrecarga acompanha os resultados. O artigo e a revisão final permanecem pendentes. [Reprodução, decisões e evidências](docs/entregas/otimizacao-de-sistemas.md). [Substrato técnico para o artigo](docs/artigo-os/substrato.md).
+O portal agora separa Indústria, Precificação e Laboratório de Otimização. Na precificação, pesquise os clientes existentes, selecione produto, fábrica, recurso e quantidade, simule preços e monte uma carteira. A recomendação individual ou conjunta continua usando os serviços de OS e SD; custos, limites e cálculos ficam no backend. O laboratório consulta os experimentos já registrados e identifica novas execuções separadamente.
+
+O botão de auditoria abre o desenvolvimento matemático com eventos reais de gradiente ou Annealing, controles de reprodução, referências numéricas e exportação JSON/CSV. MathJax e Rough.js estão versionados e são servidos localmente. A auditoria admite uma ou duas cotações no mesmo recurso; os históricos ficam fora do Git, em `artefatos/otimizacao/auditorias`. [Funcionamento, contratos e evidências](docs/entregas/portal-e-auditoria.md).
+
+Use `make subir-os`, `make testar-os`, `make validar-portal`, `make integrar-os`, `make demo-os` e `make experimentar-os`. Os experimentos comparam markup, otimização individual e conjunta em 30 carteiras por cenário. Capacidade em expectativa não garante atendimento: a frequência simulada de sobrecarga acompanha os resultados. O artigo e a revisão final permanecem pendentes. [Reprodução, decisões e evidências](docs/entregas/otimizacao-de-sistemas.md). [Substrato técnico para o artigo](docs/artigo-os/substrato.md).
 
 ## Implantação e Portabilidade
 

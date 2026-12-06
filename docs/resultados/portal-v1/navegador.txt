@@ -1,0 +1,59 @@
+node scripts/inspecionar_portal.cjs
+Catálogo: {
+  produtos: 3,
+  clientes: 'Base sintética: 5.000 clientes · corte 2026-12-05T00:00:00Z · horizonte 2026-12-07T08:00:00Z a 2026-12-08T08:00:00Z.',
+  probabilidade: 'Aceite\n' +
+    '63,36%\n' +
+    'Margem sobre receita\n' +
+    '36,11%\n' +
+    'Receita esperada\n' +
+    '1.510,43 BRL\n' +
+    'Contribuição esperada\n' +
+    '687,29 BRL'
+}
+Carteira: {
+  cotacoes: 2,
+  estado: 'Recomendação conjunta viável. A referência individual pode violar a capacidade compartilhada.'
+}
+Gradiente: Preços finais (BRL)
+26,765114 / 25,097478
+Contribuição inicial (após reparo)
+4.357,44 BRL
+Contribuição final
+4.371,21 BRL
+Melhoria sobre início viável
+13,77 BRL
+Iterações / tentativas
+516
+Violação final
+0,00008974 h
+Recursos ativos
+M-01
+Critério atingido
+estacionariedade_caixa
+Melhor viável
+4.371,21 BRL
+Annealing: Preços finais (BRL)
+26,764115 / 25,099383
+Contribuição inicial (após reparo)
+4.357,44 BRL
+Contribuição final
+4.371,19 BRL
+Melhoria sobre início viável
+13,76 BRL
+Iterações / tentativas
+7290
+Violação final
+0,00004630 h
+Recursos ativos
+M-01
+Critério atingido
+temperatura_minima
+Melhor viável
+4.371,19 BRL
+Replay: Evento 1/7582 · formulacao · etapa 1/9 · desenvolvimento 1/3
+Móvel precificacao { largura: 390, conteudo: 390 }
+Móvel laboratorio { largura: 390, conteudo: 390 }
+Móvel auditoria { largura: 390, conteudo: 390 }
+Rede externa: []
+Erros: []

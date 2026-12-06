@@ -215,6 +215,9 @@ Implementação e experimentos técnicos validados em cenário sintético. [Repr
 - [x] Comparar markup, individual e conjunta; manter referência comercial viável e identificar violações originais.
 - [x] Executar 30 carteiras pareadas em cada cenário, SLSQP, grade pequena e simulação de aceites com números aleatórios comuns.
 - [x] Produzir tabelas CSV/LaTeX, quatro figuras PDF/SVG e substrato técnico para o artigo.
+- [x] Separar Indústria, Precificação e Laboratório; pesquisar clientes, simular preços e editar carteiras com atendimento fixo.
+- [x] Validar instrumentação opcional, equivalência numérica, reprodução e exportação da auditoria para uma ou duas cotações no mesmo recurso.
+- [x] Inspecionar as três áreas no navegador, em temas claro/escuro e tela móvel, com dependências servidas localmente. [Evidências do portal](entregas/portal-e-auditoria.md).
 - [ ] Redigir e revisar o artigo definitivo, confirmar template, parecer da proposta e condições de submissão.
 - [ ] Publicar a tag definitiva de OS somente após revisão autoral do artigo e dos requisitos.
 
