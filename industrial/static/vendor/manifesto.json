@@ -1,0 +1,20 @@
+{
+  "dependencias": [
+    {
+      "nome": "MathJax",
+      "versao": "3.2.2",
+      "arquivo": "mathjax-3.2.2.js",
+      "origem": "https://registry.npmjs.org/mathjax/-/mathjax-3.2.2.tgz",
+      "licenca": "Apache-2.0",
+      "sha256": "a4354ff94fd868aea0cc6eaaa79a57fda0588646fc46ee3700a349ee0a11cbe6"
+    },
+    {
+      "nome": "Rough.js",
+      "versao": "4.6.6",
+      "arquivo": "rough-4.6.6.js",
+      "origem": "https://registry.npmjs.org/roughjs/-/roughjs-4.6.6.tgz",
+      "licenca": "MIT",
+      "sha256": "6853af8619532f3939b156cd16824d2e14f31e71d3df306ad5558eeafacab194"
+    }
+  ]
+}

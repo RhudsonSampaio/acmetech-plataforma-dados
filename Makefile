@@ -33,6 +33,8 @@ help:
 	  '  make testar-os          Executa testes de modelagem, métodos e serviço' \
 	  '  make integrar-os        Confere Gold, inferência e portal reais' \
 	  '  make demo-os            Demonstra a recomendação no portal' \
+	  '  make validar-portal     Valida cotação, carteira e auditorias reais' \
+	  '  make inspecionar-portal Inspeciona o portal em Chrome (Node e ws)' \
 	  '  make diagramas          Regenera os três SVGs usando D2 e TALA' \
 	  '' \
 	  'Comercial: PYTHON_COMERCIAL, PERFIL_COMERCIAL, DADOS_COMERCIAIS, MODELO_COMERCIAL.' \
@@ -145,3 +147,11 @@ integrar-os:
 
 demo-os:
 	$(COMPOSE_SD) --profile os exec -T otimizacao python -m otimizacao.validar_integracao --demonstrar
+
+.PHONY: validar-portal
+validar-portal:
+	$(COMPOSE_SD) --profile os run --rm --no-deps otimizacao python -m otimizacao.validar_portal
+
+.PHONY: inspecionar-portal
+inspecionar-portal:
+	node scripts/inspecionar_portal.cjs

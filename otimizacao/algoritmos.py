@@ -4,22 +4,40 @@ import numpy as np
 from scipy.optimize import minimize
 
 
-def reparar_para_teto(problema, precos):
+def reparar_para_teto(problema, precos, observar=None):
     p = np.clip(precos, problema.inferior, problema.superior)
     if problema.avaliar(p)["viavel"]:
+        if observar:
+            observar("reparo_dispensado", precos=p.tolist())
         return p
     if problema.diagnosticar():
         return None
     esquerda, direita = 0.0, 1.0
     # A carga decresce em cada preço. O segmento até o teto fornece um reparo viável.
-    for _ in range(45):
+    for etapa in range(45):
         meio = (esquerda + direita) / 2
         candidato = p + meio * (problema.superior - p)
-        if np.all(problema.A @ problema.probabilidades(candidato) <= problema.B):
+        viavel = np.all(problema.A @ problema.probabilidades(candidato) <= problema.B)
+        if observar:
+            observar(
+                "reparo",
+                etapa=etapa,
+                esquerda=esquerda,
+                direita=direita,
+                fracao=meio,
+                precos=candidato.tolist(),
+                viavel=bool(viavel),
+            )
+        if viavel:
             direita = meio
         else:
             esquerda = meio
-    return p + direita * (problema.superior - p)
+    reparado = p + direita * (problema.superior - p)
+    if observar:
+        observar(
+            "reparo_concluido", fracao=direita, precos=reparado.tolist(), iteracoes=45
+        )
+    return reparado
 
 
 def referencia_markup(problema):
@@ -41,7 +59,7 @@ def resultado(problema, metodo, precos, inicio, historico=None, **detalhes):
     }
 
 
-def gradiente_penalidades(problema, inicial=None):
+def gradiente_penalidades(problema, inicial=None, observar=None):
     inicio = perf_counter()
     diagnostico = problema.diagnosticar()
     if diagnostico:
@@ -56,7 +74,7 @@ def gradiente_penalidades(problema, inicial=None):
         }
     parametros = problema.config["gradiente"]
     inicial = reparar_para_teto(
-        problema, referencia_markup(problema) if inicial is None else inicial
+        problema, referencia_markup(problema) if inicial is None else inicial, observar
     )
     u = np.clip(problema.normalizar(inicial), 0, 1)
     melhor = inicial.copy()
@@ -65,6 +83,8 @@ def gradiente_penalidades(problema, inicial=None):
     iteracao = 0
     status = "limite_iteracoes"
     for rho in parametros["penalidades"]:
+        if observar:
+            observar("penalidade", rho=rho, u=u.tolist(), iteracao=iteracao)
         for _ in range(parametros["iteracoes_por_penalidade"]):
             valor, grad = problema.penalizada(u, rho)
             norma = float(np.max(np.abs(u - np.clip(u - grad, 0, 1))))
@@ -83,22 +103,63 @@ def gradiente_penalidades(problema, inicial=None):
                     "melhor_viavel_brl": melhor_F,
                 }
             )
+            if observar:
+                observar(
+                    "gradiente",
+                    iteracao=iteracao,
+                    rho=rho,
+                    u=u.tolist(),
+                    valor=valor,
+                    gradiente=grad.tolist(),
+                    norma=norma,
+                    melhor_precos=melhor.tolist(),
+                    melhor_F=melhor_F,
+                )
             if norma <= parametros["tolerancia"]:
                 status = "estacionariedade_caixa"
+                if observar:
+                    observar(
+                        "parada_etapa", iteracao=iteracao, criterio=status, norma=norma
+                    )
                 break
             passo = parametros["passo_inicial"]
             for _ in range(50):
                 novo = np.clip(u - passo * grad, 0, 1)
                 valor_novo, _ = problema.penalizada(novo, rho)
-                if valor_novo <= valor + parametros["armijo"] * np.dot(grad, novo - u):
+                limite = valor + parametros["armijo"] * np.dot(grad, novo - u)
+                if observar:
+                    observar(
+                        "armijo",
+                        iteracao=iteracao,
+                        rho=rho,
+                        passo=passo,
+                        u=u.tolist(),
+                        novo=novo.tolist(),
+                        valor=valor,
+                        valor_novo=valor_novo,
+                        limite=float(limite),
+                        aceito=bool(valor_novo <= limite),
+                    )
+                if valor_novo <= limite:
                     break
                 passo *= parametros["reducao_passo"]
             else:
                 status = "busca_linear_sem_passo"
+                if observar:
+                    observar("parada_etapa", iteracao=iteracao, criterio=status)
                 break
+            if observar:
+                observar(
+                    "atualizacao",
+                    iteracao=iteracao,
+                    u=u.tolist(),
+                    novo=novo.tolist(),
+                    passo=passo,
+                    rho=rho,
+                )
             u = novo
             iteracao += 1
-        candidato = reparar_para_teto(problema, problema.precos(u))
+        candidato = reparar_para_teto(problema, problema.precos(u), observar)
         f = problema.avaliar(candidato)["contribuicao_esperada_brl"]
         if f > melhor_F:
             melhor, melhor_F = candidato, f
@@ -124,7 +185,7 @@ def gradiente_penalidades(problema, inicial=None):
     )
 
 
-def simulated_annealing(problema, semente, inicial=None):
+def simulated_annealing(problema, semente, inicial=None, observar=None):
     inicio = perf_counter()
     if problema.diagnosticar():
         return {
@@ -139,7 +200,7 @@ def simulated_annealing(problema, semente, inicial=None):
     cfg = problema.config["annealing"]
     rng = np.random.default_rng(semente)
     inicial = reparar_para_teto(
-        problema, referencia_markup(problema) if inicial is None else inicial
+        problema, referencia_markup(problema) if inicial is None else inicial, observar
     )
     u = np.clip(problema.normalizar(inicial), 0, 1)
     valor, _ = problema.penalizada(u, cfg["penalidade"])
@@ -159,7 +220,30 @@ def simulated_annealing(problema, semente, inicial=None):
             novo_J, _ = problema.penalizada(vizinho, cfg["penalidade"])
             delta = novo_J - valor
             tentativas += 1
-            if delta <= 0 or rng.random() < np.exp(-delta / temperatura):
+            sorteio = None
+            prob_aceitacao = 1.0 if delta <= 0 else float(np.exp(-delta / temperatura))
+            if delta > 0:
+                sorteio = float(rng.random())
+            aceitar = delta <= 0 or sorteio < prob_aceitacao
+            if observar:
+                observar(
+                    "vizinho",
+                    iteracao=tentativas,
+                    u=u.tolist(),
+                    vizinho=vizinho.tolist(),
+                    coordenada=int(i),
+                    temperatura=temperatura,
+                    valor=valor,
+                    valor_novo=novo_J,
+                    delta=delta,
+                    prob_aceitacao=prob_aceitacao,
+                    sorteio=sorteio,
+                    aceito=bool(aceitar),
+                    melhor_precos=melhor.tolist(),
+                    melhor_F=melhor_F,
+                    rho=cfg["penalidade"],
+                )
+            if aceitar:
                 u, valor = vizinho, novo_J
                 aceitos += 1
                 if valor < melhor_J:
@@ -180,7 +264,18 @@ def simulated_annealing(problema, semente, inicial=None):
             }
         )
         temperatura *= cfg["resfriamento"]
-    candidato = reparar_para_teto(problema, problema.precos(melhor_penalizado))
+        if observar:
+            observar(
+                "resfriamento",
+                iteracao=tentativas,
+                temperatura=temperatura,
+                u=u.tolist(),
+                melhor_precos=melhor.tolist(),
+                melhor_F=melhor_F,
+            )
+    candidato = reparar_para_teto(
+        problema, problema.precos(melhor_penalizado), observar
+    )
     if problema.avaliar(candidato)["contribuicao_esperada_brl"] > melhor_F:
         melhor = candidato
     return resultado(

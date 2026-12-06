@@ -11,6 +11,7 @@ from otimizacao.carteiras import gerar_carteira
 from otimizacao.integracao import configuracao, conferir_inferencia, ler_snapshot
 from otimizacao.modelagem import Carteira, Problema
 from otimizacao.preditor import Preditor
+from otimizacao.rotas_portal import registrar
 
 
 class Solicitacao(BaseModel):
@@ -21,7 +22,9 @@ class Solicitacao(BaseModel):
     carteira: Carteira | None = None
 
 
-def criar_app(preditor=None, snapshot=None, conferir=None):
+def criar_app(
+    preditor=None, snapshot=None, conferir=None, clientes=None, auditorias=None
+):
     @asynccontextmanager
     async def lifespan(app):
         app.state.preditor = preditor or Preditor()
@@ -160,6 +163,17 @@ def criar_app(preditor=None, snapshot=None, conferir=None):
             "venda_executada": False,
         }
 
+    registrar(
+        app,
+        lambda: snapshot
+        or ler_snapshot(os.getenv("PASTA_ENTRADAS_OS", "docs/resultados/os-v1")),
+        conferir or conferir_inferencia,
+        recomendar,
+        Solicitacao,
+        clientes=clientes,
+        auditorias=auditorias,
+        pasta=os.getenv("PASTA_ENTRADAS_OS", "docs/resultados/os-v1"),
+    )
     return app
 
 

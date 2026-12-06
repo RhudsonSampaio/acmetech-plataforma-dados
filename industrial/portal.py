@@ -5,11 +5,16 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
+from fastapi import Request as RequisicaoHTTP
 
 from industrial.armazenamento import Lakehouse
 
 app = FastAPI(title="Portal AcmeTech", docs_url=None, redoc_url=None)
+app.mount(
+    "/static", StaticFiles(directory=Path(__file__).with_name("static")), name="static"
+)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -87,3 +92,44 @@ def interfaces():
             ("Airflow", "PORTA_AIRFLOW", "8084", "/"),
         ]
     ]
+
+
+@app.api_route("/api/os/{caminho:path}", methods=["GET", "POST"])
+async def operacao_os(caminho: str, requisicao: RequisicaoHTTP):
+    import asyncio
+
+    corpo = await requisicao.body()
+    url = os.getenv("URL_OTIMIZACAO", "http://otimizacao:8000")
+    consulta = requisicao.url.query
+    alvo = url + "/v1/" + caminho + ("?" + consulta if consulta else "")
+
+    def encaminhar():
+        pedido = Request(
+            alvo,
+            data=corpo if requisicao.method == "POST" else None,
+            headers={"Content-Type": "application/json"},
+            method=requisicao.method,
+        )
+        try:
+            with urlopen(pedido, timeout=120) as resposta:
+                cabecalhos = (
+                    {"Content-Disposition": resposta.headers["Content-Disposition"]}
+                    if resposta.headers.get("Content-Disposition")
+                    else {}
+                )
+                return Response(
+                    resposta.read(),
+                    status_code=resposta.status,
+                    media_type=resposta.headers.get_content_type(),
+                    headers=cabecalhos,
+                )
+        except HTTPError as erro:
+            return Response(
+                erro.read(), status_code=erro.code, media_type="application/json"
+            )
+        except (URLError, TimeoutError) as erro:
+            raise HTTPException(
+                503, "Serviço de otimização indisponível. Execute make subir-os."
+            ) from erro
+
+    return await asyncio.to_thread(encaminhar)
