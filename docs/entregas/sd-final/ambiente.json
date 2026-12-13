@@ -1,0 +1,513 @@
+{
+  "executado_em": "2026-12-13T19:46:48.823109+00:00",
+  "cluster": "acmetech-sd",
+  "namespace": "acmetech-sd",
+  "versoes": {
+    "cluster": "acmetech-sd",
+    "namespace": "acmetech-sd",
+    "kind": {
+      "versao": "0.30.0",
+      "url": "https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64",
+      "sha256": "517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889"
+    },
+    "kubectl": {
+      "versao": "1.34.0",
+      "url": "https://dl.k8s.io/release/v1.34.0/bin/linux/amd64/kubectl",
+      "sha256": "cfda68cba5848bc3b6c6135ae2f20ba2c78de20059f68789c090166d6abc3e2c"
+    },
+    "no": "kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a",
+    "calico": "3.31.0",
+    "metrics_server": "0.8.0",
+    "prometheus": "3.5.0",
+    "grafana": "12.2.0"
+  },
+  "nos": [
+    {
+      "nome": "acmetech-sd-control-plane",
+      "kubelet": "v1.34.0",
+      "pronto": "True"
+    },
+    {
+      "nome": "acmetech-sd-worker",
+      "kubelet": "v1.34.0",
+      "pronto": "True"
+    },
+    {
+      "nome": "acmetech-sd-worker2",
+      "kubelet": "v1.34.0",
+      "pronto": "True"
+    }
+  ],
+  "containers": [
+    {
+      "nome": "acmetech-sd-control-plane",
+      "nano_cpus": 2000000000,
+      "memoria_bytes": 1610612736,
+      "imagem": "kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a"
+    },
+    {
+      "nome": "acmetech-sd-worker",
+      "nano_cpus": 2000000000,
+      "memoria_bytes": 3221225472,
+      "imagem": "kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a"
+    },
+    {
+      "nome": "acmetech-sd-worker2",
+      "nano_cpus": 2000000000,
+      "memoria_bytes": 3221225472,
+      "imagem": "kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a"
+    }
+  ],
+  "volumes": [
+    {
+      "nome": "grafana",
+      "uid": "fd5f3803-d6ad-494c-bdad-506ecda8b9d3",
+      "volume": "acmetech-sd-grafana",
+      "capacidade": {
+        "storage": "1Gi"
+      },
+      "estado": "Bound"
+    },
+    {
+      "nome": "kafka",
+      "uid": "3280bfec-14c3-49f2-8ed8-aa299f404723",
+      "volume": "acmetech-sd-kafka",
+      "capacidade": {
+        "storage": "2Gi"
+      },
+      "estado": "Bound"
+    },
+    {
+      "nome": "mongodb",
+      "uid": "c29851b8-1f97-4cbc-abe9-914bbaac611d",
+      "volume": "acmetech-sd-mongodb",
+      "capacidade": {
+        "storage": "2Gi"
+      },
+      "estado": "Bound"
+    },
+    {
+      "nome": "prometheus",
+      "uid": "d9b284ab-18f3-485e-bf41-4e8d613798fc",
+      "volume": "acmetech-sd-prometheus",
+      "capacidade": {
+        "storage": "1Gi"
+      },
+      "estado": "Bound"
+    }
+  ],
+  "pods": [
+    {
+      "nome": "consumidor-58bc8989f5-cn5rn",
+      "no": "acmetech-sd-worker",
+      "imagens": [
+        "acmetech-sd-consumidor:1.1.0"
+      ],
+      "seguranca": {
+        "fsGroup": 10001,
+        "runAsGroup": 10001,
+        "runAsNonRoot": true,
+        "runAsUser": 10001,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "384Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "consumidor",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:64f48b5f86d3e8e7afd26531c392a3d3ff410bf02442f8952c646db8ef23ce7a"
+        }
+      ]
+    },
+    {
+      "nome": "consumidor-58bc8989f5-wwl9l",
+      "no": "acmetech-sd-worker2",
+      "imagens": [
+        "acmetech-sd-consumidor:1.1.0"
+      ],
+      "seguranca": {
+        "fsGroup": 10001,
+        "runAsGroup": 10001,
+        "runAsNonRoot": true,
+        "runAsUser": 10001,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "384Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "consumidor",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:64f48b5f86d3e8e7afd26531c392a3d3ff410bf02442f8952c646db8ef23ce7a"
+        }
+      ]
+    },
+    {
+      "nome": "entrada-d9b957549-95xhg",
+      "no": "acmetech-sd-worker",
+      "imagens": [
+        "nginxinc/nginx-unprivileged:1.28-alpine"
+      ],
+      "seguranca": {
+        "fsGroup": 1000,
+        "runAsGroup": 1000,
+        "runAsNonRoot": true,
+        "runAsUser": 1000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "128Mi"
+          },
+          "requests": {
+            "cpu": "50m",
+            "memory": "32Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "entrada",
+          "pronto": true,
+          "reinicios": 1,
+          "imagem_id": "docker.io/nginxinc/nginx-unprivileged@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8"
+        }
+      ]
+    },
+    {
+      "nome": "gateway-664cbbdd5f-b92ls",
+      "no": "acmetech-sd-worker2",
+      "imagens": [
+        "acmetech-sd-gateway:1.1.0"
+      ],
+      "seguranca": {
+        "fsGroup": 10001,
+        "runAsGroup": 10001,
+        "runAsNonRoot": true,
+        "runAsUser": 10001,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "384Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "gateway",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:3ea74fb85fa07df15ceef7bf4f5d1f24547a4f622c25207d5a83773d5196e2d1"
+        }
+      ]
+    },
+    {
+      "nome": "gateway-664cbbdd5f-qq6tp",
+      "no": "acmetech-sd-worker",
+      "imagens": [
+        "acmetech-sd-gateway:1.1.0"
+      ],
+      "seguranca": {
+        "fsGroup": 10001,
+        "runAsGroup": 10001,
+        "runAsNonRoot": true,
+        "runAsUser": 10001,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "384Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "gateway",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:3ea74fb85fa07df15ceef7bf4f5d1f24547a4f622c25207d5a83773d5196e2d1"
+        }
+      ]
+    },
+    {
+      "nome": "grafana-0",
+      "no": "acmetech-sd-worker2",
+      "imagens": [
+        "grafana/grafana:12.2.0"
+      ],
+      "seguranca": {
+        "fsGroup": 1000,
+        "runAsGroup": 1000,
+        "runAsNonRoot": true,
+        "runAsUser": 1000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "384Mi"
+          },
+          "requests": {
+            "cpu": "50m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "grafana",
+          "pronto": true,
+          "reinicios": 1,
+          "imagem_id": "docker.io/grafana/grafana@sha256:74144189b38447facf737dfd0f3906e42e0776212bf575dc3334c3609183adf7"
+        }
+      ]
+    },
+    {
+      "nome": "inferencia-768c66c8dd-x4wgv",
+      "no": "acmetech-sd-worker",
+      "imagens": [
+        "acmetech-sd-inferencia:1.1.0"
+      ],
+      "seguranca": {
+        "fsGroup": 10001,
+        "runAsGroup": 10001,
+        "runAsNonRoot": true,
+        "runAsUser": 10001,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "192Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "inferencia",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:af0f57ec71c22570936731296ca94d483affbfb5f5c0c609a06953b5d6579162"
+        }
+      ]
+    },
+    {
+      "nome": "inferencia-768c66c8dd-xgtsp",
+      "no": "acmetech-sd-worker2",
+      "imagens": [
+        "acmetech-sd-inferencia:1.1.0"
+      ],
+      "seguranca": {
+        "fsGroup": 10001,
+        "runAsGroup": 10001,
+        "runAsNonRoot": true,
+        "runAsUser": 10001,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "192Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "inferencia",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:af0f57ec71c22570936731296ca94d483affbfb5f5c0c609a06953b5d6579162"
+        }
+      ]
+    },
+    {
+      "nome": "kafka-0",
+      "no": "acmetech-sd-worker2",
+      "imagens": [
+        "apache/kafka:3.9.0"
+      ],
+      "seguranca": {
+        "fsGroup": 1000,
+        "runAsGroup": 1000,
+        "runAsNonRoot": true,
+        "runAsUser": 1000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "768Mi"
+          },
+          "requests": {
+            "cpu": "250m",
+            "memory": "256Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "kafka",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:2956061ba5d3388af8eb3148200f385ccba13ef75bc0eb6dcca5827ebd2d36d4"
+        }
+      ]
+    },
+    {
+      "nome": "mongodb-0",
+      "no": "acmetech-sd-worker2",
+      "imagens": [
+        "mongo:7.0"
+      ],
+      "seguranca": {
+        "fsGroup": 1000,
+        "runAsGroup": 1000,
+        "runAsNonRoot": true,
+        "runAsUser": 1000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "768Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "192Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "mongodb",
+          "pronto": true,
+          "reinicios": 0,
+          "imagem_id": "sha256:11426daab9bc9efd469d663da0bd9cf10320e42cb25058f7219a6f513aeaae80"
+        }
+      ]
+    },
+    {
+      "nome": "prometheus-0",
+      "no": "acmetech-sd-worker2",
+      "imagens": [
+        "prom/prometheus:v3.5.0"
+      ],
+      "seguranca": {
+        "fsGroup": 1000,
+        "runAsGroup": 1000,
+        "runAsNonRoot": true,
+        "runAsUser": 1000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      },
+      "recursos": [
+        {
+          "limits": {
+            "cpu": "1",
+            "memory": "384Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "estado": "Running",
+      "containers": [
+        {
+          "nome": "prometheus",
+          "pronto": true,
+          "reinicios": 1,
+          "imagem_id": "docker.io/prom/prometheus@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996"
+        }
+      ]
+    }
+  ],
+  "cpus_logicas_host": 12,
+  "disco_docker": {
+    "total_bytes": 97828376576,
+    "livre_bytes": 7743033344
+  }
+}

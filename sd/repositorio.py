@@ -5,6 +5,7 @@ from pymongo import MongoClient, ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 from sd.contratos import ResultadoLote
+from sd.observabilidade import cabecalhos_rastro
 
 
 def agora():
@@ -43,6 +44,7 @@ class Repositorio:
             "resultados": [],
             "tentativas": 0,
             "processamentos_concluidos": 0,
+            "rastro": cabecalhos_rastro(),
             "criado_em": instante,
             "atualizado_em": instante,
         }

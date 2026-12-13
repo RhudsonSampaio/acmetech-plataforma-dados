@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from pydantic import TypeAdapter
 
 from sd.contratos import Predicao
+from sd.observabilidade import cabecalhos_servico
 
 
 async def entrada_invalida(request: Request, erro: RequestValidationError):
@@ -18,7 +19,9 @@ class ClienteInferencia:
 
     def inferir(self, cotacao):
         resposta = self.http.post(
-            "/v1/inferencias", json=cotacao.model_dump(mode="json")
+            "/v1/inferencias",
+            json=cotacao.model_dump(mode="json"),
+            headers=cabecalhos_servico(),
         )
         resposta.raise_for_status()
         predicao = Predicao.model_validate(resposta.json())
@@ -40,7 +43,9 @@ class ClienteInferencia:
 
     def inferir_lote(self, lote):
         resposta = self.http.post(
-            "/v1/inferencias/lote", json=lote.model_dump(mode="json")
+            "/v1/inferencias/lote",
+            json=lote.model_dump(mode="json"),
+            headers=cabecalhos_servico(),
         )
         resposta.raise_for_status()
         predicoes = TypeAdapter(list[Predicao]).validate_python(resposta.json())

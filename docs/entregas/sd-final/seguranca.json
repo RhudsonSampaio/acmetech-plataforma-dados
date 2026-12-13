@@ -1,0 +1,59 @@
+{
+  "sonda_autorizada": {
+    "uid": 10001,
+    "imagem_somente_leitura": true,
+    "token_kubernetes_ausente": true,
+    "mongodb_sem_credencial": 13,
+    "mongodb_app_sem_administracao": 13,
+    "kafka_senha_invalida": "recusada",
+    "kafka_topico_industrial": 29,
+    "inferencia_direta_sem_token": 401,
+    "alvos_prometheus": [
+      {
+        "servico": "gateway",
+        "pod": "gateway-664cbbdd5f-qq6tp",
+        "saude": "up"
+      },
+      {
+        "servico": "consumidor",
+        "pod": "consumidor-58bc8989f5-njcbw",
+        "saude": "up"
+      },
+      {
+        "servico": "consumidor",
+        "pod": "consumidor-58bc8989f5-gx5bx",
+        "saude": "up"
+      },
+      {
+        "servico": "gateway",
+        "pod": "gateway-664cbbdd5f-b92ls",
+        "saude": "up"
+      },
+      {
+        "servico": "inferencia",
+        "pod": "inferencia-768c66c8dd-k9jk2",
+        "saude": "up"
+      },
+      {
+        "servico": "inferencia",
+        "pod": "inferencia-768c66c8dd-86j7n",
+        "saude": "up"
+      }
+    ],
+    "http_200_observados": 247.0
+  },
+  "sonda_intrusa": {
+    "dns": "funcional",
+    "conexoes_bloqueadas": {
+      "gateway": "TimeoutError",
+      "inferencia": "TimeoutError",
+      "mongodb": "TimeoutError",
+      "kafka": "TimeoutError",
+      "prometheus": "TimeoutError"
+    }
+  },
+  "serviceaccount_lista_segredos": false,
+  "pod_privilegiado_recusado": true,
+  "concluido": true,
+  "executado_em": "2026-12-13T19:32:54.837434+00:00"
+}

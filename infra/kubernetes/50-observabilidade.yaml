@@ -1,0 +1,250 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus
+  namespace: acmetech-sd
+automountServiceAccountToken: true
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus
+  namespace: acmetech-sd
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus
+  namespace: acmetech-sd
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus
+subjects:
+- kind: ServiceAccount
+  name: prometheus
+  namespace: acmetech-sd
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: acmetech-sd
+spec:
+  type: ClusterIP
+  selector:
+    app: prometheus
+  ports:
+  - name: http
+    port: 9090
+    targetPort: 9090
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: prometheus
+  namespace: acmetech-sd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+      annotations: {}
+    spec:
+      serviceAccountName: prometheus
+      automountServiceAccountToken: true
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v3.5.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9090
+          name: http
+        env: []
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 384Mi
+        volumeMounts:
+        - name: config
+          mountPath: /etc/prometheus
+          readOnly: true
+        - name: dados
+          mountPath: /prometheus
+          readOnly: false
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - /bin/prometheus
+        - --config.file=/etc/prometheus/prometheus.yml
+        - --storage.tsdb.path=/prometheus
+        - --storage.tsdb.retention.time=24h
+        - --storage.tsdb.retention.size=256MB
+        - --web.external-url=https://localhost:18443/prometheus
+        - --web.route-prefix=/
+      volumes:
+      - name: config
+        configMap:
+          name: prometheus-config
+      - name: dados
+        persistentVolumeClaim:
+          claimName: prometheus
+      - name: tmp
+        emptyDir: {}
+      nodeSelector:
+        kubernetes.io/hostname: acmetech-sd-worker2
+  serviceName: prometheus
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: acmetech-sd
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  ports:
+  - name: http
+    port: 3000
+    targetPort: 3000
+    nodePort: 30300
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: grafana
+  namespace: acmetech-sd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+      annotations: {}
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: grafana
+        image: grafana/grafana:12.2.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: GF_SECURITY_ADMIN_USER
+          value: acmetech
+        - name: GF_SECURITY_ADMIN_PASSWORD__FILE
+          value: /segredos/grafana-admin
+        - name: GF_AUTH_ANONYMOUS_ENABLED
+          value: 'false'
+        - name: GF_USERS_ALLOW_SIGN_UP
+          value: 'false'
+        - name: GF_ANALYTICS_REPORTING_ENABLED
+          value: 'false'
+        - name: GF_ANALYTICS_CHECK_FOR_UPDATES
+          value: 'false'
+        - name: GF_PLUGINS_PREINSTALL_DISABLED
+          value: 'true'
+        - name: GF_PATHS_PROVISIONING
+          value: /etc/grafana/provisioning
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 384Mi
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: dados
+          mountPath: /var/lib/grafana
+          readOnly: false
+        - name: ds
+          mountPath: /etc/grafana/provisioning/datasources
+          readOnly: true
+        - name: provider
+          mountPath: /etc/grafana/provisioning/dashboards
+          readOnly: true
+        - name: dashboard
+          mountPath: /etc/grafana/dashboards
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: grafana-admin
+            path: grafana-admin
+      - name: dados
+        persistentVolumeClaim:
+          claimName: grafana
+      - name: ds
+        configMap:
+          name: grafana-datasource
+      - name: provider
+        configMap:
+          name: grafana-provider
+      - name: dashboard
+        configMap:
+          name: grafana-dashboard
+      - name: tmp
+        emptyDir: {}
+      nodeSelector:
+        kubernetes.io/hostname: acmetech-sd-worker2
+  serviceName: grafana

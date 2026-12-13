@@ -1,0 +1,223 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: acmetech-sd
+spec:
+  type: ClusterIP
+  selector:
+    app: mongodb
+  ports:
+  - name: tcp
+    port: 27017
+    targetPort: 27017
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: acmetech-sd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+      annotations: {}
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: mongodb
+        image: mongo:7.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 27017
+          name: mongo
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          value: admin
+        - name: MONGO_INITDB_ROOT_PASSWORD_FILE
+          value: /segredos/mongo-admin
+        - name: HOME
+          value: /tmp
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 192Mi
+          limits:
+            cpu: '1'
+            memory: 768Mi
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: dados
+          mountPath: /data/db
+          readOnly: false
+        - name: configdb
+          mountPath: /data/configdb
+          readOnly: false
+        - name: init
+          mountPath: /docker-entrypoint-initdb.d
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - docker-entrypoint.sh
+        - mongod
+        - --bind_ip_all
+        readinessProbe:
+          tcpSocket:
+            port: 27017
+          periodSeconds: 5
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: mongo-admin
+            path: mongo-admin
+          - key: mongo-app
+            path: mongo-app
+      - name: dados
+        persistentVolumeClaim:
+          claimName: mongodb
+      - name: configdb
+        emptyDir: {}
+      - name: init
+        configMap:
+          name: mongo-config
+      - name: tmp
+        emptyDir: {}
+      nodeSelector:
+        kubernetes.io/hostname: acmetech-sd-worker2
+  serviceName: mongodb
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka
+  namespace: acmetech-sd
+spec:
+  type: ClusterIP
+  selector:
+    app: kafka
+  ports:
+  - name: tcp
+    port: 9092
+    targetPort: 9092
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: kafka
+  namespace: acmetech-sd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka
+  template:
+    metadata:
+      labels:
+        app: kafka
+      annotations: {}
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: kafka
+        image: apache/kafka:3.9.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9092
+          name: kafka
+        - containerPort: 9093
+          name: controller
+        env:
+        - name: KAFKA_HEAP_OPTS
+          value: -Xms256m -Xmx512m
+        - name: LOG_DIR
+          value: /tmp/logs
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 768Mi
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: dados
+          mountPath: /var/lib/kafka/data
+          readOnly: false
+        - name: config
+          mountPath: /config
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - /bin/sh
+        - /config/iniciar-kafka.sh
+        readinessProbe:
+          tcpSocket:
+            port: 9092
+          periodSeconds: 5
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: kafka-admin
+            path: kafka-admin
+          - key: kafka-app
+            path: kafka-app
+      - name: dados
+        persistentVolumeClaim:
+          claimName: kafka
+      - name: config
+        configMap:
+          name: kafka-config
+      - name: tmp
+        emptyDir: {}
+      nodeSelector:
+        kubernetes.io/hostname: acmetech-sd-worker2
+  serviceName: kafka

@@ -12,4 +12,6 @@ COPY sd /app/sd
 RUN python -m sd.swagger
 COPY scripts /app/scripts
 COPY tests /app/tests
+RUN groupadd --gid 10001 acmetech && useradd --uid 10001 --gid 10001 --no-create-home acmetech
+USER 10001:10001
 CMD ["python", "-m", "sd.consumidor"]

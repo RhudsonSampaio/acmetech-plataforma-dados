@@ -1,0 +1,19 @@
+{
+  "cenario": "Carga com uma resposta de indisponibilidade; resultado preservado integralmente",
+  "carga": {
+    "duracao_s": 150.06030164100048,
+    "concorrencia": 12,
+    "requisicoes": 35855,
+    "codigos": {
+      "200": 35854,
+      "503": 1
+    },
+    "requisicoes_s": 238.93727793362945,
+    "latencia_ms": {
+      "mediana": 40.67755500000203,
+      "p95": 89.6464779998496,
+      "maximo": 174.55731600057334
+    }
+  },
+  "carga_sem_erros": false
+}

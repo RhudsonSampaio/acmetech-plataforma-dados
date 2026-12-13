@@ -2,6 +2,7 @@ x-sd: &sd
   init: true
   restart: unless-stopped
   environment: &ambiente
+    SD_LOG_JSON: "1"
     URI_MONGO: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
     BANCO_SD: ${BANCO_SD:-acmetech_sd}
     KAFKA_BOOTSTRAP_SERVERS: kafka:9092
@@ -12,12 +13,17 @@ x-sd: &sd
   mem_limit: 512m
   cpus: 1.0
   stop_grace_period: 20s
+  logging: &logs-sd
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
 
 services:
   mongodb:
     image: mongo:7.0
     ports:
-      - "${PORTA_MONGO:-27017}:27017"
+      - "127.0.0.1:${PORTA_MONGO:-27017}:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${USUARIO_MONGO:-acmetech}
       MONGO_INITDB_ROOT_PASSWORD: ${SENHA_MONGO:-acmetech123}
@@ -36,9 +42,9 @@ services:
       -s3.config=/etc/seaweedfs/s3.json
       -dir=/data
     ports:
-      - "${PORTA_S3:-8333}:8333"
-      - "${PORTA_FILER:-8888}:8888"
-      - "${PORTA_MASTER:-9333}:9333"
+      - "127.0.0.1:${PORTA_S3:-8333}:8333"
+      - "127.0.0.1:${PORTA_FILER:-8888}:8888"
+      - "127.0.0.1:${PORTA_MASTER:-9333}:9333"
     volumes:
       - ./infra/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
       - dados_seaweedfs:/data
@@ -75,13 +81,14 @@ services:
       mongodb:
         condition: service_healthy
     ports:
-      - "${PORTA_MONGO_EXPRESS:-8081}:8081"
+      - "127.0.0.1:${PORTA_MONGO_EXPRESS:-8081}:8081"
     environment:
       ME_CONFIG_MONGODB_URL: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
       ME_CONFIG_BASICAUTH: "false"
 
   kafka:
     image: apache/kafka:3.9.0
+    logging: *logs-sd
     ports:
       - '127.0.0.1:${PORTA_KAFKA:-19092}:19092'
     environment:
@@ -126,6 +133,9 @@ services:
 
   inferencia:
     <<: *sd
+    environment:
+      <<: *ambiente
+      SD_SERVICO: inferencia
     build:
       context: .
       dockerfile: sd/docker/inferencia/Dockerfile
@@ -140,6 +150,9 @@ services:
 
   gateway:
     <<: *sd
+    environment:
+      <<: *ambiente
+      SD_SERVICO: gateway
     build:
       context: .
       dockerfile: sd/docker/gateway/Dockerfile
@@ -156,6 +169,9 @@ services:
 
   consumidor:
     <<: *sd
+    environment:
+      <<: *ambiente
+      SD_SERVICO: consumidor
     build:
       context: .
       dockerfile: sd/docker/consumidor/Dockerfile

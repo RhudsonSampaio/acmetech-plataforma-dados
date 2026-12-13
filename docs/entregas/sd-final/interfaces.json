@@ -1,0 +1,9 @@
+{
+  "portal": 200,
+  "gateway": 200,
+  "kafka_ui": 200,
+  "mongo_express": 200,
+  "filer": 200,
+  "master": 200,
+  "airflow": 200
+}

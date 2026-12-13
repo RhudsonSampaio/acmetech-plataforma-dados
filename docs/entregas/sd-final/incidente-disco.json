@@ -1,0 +1,12 @@
+{
+  "data": "2026-12-13",
+  "incidente": "Espaço insuficiente na partição do Docker durante implantação kind",
+  "erro_kafka": [
+    "java.io.IOException: No space left on device",
+    "Caused by: java.io.IOException: No space left on device"
+  ],
+  "acao": "Carga interrompida; kind parado e retomado; removidas apenas imagens intermediárias desta sessão e caches sem uso no control-plane/primeiro worker; nenhum volume removido",
+  "espaco_livre_depois_gib": 6.18,
+  "prevencao": "Pré-verificação da partição Docker; imagens SD apenas nos workers; Mongo/Kafka apenas no worker2; logs SD limitados a 10 MiB por arquivo, três arquivos",
+  "compose_recuperado": true
+}

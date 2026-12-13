@@ -2,7 +2,7 @@
 
 ## Escopo e situação
 
-Estado documental de referência: 05/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação, a Entrega 2 de ID e os serviços do Checkpoint 2 de SD, além do gerador/modelo comercial e da implementação técnica de OS; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
+Estado documental de referência: 13/12/2026. Os marcos de 21/11 e 24/11 foram informados como entregues. O código disponível implementa a Fundação, a Entrega 2 de ID e os serviços do Checkpoint 2 de SD, além do gerador/modelo comercial, da implementação técnica de OS e da entrega final de SD em kind; a entrega do Checkpoint 1 de SD não comprova a presença de serviços de SD neste repositório. Itens desmarcados representam trabalho pendente ou validação ainda não demonstrada.
 
 ## Evolução conceitual da modelagem
 
@@ -21,7 +21,7 @@ Referência: [Modelagem e metodologia experimental](modelagem-e-metodologia.md).
 
 **Entregas previstas:** geradores e contratos versionados; base de custos e capacidade; modelo probabilístico avaliado; solver justificado; relatório experimental e artigo. A documentação conceitual não altera o status de implementação dos componentes ou diagramas.
 
-**Critérios de validação:** reproduzir as entradas por configuração e semente; reconciliar custos com cálculo manual; verificar demanda sem dupla contagem, unidades e déficits; medir log loss, Brier Score, ROC-AUC e calibração; conferir margens, limites e capacidade nas soluções; medir contribuição, utilização, tempo e sensibilidade; estimar sobrecarga simulada sem apresentá-la como garantia de atendimento. Resultados comerciais offline estão em [aceite-v1](resultados/aceite-v1.md); experimentos de otimização/infraestrutura não foram executados.
+**Critérios de validação:** reproduzir as entradas por configuração e semente; reconciliar custos com cálculo manual; verificar demanda sem dupla contagem, unidades e déficits; medir log loss, Brier Score, ROC-AUC e calibração; conferir margens, limites e capacidade nas soluções; medir contribuição, utilização, tempo e sensibilidade; estimar sobrecarga simulada sem apresentá-la como garantia de atendimento. Resultados comerciais offline estão em [aceite-v1](resultados/aceite-v1.md); as evidências de OS e infraestrutura estão nas respectivas entregas.
 
 ## Evolução da Fundação e do cenário comercial
 
@@ -80,9 +80,9 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 - [ ] Containerizar os serviços restantes e versionar dependências/imagens; externalizar configuração e credenciais, sem segredos no código.
 - [x] Publicar e reconciliar Parquet/manifestos comerciais e industriais no SeaweedFS, usando API S3, com versões independentes e Silver/Gold industriais validadas. A portabilidade fora do ambiente atual não foi ensaiada.
 - [ ] Definir volumes, offsets, backups, restauração e retenção; verificar idempotência após falhas.
-- [ ] Implantar Kubernetes local com kind e HPA; dimensionar nós/réplicas à CPU, memória e disco e registrar a topologia efetiva.
-- [ ] Executar ensaios de escalabilidade, latência, interrupção de produtor e recuperação de consumidor/nó/broker.
-- [ ] Implementar Prometheus e Grafana, correlacionando métricas com logs, eventos e requisições.
+- [x] Implantar SD em kind com HPA, dados isolados, limites de recursos e topologia registrada na entrega final.
+- [ ] Completar ensaios com produtores IoT por fábrica; carga, latência e recuperação de consumidores/pods/broker comerciais foram validadas em SD.
+- [x] Implementar Prometheus/Grafana para SD, com métricas e logs correlacionados; monitoramento industrial adicional pertence à Entrega 3.
 - [ ] Validar procedimentos locais reproduzíveis de implantação, restauração, rollback e encerramento, com controle de recursos e segurança.
 - [ ] Validar armazenamento, pipelines, inferência, otimização e interface web de precificação via localhost.
 
@@ -108,14 +108,18 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 | Demonstração e falhas de SD | `make demo-sd`, `make validar-falhas-sd` | Falhas exigem ambiente Python de SD no host e sessão exclusiva |
 | Publicação comercial no lakehouse | `make publicar-comercial` | Base local gerada e SeaweedFS saudável |
 | Spark, Airflow e portal industrial | `make subir-id`, `make pipeline-id`, `make testar-id`, `make integrar-id`, `make demo-id` | Perfil `id`; DAG real, Gold e dados sintéticos versionados |
+| SD isolado em Kubernetes | `make subir-k8s`, `make status-k8s`, `make parar-k8s` | Ferramentas, espaço Docker e RAM verificados; dados próprios |
+| Segurança, carga e recuperação no kind | `make validar-sd-final`, `make carga-sd-final`, `make falhas-sd-final` | Cluster saudável; executar os ensaios separadamente |
+| Observabilidade SD | `make interfaces-k8s`, `make logs-k8s` | Credenciais locais e serviços kind iniciados |
+| Regressões preservando evidências antigas | `make testar-sd-final`, `make regredir-compose-sd-final` | Compose saudável; JUnits e integração em pasta própria |
 | Regenerar SVGs | `make diagramas` | D2 0.9+ com TALA |
 
 Evolução dos comandos, sem criar alvos fictícios:
 
 - [x] Adicionar execução de Spark/Silver/Gold e DAGs somente após pipelines e reexecução validados.
 - [x] Adicionar execução da otimização após solver e verificações de viabilidade disponíveis.
-- [ ] Adicionar implantação/remoção kind após manifestos, persistência, HPA e recuperação testados.
-- [ ] Adicionar operação de Prometheus/Grafana e novas interfaces após configuração e evidências disponíveis.
+- [x] Adicionar implantação, consulta e parada kind preservando volumes, com manifestos e testes da entrega final.
+- [x] Adicionar operação de Prometheus/Grafana e interfaces da entrega final de SD.
 - [x] Disponibilizar demonstração e integração real do Checkpoint 2 de SD, com evidências de latência, equivalência de probabilidades, reentrega, falhas e interfaces.
 - [x] Adicionar demonstrações de ID e OS após validação dos respectivos requisitos.
 - [ ] Concluir demonstração final com os requisitos pendentes de SD/ID.
@@ -163,7 +167,7 @@ A reprodução histórica mantém o simulador legado. Idempotência e taxa de an
 
 **Dependências atendidas:** pipeline experimental versionado, contrato comercial, MongoDB, Kafka e serviço de inferência. **Limites:** broker único, um host, dados sintéticos, sem alta disponibilidade física; a expansão industrial não está validada. A tag `checkpoint-2` identifica o commit desta entrega após validação; publicação depende do acesso ao GitHub. Não modifica `entrega-1`.
 
-**Critérios de validação:** executar `make testar`, `make testar-sd`, `make integrar-sd`, `make demo-sd` e o roteiro separado de falhas, guardando JSONs e configuração utilizada. Requisitos de Kubernetes/HPA, segurança ampliada e observabilidade da entrega final permanecem desmarcados.
+**Critérios de validação:** executar `make testar`, `make testar-sd`, `make integrar-sd`, `make demo-sd` e o roteiro separado de falhas, guardando JSONs e configuração utilizada. Kubernetes/HPA, segurança ampliada e observabilidade são registrados separadamente na entrega final, sem alterar o escopo deste checkpoint.
 
 ## ID — Entrega 2, 08/12
 
@@ -182,15 +186,20 @@ A reprodução histórica mantém o simulador legado. Idempotência e taxa de an
 
 ## SD — Entrega final, 14/12
 
-- [ ] Disponibilizar implantação Kubernetes local com kind e configuração dos serviços.
-- [ ] Configurar HPA com métricas e limites de recursos.
-- [ ] Implementar resiliência para falhas de serviços e mensageria.
-- [ ] Implementar controles de segurança e gestão de credenciais.
-- [ ] Disponibilizar Prometheus, Grafana, logs, métricas e rastreamento de requisições.
+**Validada localmente em 13/12/2026.** [Entrega, comandos e limitações](entregas/sd-final.md), [ADR-006](adr/006-kubernetes-local-seguranca-e-observabilidade.md) e [evidências](entregas/sd-final/).
 
-**Dependências:** Checkpoint 2, ambiente Kubernetes e definição de metas de desempenho e disponibilidade.
+- [x] Disponibilizar implantação Kubernetes local com kind e configuração dos serviços, isolada do Compose.
+- [x] Configurar HPA com métricas, requests/limits e demonstrar aumento e redução sob carga HTTP real.
+- [x] Validar resiliência para interrupção de consumidor, inferência e Kafka, recriação de pods e persistência do MongoDB.
+- [x] Implementar token nos endpoints comerciais, TLS local, controle de hosts/corpo/taxa, SASL/ACLs, NetworkPolicies e gestão de credenciais.
+- [x] Disponibilizar Prometheus, dashboard Grafana, logs JSON, métricas e correlação HTTP/outbox/Kafka/consumidor.
+- [x] Executar regressões SD/ID/OS, integração do Compose e inspeção do portal com auditoria matemática.
 
-**Critérios de validação:** demonstrar implantação reproduzível, escalonamento sob carga e recuperação após falha; verificar proteção de endpoints e credenciais; correlacionar requisições com logs, métricas e rastros; registrar resultados frente às metas acordadas.
+**Dependências atendidas:** Checkpoint 2 preservado, Metrics Server, rede Calico e topologia com um control-plane e dois workers. Cada revisão mantém réplicas distribuídas nos workers; o HPA atua somente na inferência. Os dados e credenciais de SD no kind são próprios.
+
+**Critérios de validação:** `make testar-sd-final`, `make regredir-compose-sd-final`, `make validar-sd-final`, `make carga-sd-final` e `make falhas-sd-final`. Registrar tempos, códigos HTTP, réplicas, offsets e hashes. Resultados não constituem SLA ou tolerância à perda de host físico.
+
+**Limites:** um computador, MongoDB/broker únicos e certificado autoassinado. O ensaio consolidado observou uma resposta 503 em 35.663 chamadas; a causa exata permanece em acompanhamento, sem declaração de SLA. O incidente de espaço na partição Docker interrompeu um ensaio; a recuperação e a prevenção estão documentadas. Nenhum volume ou tag anterior foi excluído. Streaming industrial continua pendente na Entrega 3 de ID.
 
 ## ID — Entrega 3, 17/12
 

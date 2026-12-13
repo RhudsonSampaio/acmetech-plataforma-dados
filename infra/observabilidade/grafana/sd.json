@@ -1,0 +1,221 @@
+{
+  "uid": "acmetech-sd",
+  "title": "AcmeTech | Sistemas Distribuídos",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Réplicas de inferência observadas",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum(up{servico=\"inferencia\"})",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Requisições por segundo",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum by (servico) (rate(acmetech_http_requisicoes_total{rota=~\"/v1/.*\"}[1m]))",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Latência p95 (s)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95,sum by(le,servico)(rate(acmetech_http_duracao_segundos_bucket{rota=~\"/v1/.*\"}[2m])))",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "CPU por pod (núcleos)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "rate(process_cpu_seconds_total[1m])",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "Memória residente (bytes)",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "process_resident_memory_bytes",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "Falhas HTTP por segundo",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum by(servico)(rate(acmetech_http_requisicoes_total{status=~\"5..\"}[2m]))",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "title": "Lotes concluídos e retentativas",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "sum by(tipo)(increase(acmetech_eventos_total{servico=\"consumidor\"}[10m]))",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "title": "Disponibilidade por pod",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "acmetech-prometheus"
+      },
+      "targets": [
+        {
+          "expr": "up{job=\"acmetech-sd\"}",
+          "refId": "A",
+          "legendFormat": "{{pod}} {{servico}} {{tipo}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}

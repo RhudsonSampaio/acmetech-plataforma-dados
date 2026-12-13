@@ -1,0 +1,587 @@
+{
+  "objetos_antes": 116,
+  "objetos_depois": 116,
+  "chaves_etags_tamanhos_inalterados": true,
+  "objetos": [
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/clientes.parquet",
+      "etag": "\"3df11d4225516a08034718d3a685989a\"",
+      "tamanho": 71131
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/configuracao.json",
+      "etag": "\"44834595fca9768b867d1a34a3f15357\"",
+      "tamanho": 2763
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/instancia=0000/cotacoes.parquet",
+      "etag": "\"db3e28c8dc3f5f95993c50e26972e250\"",
+      "tamanho": 486396
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/manifesto-lakehouse.json",
+      "etag": "\"f203e05a2c5729816c126dcd0173486e\"",
+      "tamanho": 1174
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=desenvolvimento/dataset=581298e6be698957501b319fd023ff5af67046c3ab797f35b80e0ff7bbc43124/manifesto.json",
+      "etag": "\"8a6ae4115a2982dfa75aa0e2aefe9857\"",
+      "tamanho": 986
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/clientes.parquet",
+      "etag": "\"3df11d4225516a08034718d3a685989a\"",
+      "tamanho": 71131
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/configuracao.json",
+      "etag": "\"44834595fca9768b867d1a34a3f15357\"",
+      "tamanho": 2763
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0000/cotacoes.parquet",
+      "etag": "\"db3e28c8dc3f5f95993c50e26972e250\"",
+      "tamanho": 486396
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0001/cotacoes.parquet",
+      "etag": "\"5d10b7627307d46b718d7e8e024f4a19\"",
+      "tamanho": 486119
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0002/cotacoes.parquet",
+      "etag": "\"b8ec486980b7eb76f78cda60c474ba1b\"",
+      "tamanho": 486415
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0003/cotacoes.parquet",
+      "etag": "\"266ea0ad055e94808f4cac23fc1f5aa2\"",
+      "tamanho": 488293
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0004/cotacoes.parquet",
+      "etag": "\"22aa1a9987a895f23a76337e0bfb5de0\"",
+      "tamanho": 486431
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0005/cotacoes.parquet",
+      "etag": "\"b644c131c019ad5f75108e9a2b8cf053\"",
+      "tamanho": 488493
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0006/cotacoes.parquet",
+      "etag": "\"7e933d332693b06a9a8702d737e33ef3\"",
+      "tamanho": 486995
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0007/cotacoes.parquet",
+      "etag": "\"a1afb92da66f4f491e8ca94276114d17\"",
+      "tamanho": 486013
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0008/cotacoes.parquet",
+      "etag": "\"fe41b1bade46164d192296305856fe5f\"",
+      "tamanho": 485780
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0009/cotacoes.parquet",
+      "etag": "\"8cac6a2c7fb03c08da37b3a38154e26e\"",
+      "tamanho": 486150
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0010/cotacoes.parquet",
+      "etag": "\"d47943885e6c488144b40a38d19137a0\"",
+      "tamanho": 487400
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0011/cotacoes.parquet",
+      "etag": "\"08d91cd9aa1f3652ab15395f06903060\"",
+      "tamanho": 485843
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0012/cotacoes.parquet",
+      "etag": "\"933b839679d9f1864adac22ea8ba3dda\"",
+      "tamanho": 486514
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0013/cotacoes.parquet",
+      "etag": "\"c45155e2e704946fc4ade8c6dc9d48dd\"",
+      "tamanho": 485491
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0014/cotacoes.parquet",
+      "etag": "\"4b15304d053246638cd3eabbfcd752d5\"",
+      "tamanho": 487144
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0015/cotacoes.parquet",
+      "etag": "\"6f00a41da6cbdc578186670095d6d846\"",
+      "tamanho": 486139
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0016/cotacoes.parquet",
+      "etag": "\"a3a3cf4b013c3cc0daeb32bc819f59bd\"",
+      "tamanho": 488065
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0017/cotacoes.parquet",
+      "etag": "\"e2a80d1188fdc306433f7ae33ca953c4\"",
+      "tamanho": 486209
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0018/cotacoes.parquet",
+      "etag": "\"aad4c6ef2482a0af9e37f744a1c4b1a5\"",
+      "tamanho": 486488
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0019/cotacoes.parquet",
+      "etag": "\"77fa596792b9705b03b54b889e79e879\"",
+      "tamanho": 487340
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0020/cotacoes.parquet",
+      "etag": "\"ee2704a1741a5baa14a830b77be8476e\"",
+      "tamanho": 485943
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0021/cotacoes.parquet",
+      "etag": "\"b90952dc521abd7b4da3ffee989391d4\"",
+      "tamanho": 486024
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0022/cotacoes.parquet",
+      "etag": "\"d6875e97fb3f524ecebdcc0ca1a48bc1\"",
+      "tamanho": 486434
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0023/cotacoes.parquet",
+      "etag": "\"0472709edb7b770f193d3288ae6cf192\"",
+      "tamanho": 486802
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0024/cotacoes.parquet",
+      "etag": "\"0c10de5e2bf74d7f21c6d381d3cc4258\"",
+      "tamanho": 486591
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0025/cotacoes.parquet",
+      "etag": "\"d6aaad6d598cd6c813f26777d5f6cc63\"",
+      "tamanho": 487197
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0026/cotacoes.parquet",
+      "etag": "\"ab931471f378210764c85d80fdf4cdfb\"",
+      "tamanho": 486435
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0027/cotacoes.parquet",
+      "etag": "\"eb6af0dffc44bc166c48e2ad56642b96\"",
+      "tamanho": 486289
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0028/cotacoes.parquet",
+      "etag": "\"e2963215304a856fccf78bbf0d7026bc\"",
+      "tamanho": 486593
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0029/cotacoes.parquet",
+      "etag": "\"fa4c9fad111b41fce662426a88ac7785\"",
+      "tamanho": 486384
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0030/cotacoes.parquet",
+      "etag": "\"533adff29e1634832438d1f704cc5a1d\"",
+      "tamanho": 486372
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0031/cotacoes.parquet",
+      "etag": "\"bb15918e977feb50977bcfba662c7c3a\"",
+      "tamanho": 486392
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0032/cotacoes.parquet",
+      "etag": "\"ee170188cd681b8a44773adaea8dc331\"",
+      "tamanho": 486314
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0033/cotacoes.parquet",
+      "etag": "\"c510f1800d9f0cb57a5b3698fedd4bd2\"",
+      "tamanho": 486251
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0034/cotacoes.parquet",
+      "etag": "\"6044d90c47a6dc09346f0dee238b9299\"",
+      "tamanho": 487153
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0035/cotacoes.parquet",
+      "etag": "\"3eb652e8619e492c2420115c3046127a\"",
+      "tamanho": 486587
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0036/cotacoes.parquet",
+      "etag": "\"76634d2883777a9af9ed8696e050b1f2\"",
+      "tamanho": 487094
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0037/cotacoes.parquet",
+      "etag": "\"b7180d9309a4e01ef65430ff22bdbe60\"",
+      "tamanho": 486291
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0038/cotacoes.parquet",
+      "etag": "\"24a8eecb3aaeb9344760d09d0b536040\"",
+      "tamanho": 486342
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0039/cotacoes.parquet",
+      "etag": "\"d79100b495fea3bd0a8d83df4a5a84db\"",
+      "tamanho": 486264
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0040/cotacoes.parquet",
+      "etag": "\"27fb2bd2dcfa91bc0f33884c22671f28\"",
+      "tamanho": 485867
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0041/cotacoes.parquet",
+      "etag": "\"4693588d4cbeac48d7d05e30267f8255\"",
+      "tamanho": 486695
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0042/cotacoes.parquet",
+      "etag": "\"99ce2836295c3670b4aaa1c53c6968d4\"",
+      "tamanho": 485952
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0043/cotacoes.parquet",
+      "etag": "\"6667f72b24891549fd9ae5a49101adac\"",
+      "tamanho": 486870
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0044/cotacoes.parquet",
+      "etag": "\"7d72e4257936d346af186b43b139217e\"",
+      "tamanho": 486257
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0045/cotacoes.parquet",
+      "etag": "\"53b98769e18cb1bbf4a69543623eba1e\"",
+      "tamanho": 486685
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0046/cotacoes.parquet",
+      "etag": "\"080dc429b968bee98ac20c41b4828f69\"",
+      "tamanho": 486544
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0047/cotacoes.parquet",
+      "etag": "\"c84219a6ef977806179afe2b862999c0\"",
+      "tamanho": 486233
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0048/cotacoes.parquet",
+      "etag": "\"9609a26712962675d46cd67f09a61216\"",
+      "tamanho": 487311
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/instancia=0049/cotacoes.parquet",
+      "etag": "\"4ff5e98b072679d1061bc08735c9cd5b\"",
+      "tamanho": 486286
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/manifesto-lakehouse.json",
+      "etag": "\"df77df145bcca97555d615ed2d832747\"",
+      "tamanho": 11558
+    },
+    {
+      "chave": "bronze/comercial/versao=1.0.0/perfil=experimental/dataset=b13f4124b87af7fd04090e6e6a901a5ccd6ed54681e95d7fd0836b39df56d7f3/manifesto.json",
+      "etag": "\"8abc9abb66445d2071cec3093423e147\"",
+      "tamanho": 31691
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/configuracao.json",
+      "etag": "\"6249648e3b7919d80845ab8b9a9f1031\"",
+      "tamanho": 4001
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/demanda/dados.parquet",
+      "etag": "\"f7cfe7169a5e46d5c85bab13b15a4e1c\"",
+      "tamanho": 11176
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+      "etag": "\"9a4f1948a7a02bb08fcd991d6441e14d\"",
+      "tamanho": 1056
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/producao/dados.parquet",
+      "etag": "\"b268d881d6549cb822af55aa2a668411\"",
+      "tamanho": 10126
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/telemetria/dados.parquet",
+      "etag": "\"2cd45f344e14cccfecd559f7b870c8e1\"",
+      "tamanho": 80115
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/configuracao.json",
+      "etag": "\"ca510a2156f61a7e149a87cf674f40c7\"",
+      "tamanho": 4001
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/demanda/dados.parquet",
+      "etag": "\"eede092ff4f4c640ba4cb9c0a8cb6689\"",
+      "tamanho": 11174
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/manifesto.json",
+      "etag": "\"a70e8bb219f9162969300a5bdedf19df\"",
+      "tamanho": 1056
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/producao/dados.parquet",
+      "etag": "\"295de526dcce7c971ebcac5d1bcfa626\"",
+      "tamanho": 10126
+    },
+    {
+      "chave": "bronze/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/telemetria/dados.parquet",
+      "etag": "\"735982564ebe9a4aa79bb479726afd0b\"",
+      "tamanho": 78754
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=11/dia=24/leituras_222337_8d842f51.parquet",
+      "etag": "\"b3fe93c2c0c8ba315b844bc2c86baf5f\"",
+      "tamanho": 8823
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=11/dia=24/leituras_222339_95ea3a4e.parquet",
+      "etag": "\"3ef29af6d900f598750973c5297242cd\"",
+      "tamanho": 8825
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=11/dia=24/leituras_222341_7bd2f6f6.parquet",
+      "etag": "\"4eebe94468e326e536d0b4060e6d1507\"",
+      "tamanho": 8855
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=04/leituras_172635_5814d65e.parquet",
+      "etag": "\"0385a7d05691e8186de1ade1439f8464\"",
+      "tamanho": 8806
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=04/leituras_172637_bbd2b282.parquet",
+      "etag": "\"dc354da41275b67b939db161a185aefd\"",
+      "tamanho": 8800
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=04/leituras_172639_5d5037bc.parquet",
+      "etag": "\"3c79b16ff060cac0be96799f8a3836d8\"",
+      "tamanho": 8848
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=04/leituras_191950_ea4f4801.parquet",
+      "etag": "\"50601d67ba188e0b84b1fa9b565b2d70\"",
+      "tamanho": 8828
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=04/leituras_191952_62f17425.parquet",
+      "etag": "\"09bd55539814c10bda29cb4732140583\"",
+      "tamanho": 8810
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=04/leituras_191954_b3fe78d4.parquet",
+      "etag": "\"50363d1fb4da3eb650263e97773a9530\"",
+      "tamanho": 8842
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=05/leituras_161817_9697f0bc.parquet",
+      "etag": "\"4f0a9734d8f3b47019f563137c50b9b0\"",
+      "tamanho": 8800
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=05/leituras_161819_67d3fde5.parquet",
+      "etag": "\"bd47fe730e1b3323d45fe0e0f39b3846\"",
+      "tamanho": 8815
+    },
+    {
+      "chave": "bronze/sensores/ano=2026/mes=12/dia=05/leituras_161821_6326fc10.parquet",
+      "etag": "\"d49993b11799a00643b4c375a542ff2b\"",
+      "tamanho": 8838
+    },
+    {
+      "chave": "gold/industrial/v1/atual.json",
+      "etag": "\"68af562292933383e5635abcd9efd729\"",
+      "tamanho": 211
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/capacidade/part-00000-e283f5e2-c5b2-4af6-bab2-bbf1c3661314-c000.snappy.parquet",
+      "etag": "\"8788706a692a6fd2268bf86f64a0c5a8\"",
+      "tamanho": 10847
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/capacidade/part-00001-e283f5e2-c5b2-4af6-bab2-bbf1c3661314-c000.snappy.parquet",
+      "etag": "\"c9461969a2655612a285d486cce28c24\"",
+      "tamanho": 10997
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/custos/part-00000-fc464ca5-d8f2-4571-960a-ae286cba71cc-c000.snappy.parquet",
+      "etag": "\"ed9522a6dcd2c7716d678c9321e3d399\"",
+      "tamanho": 12396
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=d11bfb2af0fa4e669cee3c21b928b6ef/custos/part-00001-fc464ca5-d8f2-4571-960a-ae286cba71cc-c000.snappy.parquet",
+      "etag": "\"48141b4a3deb1fd15d744bb4ef20fa4e\"",
+      "tamanho": 12543
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+      "etag": "\"6dae4c90e23494982fa7e8ca3889612c\"",
+      "tamanho": 13322
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/validacao.json",
+      "etag": "\"ee1fcbceb5fcfffc60690b99d4e1c2d3\"",
+      "tamanho": 5501
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=9e7f613d15e247a992fe467ed48310ee/capacidade/part-00000-a5cd3a45-de50-4fd1-bc30-101b7dc1a263-c000.snappy.parquet",
+      "etag": "\"d0e4751eba96ef5d07b1673267cf7d28\"",
+      "tamanho": 10300
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=9e7f613d15e247a992fe467ed48310ee/capacidade/part-00001-a5cd3a45-de50-4fd1-bc30-101b7dc1a263-c000.snappy.parquet",
+      "etag": "\"3fb24fa3fbda077fdb0c8dc9638414c4\"",
+      "tamanho": 10450
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=9e7f613d15e247a992fe467ed48310ee/custos/part-00000-a006cf7a-3584-47b5-ab65-304eae35f651-c000.snappy.parquet",
+      "etag": "\"c795a0cc6e62f7355950451aaebc17a0\"",
+      "tamanho": 10776
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=9e7f613d15e247a992fe467ed48310ee/custos/part-00001-a006cf7a-3584-47b5-ab65-304eae35f651-c000.snappy.parquet",
+      "etag": "\"d9be82923f2880d5a6e834626014f98d\"",
+      "tamanho": 10923
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/manifesto.json",
+      "etag": "\"5aaee971979f742fdf311ecf4a89cc67\"",
+      "tamanho": 13198
+    },
+    {
+      "chave": "gold/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/validacao.json",
+      "etag": "\"3f7d802271ddec2274ccb0d11ee87eec\"",
+      "tamanho": 5383
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/rejeitados/part-00000-704d0ece-6aa0-4b56-a5a7-2e5a1cc40dc0-c000.snappy.parquet",
+      "etag": "\"31da86f256e8ba1cdc8991cd71f900e3\"",
+      "tamanho": 3501
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00000-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+      "etag": "\"fade61775630b8437cf537cf8ade4aee\"",
+      "tamanho": 11866
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/demanda/validos/part-00001-3ed9c5bb-83c5-4a6c-b81c-f393c7a1dd64-c000.snappy.parquet",
+      "etag": "\"5c894b417fb1ad5c83ff72709452bb84\"",
+      "tamanho": 11369
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/rejeitados/part-00000-8170e95a-b993-406e-81ee-323eabece70f-c000.snappy.parquet",
+      "etag": "\"c4657c98b7bd3363ed7c891d2fd5d10b\"",
+      "tamanho": 3168
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00000-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+      "etag": "\"14a6b37582e1d98341b4835dc83fda0d\"",
+      "tamanho": 11273
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/producao/validos/part-00001-16cbfeef-7567-4fca-8336-1f83ecbf847f-c000.snappy.parquet",
+      "etag": "\"95415d6ac0eda758ef6dd203540a23a9\"",
+      "tamanho": 11713
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00000-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+      "etag": "\"a3df197fc2dccc15444d343ccd24b247\"",
+      "tamanho": 14743
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/rejeitados/part-00001-6e436a81-5ad3-4099-8a93-63cd1bcb9f9e-c000.snappy.parquet",
+      "etag": "\"b123f3223244e7ea6afc7294426a4882\"",
+      "tamanho": 14983
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00000-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+      "etag": "\"ac5bab46f1e73edc01cdad9356521063\"",
+      "tamanho": 70067
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/execucao=f743c1b72332466982efcab97b838e42/telemetria/validos/part-00001-2559a921-aa9f-4e80-9dc3-966ed15c619d-c000.snappy.parquet",
+      "etag": "\"23b1a320354c7b25540ba1fd5853cebb\"",
+      "tamanho": 63820
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+      "etag": "\"4ac2cbe1fc4d60639fcaae5bb65c8ca0\"",
+      "tamanho": 6564
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/demanda/rejeitados/part-00000-486f9c79-06e7-4d49-adbb-6a51e81ec4ad-c000.snappy.parquet",
+      "etag": "\"31da86f256e8ba1cdc8991cd71f900e3\"",
+      "tamanho": 3501
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/demanda/validos/part-00000-789aa4ef-30e2-4e7e-b5af-41e4cc07cc5d-c000.snappy.parquet",
+      "etag": "\"ebfc8c90cdfcdcc7f79482bf758355d8\"",
+      "tamanho": 11435
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/demanda/validos/part-00001-789aa4ef-30e2-4e7e-b5af-41e4cc07cc5d-c000.snappy.parquet",
+      "etag": "\"c07d5475967cb37d9c9f7f942f0fae03\"",
+      "tamanho": 11786
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/producao/rejeitados/part-00000-54a13cf0-3be2-41be-b059-3fe3ef0247b0-c000.snappy.parquet",
+      "etag": "\"c4657c98b7bd3363ed7c891d2fd5d10b\"",
+      "tamanho": 3168
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/producao/validos/part-00000-5a1be348-510d-48a9-925d-11390e039fdd-c000.snappy.parquet",
+      "etag": "\"f35c5b13cfd0917166274b2697341dbd\"",
+      "tamanho": 11649
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/producao/validos/part-00001-5a1be348-510d-48a9-925d-11390e039fdd-c000.snappy.parquet",
+      "etag": "\"0964b4a9a89df87be5e5be129706a4b0\"",
+      "tamanho": 11381
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/telemetria/rejeitados/part-00000-6920106a-1a33-4510-b9a3-4c5feb2d84ab-c000.snappy.parquet",
+      "etag": "\"97d86cdb98338fc2f21a46d43a545a94\"",
+      "tamanho": 14629
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/telemetria/rejeitados/part-00001-6920106a-1a33-4510-b9a3-4c5feb2d84ab-c000.snappy.parquet",
+      "etag": "\"ba6b780a9e90022d0cda5dac04c2eccb\"",
+      "tamanho": 14945
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/telemetria/validos/part-00000-2446f595-1d23-4142-a27b-14bcb5e87f73-c000.snappy.parquet",
+      "etag": "\"db416485ec38b1d311a6abc961d3f41f\"",
+      "tamanho": 67169
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/execucao=4e4fadd0b7614086a306fd2aedd91929/telemetria/validos/part-00001-2446f595-1d23-4142-a27b-14bcb5e87f73-c000.snappy.parquet",
+      "etag": "\"39f114b575047e9bbd813c47a4aff754\"",
+      "tamanho": 66408
+    },
+    {
+      "chave": "silver/industrial/v1/dataset=4167f11aba847163b59608c019945c4a981b73eb7756ac4d540de1a3d2580989/manifesto.json",
+      "etag": "\"e1418e3b7f91fa6afaccca6a39f6931d\"",
+      "tamanho": 6446
+    }
+  ]
+}

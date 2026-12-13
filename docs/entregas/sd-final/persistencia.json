@@ -1,0 +1,12 @@
+{
+  "lote_verificado": "57dc3746-4b82-4c61-8b24-2e7dd423ab25",
+  "estado": {
+    "status": "concluido",
+    "tentativas": 1,
+    "processamentos_concluidos": 1,
+    "resultados": 1
+  },
+  "volumes_excluidos": false,
+  "concluido": true,
+  "executado_em": "2026-12-13T19:44:10.654899+00:00"
+}

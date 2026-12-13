@@ -1,0 +1,19 @@
+{
+  "cluster": "acmetech-sd",
+  "namespace": "acmetech-sd",
+  "kind": {
+    "versao": "0.30.0",
+    "url": "https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64",
+    "sha256": "517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889"
+  },
+  "kubectl": {
+    "versao": "1.34.0",
+    "url": "https://dl.k8s.io/release/v1.34.0/bin/linux/amd64/kubectl",
+    "sha256": "cfda68cba5848bc3b6c6135ae2f20ba2c78de20059f68789c090166d6abc3e2c"
+  },
+  "no": "kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a",
+  "calico": "3.31.0",
+  "metrics_server": "0.8.0",
+  "prometheus": "3.5.0",
+  "grafana": "12.2.0"
+}

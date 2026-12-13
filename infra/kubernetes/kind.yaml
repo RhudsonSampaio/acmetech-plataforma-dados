@@ -1,0 +1,26 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  disableDefaultCNI: true
+  podSubnet: 192.168.0.0/16
+  apiServerAddress: 127.0.0.1
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a
+    extraPortMappings:
+      - containerPort: 30443
+        hostPort: 18443
+        listenAddress: 127.0.0.1
+      - containerPort: 30300
+        hostPort: 13000
+        listenAddress: 127.0.0.1
+  - role: worker
+    image: kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a
+    extraMounts:
+      - hostPath: __DADOS_K8S__
+        containerPath: /acmetech/dados
+  - role: worker
+    image: kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a
+    extraMounts:
+      - hostPath: __DADOS_K8S__
+        containerPath: /acmetech/dados

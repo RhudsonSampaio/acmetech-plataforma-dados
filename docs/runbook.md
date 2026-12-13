@@ -149,3 +149,47 @@ Abra Auditoria matemática para uma cotação ou marque até duas cotações do 
 `make validar-portal` verifica HTTP, sete recursos, carteira, eventos, referências e dependências locais. A evidência fica em `artefatos/otimizacao/validacao-portal.json`. Os históricos completos ficam em `artefatos/otimizacao/auditorias/<id>/`, preservados pela parada normal. O serviço admite uma auditoria computacional por vez; outra solicitação recebe 429. Um reinício durante o cálculo deixa o histórico parcial identificado como interrompido, sem retomada automática.
 
 Os benchmarks e experimentos anteriores não são atualizados por esses comandos. Tempos instrumentados, valores arredondados na tela e malha visual não substituem os resultados científicos. Contratos e detalhes estão em [portal-e-auditoria](entregas/portal-e-auditoria.md).
+
+## Entrega final de SD — kind isolado
+
+A [entrega final](entregas/sd-final.md) e o [ADR-006](adr/006-kubernetes-local-seguranca-e-observabilidade.md) registram a topologia, os controles, as evidências e os limites. O Compose permanece disponível para ID, OS e o portal; o kind usa MongoDB, Kafka, credenciais, kubeconfig e volumes próprios.
+
+```bash
+make preparar-k8s
+make subir-k8s
+make status-k8s
+make interfaces-k8s
+make testar-sd-final
+make regredir-compose-sd-final
+make validar-sd-final
+make carga-sd-final
+make falhas-sd-final
+make logs-k8s
+make parar-k8s
+```
+
+Execute carga e falhas separadamente, depois de concluir o rollout e as regressões. Os testes de falha atuam somente no namespace `acmetech-sd` e restauram as réplicas no encerramento. As evidências novas ficam em `docs/entregas/sd-final/`; os arquivos das entregas anteriores não são sobrescritos. `make validar-portal` e `make inspecionar-portal` continuam disponíveis para a regressão funcional e visual de OS.
+
+O cluster utiliza `artefatos/kubernetes/kubeconfig`; os comandos Make não modificam o contexto Kubernetes pessoal. Ferramentas ficam em `artefatos/ferramentas/bin`. `make parar-k8s` para os containers dos três nós e mantém seus volumes. `make subir-k8s` retoma o cluster e reaplica os manifestos. Não é necessário executar `kind delete cluster`, `docker volume prune` ou `make derrubar` para encerrar esta entrega.
+
+### Acesso e credenciais
+
+- Gateway/Swagger: `https://localhost:18443/docs`. O certificado autoassinado está em `artefatos/kubernetes/segredos/tls.crt`; os roteiros Python confiam explicitamente nele.
+- Rotas comerciais no kind exigem o token de `artefatos/kubernetes/segredos/token-api`. No Swagger, use **Authorize** e informe seu conteúdo. Não publique o token em exemplos, prints ou commits.
+- Prometheus: `https://localhost:18443/prometheus/`. Usuário `acmetech`; senha em `artefatos/kubernetes/segredos/grafana-admin`.
+- Grafana: `http://localhost:13000/d/acmetech-sd`. Mesmo usuário e senha local; dashboard provisionado automaticamente.
+- Os endpoints Compose continuam nas portas habituais, publicados em `127.0.0.1`. A chamada interna de OS à inferência mantém o contrato local.
+
+Para localizar uma operação, use o `trace_id` do cabeçalho `traceparent` ou de `integracao.json`:
+
+```bash
+make logs-k8s RASTRO=identificador_do_rastro
+```
+
+### Espaço e recuperação operacional
+
+Confira a partição usada pelo Docker, além da partição do repositório. O preparo exige 25 GiB livres para criar um cluster e 4 GiB para retomar o existente, além de 8 GiB de RAM disponível. Esses valores são verificações preventivas, não quotas nem garantia de dimensionamento para outras máquinas.
+
+Um incidente real de disco interrompeu o Kafka do Compose durante a validação. A recuperação preservou os volumes, removeu apenas imagens intermediárias desta sessão e caches sem uso nos nós e retomou o Kafka original. O procedimento passou a carregar imagens apenas onde utilizadas; logs de SD/Kafka no Compose têm rotação. Evidência em [incidente-disco.json](entregas/sd-final/incidente-disco.json). Não execute limpezas globais ou exclusão de volumes como procedimento padrão.
+
+Se o broker parar após falta de espaço, restaure espaço suficiente antes de `docker compose start kafka`; confira `docker compose ps`, `make regredir-compose-sd-final` e o portal. Em falhas do kind, use `make status-k8s`, `make logs-k8s` e os eventos do namespace. Credenciais persistentes não devem ser regeneradas ou alteradas isoladamente: MongoDB, Kafka e clientes precisam de atualização coordenada.

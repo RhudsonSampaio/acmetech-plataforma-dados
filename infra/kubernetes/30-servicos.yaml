@@ -1,0 +1,516 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: acmetech-sd
+spec:
+  type: ClusterIP
+  selector:
+    app: gateway
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: acmetech-sd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8000'
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: gateway
+        image: acmetech-sd-gateway:1.1.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SD_LOG_JSON
+          value: '1'
+        - name: SD_EXIGIR_TOKEN
+          value: '1'
+        - name: SD_TOKEN_ARQUIVO
+          value: /segredos/token-api
+        - name: SD_HOSTS_PERMITIDOS
+          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local
+        - name: SD_SERVICO
+          value: gateway
+        - name: URI_MONGO
+          valueFrom:
+            secretKeyRef:
+              name: credenciais-sd
+              key: uri-mongo
+        - name: BANCO_SD
+          value: acmetech_sd
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: kafka:9092
+        - name: URL_INFERENCIA
+          value: http://inferencia:8000
+        - name: SD_KAFKA_CREDENCIAIS_ARQUIVO
+          value: /segredos/kafka-cliente.json
+        - name: TIMEOUT_INFERENCIA
+          value: '5'
+        - name: INTERVALO_RETENTATIVA
+          value: '2'
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 384Mi
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - uvicorn
+        - sd.gateway:app
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8000'
+        - --no-access-log
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /health/live
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 60
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: token-api
+            path: token-api
+          - key: kafka-cliente.json
+            path: kafka-cliente.json
+      - name: tmp
+        emptyDir: {}
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: gateway
+        matchLabelKeys:
+        - pod-template-hash
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - acmetech-sd-worker
+                - acmetech-sd-worker2
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gateway
+  namespace: acmetech-sd
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: gateway
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inferencia
+  namespace: acmetech-sd
+spec:
+  type: ClusterIP
+  selector:
+    app: inferencia
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inferencia
+  namespace: acmetech-sd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: inferencia
+  template:
+    metadata:
+      labels:
+        app: inferencia
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8000'
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: inferencia
+        image: acmetech-sd-inferencia:1.1.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SD_LOG_JSON
+          value: '1'
+        - name: SD_EXIGIR_TOKEN
+          value: '1'
+        - name: SD_TOKEN_ARQUIVO
+          value: /segredos/token-api
+        - name: SD_HOSTS_PERMITIDOS
+          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local
+        - name: SD_SERVICO
+          value: inferencia
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 192Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - uvicorn
+        - sd.inferencia:app
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8000'
+        - --no-access-log
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /health/live
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 60
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: token-api
+            path: token-api
+      - name: tmp
+        emptyDir: {}
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: inferencia
+        matchLabelKeys:
+        - pod-template-hash
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - acmetech-sd-worker
+                - acmetech-sd-worker2
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: inferencia
+  namespace: acmetech-sd
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: inferencia
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: consumidor
+  namespace: acmetech-sd
+spec:
+  type: ClusterIP
+  selector:
+    app: consumidor
+  ports:
+  - name: tcp
+    port: 9000
+    targetPort: 9000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumidor
+  namespace: acmetech-sd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: consumidor
+  template:
+    metadata:
+      labels:
+        app: consumidor
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '9000'
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: consumidor
+        image: acmetech-sd-consumidor:1.1.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 9000
+          name: metricas
+        env:
+        - name: SD_LOG_JSON
+          value: '1'
+        - name: SD_EXIGIR_TOKEN
+          value: '1'
+        - name: SD_TOKEN_ARQUIVO
+          value: /segredos/token-api
+        - name: SD_HOSTS_PERMITIDOS
+          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local
+        - name: SD_SERVICO
+          value: consumidor
+        - name: URI_MONGO
+          valueFrom:
+            secretKeyRef:
+              name: credenciais-sd
+              key: uri-mongo
+        - name: BANCO_SD
+          value: acmetech_sd
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: kafka:9092
+        - name: URL_INFERENCIA
+          value: http://inferencia:8000
+        - name: SD_KAFKA_CREDENCIAIS_ARQUIVO
+          value: /segredos/kafka-cliente.json
+        - name: TIMEOUT_INFERENCIA
+          value: '5'
+        - name: INTERVALO_RETENTATIVA
+          value: '2'
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 384Mi
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - python
+        - -m
+        - sd.consumidor
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 9000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: 9000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /health/live
+            port: 9000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 60
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: token-api
+            path: token-api
+          - key: kafka-cliente.json
+            path: kafka-cliente.json
+      - name: tmp
+        emptyDir: {}
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: consumidor
+        matchLabelKeys:
+        - pod-template-hash
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - acmetech-sd-worker
+                - acmetech-sd-worker2
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: consumidor
+  namespace: acmetech-sd
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: consumidor
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: inferencia
+  namespace: acmetech-sd
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: inferencia
+  minReplicas: 2
+  maxReplicas: 4
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+      - type: Pods
+        value: 2
+        periodSeconds: 15
+    scaleDown:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Pods
+        value: 1
+        periodSeconds: 30

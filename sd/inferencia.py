@@ -11,6 +11,7 @@ from threadpoolctl import threadpool_limits
 
 from comercial.modelo import carregar_pipeline, prever_probabilidade
 from sd.configuracao import Configuracao
+from sd.observabilidade import instrumentar
 from sd.contratos import Lote, Predicao, SolicitacaoInferencia
 from sd.http import entrada_invalida
 
@@ -81,6 +82,7 @@ def criar_app(config=None):
     def inferir_lote(lote: Lote):
         return predizer(lote.cotacoes, lote.lote_id)
 
+    instrumentar(app, "inferencia")
     return app
 
 

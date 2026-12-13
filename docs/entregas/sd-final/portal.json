@@ -1,0 +1,352 @@
+{
+  "auditorias": {
+    "annealing": {
+      "erro_maximo_exibicao_brl": 0.0,
+      "eventos": 7582,
+      "eventos_sha256": "6588a5876d332c133ee1b6df4ff441db63d5b121166c29187e4bf8f002339650",
+      "execucao_id": "89418e6fe24d4f199959f550b88c1911",
+      "referencias": [
+        {
+          "carga_h": [
+            2.766666666746154,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contribuicao_esperada_brl": 4371.180786250753,
+          "faturamento_esperado_brl": 8684.571986483983,
+          "iteracoes": 8,
+          "metodo": "slsqp",
+          "participacao_receita_acme": 0.6507671076741792,
+          "precos": [
+            26.76358632927264,
+            25.100616526686895
+          ],
+          "probabilidade_media": 0.47882550503089716,
+          "probabilidades": [
+            0.5150457975378243,
+            0.44260521252396995
+          ],
+          "status": "Optimization terminated successfully",
+          "sucesso_numerico": true,
+          "tempo_s": 0.0019409710002946667,
+          "utilizacao_residual": [
+            1.0000000000287304,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "viavel": true,
+          "violacao_maxima_h": 7.948708358185286e-11,
+          "violacao_preco_brl": 0.0,
+          "violacao_total_h": 7.948708358185286e-11
+        },
+        {
+          "carga_h": [
+            2.7661872338016047,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contribuicao_esperada_brl": 4371.039835336411,
+          "faturamento_esperado_brl": 8683.68357225251,
+          "metodo": "grade",
+          "participacao_receita_acme": 0.6507121212859843,
+          "pontos_por_eixo": 121,
+          "precos": [
+            26.767253058278328,
+            25.099750219078878
+          ],
+          "probabilidade_media": 0.47876197360909356,
+          "probabilidades": [
+            0.5148790544937281,
+            0.44264489272445906
+          ],
+          "status": "melhor_ponto_amostrado",
+          "tempo_s": 0.5022725070011802,
+          "utilizacao_residual": [
+            0.9998267110126281,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "viavel": true,
+          "violacao_maxima_h": 0.0,
+          "violacao_preco_brl": 0.0,
+          "violacao_total_h": 0.0
+        }
+      ],
+      "restricoes_ativas": [
+        "M-01"
+      ],
+      "resultado": {
+        "aceitos": 1252,
+        "carga_h": [
+          2.766712964081945,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contribuicao_esperada_brl": 4371.1943492632545,
+        "faturamento_esperado_brl": 8684.65772968472,
+        "metodo": "annealing",
+        "participacao_receita_acme": 0.6507431505354903,
+        "precos": [
+          26.764115319294874,
+          25.099383498132195
+        ],
+        "probabilidade_media": 0.4788417161495705,
+        "probabilidades": [
+          0.5150217421327095,
+          0.4426616901664315
+        ],
+        "reparo_avaliado": true,
+        "semente": 20261206,
+        "status": "temperatura_minima",
+        "temperatura_final": 9.838743178144151e-07,
+        "tempo_s": 1.9790303200006747,
+        "tentativas": 7290,
+        "utilizacao_residual": [
+          1.0000167340055222,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "viavel": true,
+        "violacao_maxima_h": 4.6297415277951615e-05,
+        "violacao_preco_brl": 0.0,
+        "violacao_total_h": 4.6297415277951615e-05
+      }
+    },
+    "gradiente": {
+      "erro_maximo_exibicao_brl": 0.0,
+      "eventos": 5110,
+      "eventos_sha256": "a26770fc579479c584a6a1560e72d1fdc4bf3f0ee13ca7d7effc8191b8fd2271",
+      "execucao_id": "0ca9f825f8134e0ea8c7ed4dc82ad2c3",
+      "referencias": [
+        {
+          "carga_h": [
+            2.766666666746154,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contribuicao_esperada_brl": 4371.180786250753,
+          "faturamento_esperado_brl": 8684.571986483983,
+          "iteracoes": 8,
+          "metodo": "slsqp",
+          "participacao_receita_acme": 0.6507671076741792,
+          "precos": [
+            26.76358632927264,
+            25.100616526686895
+          ],
+          "probabilidade_media": 0.47882550503089716,
+          "probabilidades": [
+            0.5150457975378243,
+            0.44260521252396995
+          ],
+          "status": "Optimization terminated successfully",
+          "sucesso_numerico": true,
+          "tempo_s": 0.0019428949999564793,
+          "utilizacao_residual": [
+            1.0000000000287304,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "viavel": true,
+          "violacao_maxima_h": 7.948708358185286e-11,
+          "violacao_preco_brl": 0.0,
+          "violacao_total_h": 7.948708358185286e-11
+        },
+        {
+          "carga_h": [
+            2.7661872338016047,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contribuicao_esperada_brl": 4371.039835336411,
+          "faturamento_esperado_brl": 8683.68357225251,
+          "metodo": "grade",
+          "participacao_receita_acme": 0.6507121212859843,
+          "pontos_por_eixo": 121,
+          "precos": [
+            26.767253058278328,
+            25.099750219078878
+          ],
+          "probabilidade_media": 0.47876197360909356,
+          "probabilidades": [
+            0.5148790544937281,
+            0.44264489272445906
+          ],
+          "status": "melhor_ponto_amostrado",
+          "tempo_s": 0.5023075619992596,
+          "utilizacao_residual": [
+            0.9998267110126281,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "viavel": true,
+          "violacao_maxima_h": 0.0,
+          "violacao_preco_brl": 0.0,
+          "violacao_total_h": 0.0
+        }
+      ],
+      "restricoes_ativas": [
+        "M-01"
+      ],
+      "resultado": {
+        "carga_h": [
+          2.7667564060391854,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contribuicao_esperada_brl": 4371.206963945117,
+        "contribuicao_iterado_final_brl": 4371.202580611716,
+        "faturamento_esperado_brl": 8684.738072856733,
+        "iteracoes": 516,
+        "metodo": "gradiente",
+        "norma_final_caixa": 9.477727543555359e-05,
+        "participacao_receita_acme": 0.6507040400146176,
+        "precos": [
+          26.76511364652838,
+          25.097478138416378
+        ],
+        "probabilidade_media": 0.478862654989827,
+        "probabilidades": [
+          0.514976343797591,
+          0.44274896618206294
+        ],
+        "reparo_avaliado": true,
+        "rho_final": 1000,
+        "status": "estacionariedade_caixa",
+        "tempo_s": 0.27146384499974374,
+        "utilizacao_residual": [
+          1.0000324359177777,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "viavel": true,
+        "violacao_iterado_final_h": 7.479287395462109e-05,
+        "violacao_maxima_h": 8.973937251832709e-05,
+        "violacao_preco_brl": 0.0,
+        "violacao_total_h": 8.973937251832709e-05
+      }
+    }
+  },
+  "carteira": {
+    "cotacoes": 2,
+    "inferencia": {
+      "cotacoes": 2,
+      "erro_maximo_probabilidade": 0.0,
+      "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec"
+    },
+    "viavel": true
+  },
+  "dependencias_locais": {
+    "dependencias": [
+      {
+        "arquivo": "mathjax-3.2.2.js",
+        "licenca": "Apache-2.0",
+        "nome": "MathJax",
+        "origem": "https://registry.npmjs.org/mathjax/-/mathjax-3.2.2.tgz",
+        "sha256": "a4354ff94fd868aea0cc6eaaa79a57fda0588646fc46ee3700a349ee0a11cbe6",
+        "versao": "3.2.2"
+      },
+      {
+        "arquivo": "rough-4.6.6.js",
+        "licenca": "MIT",
+        "nome": "Rough.js",
+        "origem": "https://registry.npmjs.org/roughjs/-/roughjs-4.6.6.tgz",
+        "sha256": "6853af8619532f3939b156cd16824d2e14f31e71d3df306ad5558eeafacab194",
+        "versao": "4.6.6"
+      }
+    ]
+  },
+  "executado_em": "2026-12-13T19:31:29.967647+00:00",
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "recursos": [
+    {
+      "contribuicao": 687.3702386572772,
+      "http": 200,
+      "latencia_s": 0.047377,
+      "maquina_id": "M-01"
+    },
+    {
+      "contribuicao": 773.2582269246213,
+      "http": 200,
+      "latencia_s": 0.027733,
+      "maquina_id": "M-02"
+    },
+    {
+      "contribuicao": 467.32559652873766,
+      "http": 200,
+      "latencia_s": 0.026755,
+      "maquina_id": "M-03"
+    },
+    {
+      "contribuicao": 643.0665338154906,
+      "http": 200,
+      "latencia_s": 0.02758,
+      "maquina_id": "M-04"
+    },
+    {
+      "contribuicao": 737.1420095506915,
+      "http": 200,
+      "latencia_s": 0.02698,
+      "maquina_id": "M-05"
+    },
+    {
+      "contribuicao": 801.7515591026458,
+      "http": 200,
+      "latencia_s": 0.027531,
+      "maquina_id": "M-06"
+    },
+    {
+      "contribuicao": 453.1159782534074,
+      "http": 200,
+      "latencia_s": 0.034799,
+      "maquina_id": "M-07"
+    }
+  ]
+}

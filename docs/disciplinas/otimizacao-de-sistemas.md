@@ -48,3 +48,8 @@ Os comandos `make subir-os`, `make testar-os`, `make integrar-os`, `make demo-os
 4. Preservar os resultados técnicos e acompanhar Kubernetes, streaming e observabilidade nos respectivos marcos de SD/ID.
 
 A implementação é local, sem AWS, e preserva os modelos, volumes, contratos e tags das entregas anteriores.
+
+
+## Compatibilidade com a entrega final de SD
+
+A [entrega final de SD](../entregas/sd-final.md) preserva o pipeline de aceite v1 e os contratos utilizados pela recomendação e pela auditoria matemática. O portal e o solver continuam em Compose; a implantação kind utiliza dados e credenciais independentes. As suítes de OS, as simulações e as auditorias de gradiente/Annealing foram verificadas novamente. As réplicas do HPA representam capacidade computacional, sem alterar a capacidade produtiva ou a formulação econômica. O artigo e os resultados científicos anteriores não foram modificados.

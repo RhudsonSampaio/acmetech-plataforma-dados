@@ -35,6 +35,17 @@ help:
 	  '  make demo-os            Demonstra a recomendação no portal' \
 	  '  make validar-portal     Valida cotação, carteira e auditorias reais' \
 	  '  make inspecionar-portal Inspeciona o portal em Chrome (Node e ws)' \
+	  '  make preparar-k8s       Confere ferramentas e gera credenciais locais ignoradas' \
+	  '  make subir-k8s          Implanta SD isolado em kind (sem usar volumes do Compose)' \
+	  '  make parar-k8s          Para os nós kind preservando dados e credenciais' \
+	  '  make status-k8s         Consulta nós, pods, HPA e volumes do kind' \
+	  '  make interfaces-k8s     Lista HTTPS/Swagger, Prometheus e Grafana locais' \
+	  '  make logs-k8s           Consulta logs SD; RASTRO=trace_id filtra a correlação' \
+	  '  make testar-sd-final    Executa regressões SD, ID e OS em arquivos próprios' \
+	  '  make regredir-compose-sd-final Verifica HTTP, lotes e interfaces no Compose' \
+	  '  make validar-sd-final   Valida fluxos, segurança e observabilidade no kind' \
+	  '  make carga-sd-final     Mede carga HTTP e aumento/redução do HPA' \
+	  '  make falhas-sd-final    Interrompe e restaura somente componentes do kind' \
 	  '  make diagramas          Regenera os três SVGs usando D2 e TALA' \
 	  '' \
 	  'Comercial: PYTHON_COMERCIAL, PERFIL_COMERCIAL, DADOS_COMERCIAIS, MODELO_COMERCIAL.' \
@@ -61,6 +72,7 @@ pipeline-bronze:
 
 interfaces:
 	@$(COMPOSE_SD) --profile id config --format json | python3 scripts/interfaces.py
+	@$(PYTHON_K8S) -m scripts.kubernetes interfaces
 
 inspecionar:
 	$(COMPOSE_SD) run --rm --no-deps ingestao python -c "import io, os, boto3, pandas as pd; from botocore.config import Config; s3=boto3.client('s3', endpoint_url=os.getenv('ENDPOINT_S3','http://seaweedfs:8333'), aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID','acmetech'), aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY','acmetech123'), config=Config(s3={'addressing_style':'path'})); bucket=os.getenv('BUCKET_S3','acmetech-lake'); objs=s3.list_objects_v2(Bucket=bucket, Prefix='bronze/sensores/').get('Contents', []); print('Objetos na Bronze de sensores:', len(objs)); [print(' -', o['Key'], o['Size'], 'bytes') for o in objs]; obj=s3.get_object(Bucket=bucket, Key=objs[-1]['Key']) if objs else None; print('\nAmostra do último lote:\n', pd.read_parquet(io.BytesIO(obj['Body'].read())).head(10).to_string(index=False)) if obj else None"
@@ -155,3 +167,46 @@ validar-portal:
 .PHONY: inspecionar-portal
 inspecionar-portal:
 	node scripts/inspecionar_portal.cjs
+
+
+PYTHON_K8S ?= python3
+EVIDENCIAS_SD_FINAL = $(CURDIR)/docs/entregas/sd-final
+.PHONY: preparar-k8s subir-k8s parar-k8s status-k8s interfaces-k8s logs-k8s testar-sd-final validar-sd-final carga-sd-final falhas-sd-final
+preparar-k8s:
+	$(PYTHON_K8S) -m scripts.kubernetes preparar
+
+subir-k8s:
+	$(PYTHON_K8S) -m scripts.kubernetes subir
+
+parar-k8s:
+	$(PYTHON_K8S) -m scripts.kubernetes parar
+
+status-k8s:
+	$(PYTHON_K8S) -m scripts.kubernetes status
+
+interfaces-k8s:
+	$(PYTHON_K8S) -m scripts.kubernetes interfaces
+
+logs-k8s:
+	$(PYTHON_K8S) -m scripts.kubernetes logs $(if $(RASTRO),--rastro $(RASTRO),)
+
+testar-sd-final:
+	@mkdir -p "$(EVIDENCIAS_SD_FINAL)"
+	$(COMPOSE_SD) run --build --rm --no-deps --user $$(id -u):$$(id -g) -v "$(EVIDENCIAS_SD_FINAL):/validacao" ferramentas-sd python -m pytest -q -p no:cacheprovider tests --junitxml=/validacao/junit-sd.xml
+	$(COMPOSE_SD) --profile os run --rm --no-deps --user $$(id -u):$$(id -g) -v "$(EVIDENCIAS_SD_FINAL):/validacao" otimizacao python -m pytest -q -p no:cacheprovider otimizacao/testes --junitxml=/validacao/junit-os.xml
+	$(COMPOSE_SD) --profile id run --rm --no-deps -v "$(EVIDENCIAS_SD_FINAL):/validacao" spark env PYTHONPATH=.:pipelines python -m pytest -q -p no:cacheprovider industrial/testes tests/test_fundacao.py --junitxml=/validacao/junit-id.xml
+
+validar-sd-final:
+	$(PYTHON_K8S) -m scripts.validar_sd_final integrar
+	$(PYTHON_K8S) -m scripts.validar_sd_final seguranca
+	$(PYTHON_K8S) -m scripts.validar_sd_final observabilidade
+
+carga-sd-final:
+	$(PYTHON_K8S) -m scripts.validar_sd_final carga
+
+falhas-sd-final:
+	$(PYTHON_K8S) -m scripts.validar_sd_final falhas
+
+.PHONY: regredir-compose-sd-final
+regredir-compose-sd-final:
+	$(COMPOSE_SD) -f docker-compose.yml -f infra/compose.sd-final-testes.yaml run --build --rm --no-deps --user $$(id -u):$$(id -g) ferramentas-sd python -m scripts.integrar_sd

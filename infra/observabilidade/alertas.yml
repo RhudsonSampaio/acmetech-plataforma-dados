@@ -1,0 +1,21 @@
+groups:
+  - name: acmetech-sd
+    rules:
+      - alert: AcmeTechServicoIndisponivel
+        expr: |
+          (sum by (servico) (up{job="acmetech-sd"}) == 0)
+          or absent(up{job="acmetech-sd",servico="gateway"})
+          or absent(up{job="acmetech-sd",servico="inferencia"})
+          or absent(up{job="acmetech-sd",servico="consumidor"})
+        for: 30s
+        labels:
+          severidade: critica
+        annotations:
+          summary: 'Serviço de SD sem alvos saudáveis'
+      - alert: AcmeTechErrosHTTP
+        expr: sum(rate(acmetech_http_requisicoes_total{status=~"5.."}[2m])) > 0.1
+        for: 30s
+        labels:
+          severidade: aviso
+        annotations:
+          summary: 'Falhas HTTP persistentes em SD'

@@ -1,0 +1,35 @@
+{
+  "cenario": "kind isolado / HTTPS",
+  "cotacoes_lote": 100,
+  "lote_id": "f17b34c2-a1b2-4286-b873-f23a2449ee2c",
+  "trace_id": "c0d3d0eaf4f84f4b924f3c1bca09ffba",
+  "probabilidade": 0.6209765855148246,
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "latencia_sincrona_ms": {
+    "n": 30,
+    "mediana": 10.957369500829373,
+    "p95": 20.166447000519838,
+    "maximo": 22.217457999431645
+  },
+  "lote_ate_conclusao_s": 1.5296757340001932,
+  "processamento_lote_ms": 14.420221999898786,
+  "reentrega": {
+    "particao": 0,
+    "offset_reentregue": 4,
+    "offset_confirmado": 5,
+    "processamentos_concluidos": 1,
+    "documentos": 1
+  },
+  "seguranca_http": {
+    "sem_token": 401,
+    "token_invalido": 401,
+    "host_invalido": 400,
+    "quantidade_invalida": 422,
+    "inelegibilidade": 422,
+    "corpo_excessivo": 413,
+    "metricas_publicas": 404,
+    "prometheus_sem_senha": 401
+  },
+  "concluido": true,
+  "executado_em": "2026-12-13T19:32:30.865609+00:00"
+}

@@ -4,7 +4,7 @@
 
 O problema consiste na precificação simultânea de uma carteira de cotações industriais B2B, sob incerteza comercial, cambial e de demanda regular, respeitando restrições produtivas e comerciais. O objetivo é maximizar a contribuição econômica esperada da carteira, integrando custo industrial, probabilidade de aceite e capacidade produtiva residual.
 
-Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica foi implementada para o cenário sintético da seção 15. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; inferência HTTP e lotes comerciais Kafka também estão validados no Checkpoint 2. A evolução industrial de ID está implementada e validada em cenário sintético; a otimização foi integrada na seção 15 e os experimentos Kubernetes continuam pendentes. As evidências estão nas seções 12 a 15.
+Integração de Dados (ID) deverá disponibilizar custos, informações de capacidade e demanda regular de uma fonte externa simulada. Sistemas Distribuídos (SD) deverá servir a regressão logística de aceite. Otimização de Sistemas (OS) deverá escolher conjuntamente os preços. A formulação econômica foi implementada para o cenário sintético da seção 15. A geração comercial, o treinamento e a avaliação offline de aceite foram implementados na primeira etapa de SD; inferência HTTP e lotes comerciais Kafka também estão validados no Checkpoint 2. A evolução industrial de ID está implementada e validada em cenário sintético; a otimização foi integrada na seção 15 e os experimentos Kubernetes de SD estão registrados na seção 16. As evidências estão nas seções 12 a 15.
 
 A unidade decisória é uma cotação de um SKU, com quantidade fixa e aceite integral ou recusa. Considera-se um horizonte produtivo comum previamente definido, com início, fim e duração registrados. Preços e custos são expressos em BRL por unidade de produto, na mesma base de tributos e descontos, a especificar. Capacidade e demanda devem se referir à mesma unidade fabril, recurso produtivo, unidade de medida e horizonte.
 
@@ -429,7 +429,7 @@ A capacidade em expectativa não garante atendimento em todas as realizações, 
 
 O [diagrama integrado D2](diagramas/arquitetura.d2) distingue a Fundação, a expansão industrial implementada e as integrações futuras; os contratos detalhados de custo e capacidade são definidos neste documento. A [Fundação](diagramas/fundacao.d2) continua representando apenas a base existente. Nenhum componente planejado passa a implementado por esta evolução documental.
 
-O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Gateway, serviço de inferência e lotes comerciais Kafka estão validados. O cenário fabril sintético, custos e capacidade consolidados estão implementados na Entrega 2; o solver está implementado na seção 15, enquanto streaming industrial definitivo e experimentos Kubernetes permanecem pendentes. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
+O [roadmap](roadmap.md) registra as atividades e critérios de validação. Referências por disciplina: [Integração de Dados](disciplinas/integracao-de-dados.md), [Sistemas Distribuídos](disciplinas/sistemas-distribuidos.md) e [Otimização de Sistemas](disciplinas/otimizacao-de-sistemas.md). Clientes/segmentos, gerador comercial e pipeline preditivo offline estão implementados, com desenvolvimento e experimental executados. Gateway, serviço de inferência e lotes comerciais Kafka estão validados. O cenário fabril sintético, custos e capacidade consolidados estão implementados na Entrega 2; o solver está implementado na seção 15, enquanto o streaming industrial definitivo permanece pendente e os experimentos Kubernetes de SD estão registrados na seção 16. Nenhuma data, tag acadêmica ou escopo histórico da Fundação é alterado por essa expansão.
 
 ## 11. Arquitetura distribuída e validade dos experimentos
 
@@ -441,7 +441,7 @@ A execução integralmente local é a decisão definitiva desta versão acadêmi
 
 O Makefile centraliza operação, testes, reprodução dos experimentos e, conforme implementadas, demonstrações por disciplina. `make help` lista apenas comandos existentes. O GitHub mantém código, configuração, documentação e evidências pequenas; grandes bases locais permanecem fora do Git. Containerização, configuração externa, dependências fixadas e API S3 preservam portabilidade futura, fora do escopo acadêmico atual.
 
-A Fundação, o pipeline comercial, gateway/inferência FastAPI e Kafka comercial com consumidor são as implementações existentes. A Entrega 2 acrescenta geração industrial em lote, Spark/Airflow e portal de indicadores. A seção 15 acrescenta otimização e recomendação no portal. Produtores independentes por fábrica via Kafka, Kubernetes/HPA e Prometheus/Grafana ainda precisam de implementação e evidência. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
+A Fundação, o pipeline comercial, gateway/inferência FastAPI e Kafka comercial com consumidor são as implementações existentes. A Entrega 2 acrescenta geração industrial em lote, Spark/Airflow e portal de indicadores. A seção 15 acrescenta otimização e recomendação no portal. Produtores independentes por fábrica via Kafka ainda precisam de implementação e evidência. Kubernetes/HPA e Prometheus/Grafana de SD foram validados na seção 16. O requisito de API externa de ID permanece, com tratamento de falha e alternativa local reproduzível; não estabelece dependência de infraestrutura de nuvem.
 
 ### 11.2. Controle experimental
 
@@ -470,7 +470,7 @@ Utilizar as mesmas carteiras, fábricas de atendimento fixas, custos, modelo e r
 | Recuperação | Tempo entre falha e restauração do serviço/consumo; identificar dados não recuperados, reprocessados e efeitos duplicados |
 | Recursos | CPU, memória, disco, tráfego e configuração de réplicas/nós durante o ensaio |
 | Reprodutibilidade e portabilidade | Reconciliar dados, modelos, contratos e resultado de uma cotação após restauração ou mudança de configuração local; outros ambientes ficam fora do escopo |
-| Recursos de execução | CPU, memória, disco e retenção por período/carga concluída, instrumentados com Prometheus e visualizados no Grafana quando implementados |
+| Recursos de execução | CPU, memória, disco e retenção por período/carga concluída, instrumentados com Prometheus e visualizados no Grafana para os serviços SD do kind |
 
 Latências entre processos requerem relógios sincronizados e incerteza de medição registrada; relógios monotônicos servem a durações dentro do mesmo processo, sem comparar origens distintas. Em lotes assíncronos, distinguir tempo de aceitação da submissão e tempo até o resultado final. Falhas e requisições sem conclusão devem ser reportadas, não excluídas silenciosamente dos percentis.
 
@@ -484,7 +484,7 @@ Atrasos ou ausência de telemetria podem tornar custos e capacidade desatualizad
 
 Os perfis de 10 mil, 500 mil e 5 milhões de cotações continuam escalas de geração e carga computacional. Associar eventos e cotações a uma instância econômica identificada, evitando que replay Kafka ou réplica de teste duplique demanda industrial, receita ou capacidade. Registrar separadamente histórico, taxa de submissão e dimensão da carteira otimizada.
 
-Comparações entre Compose e kind deverão explicitar recursos compartilhados, contenção, rede, colocação dos serviços e armazenamento. Desempenho em um host não demonstra disponibilidade entre hosts independentes. Implantação integrada, restauração e encerramento reproduzíveis permanecem pendentes; os ensaios locais de latência/recuperação de SD estão na seção 13; não há benchmark multinó ou garantia de recuperação física demonstrados. Os ganhos de contribuição da seção 15 são exclusivamente sintéticos.
+Comparações entre Compose e kind deverão explicitar recursos compartilhados, contenção, rede, colocação dos serviços e armazenamento. Desempenho em um host não demonstra disponibilidade entre hosts independentes. A implantação SD isolada, persistência e retomada estão registradas na seção 16; a tolerância à perda física do host não foi demonstrada; os ensaios locais de latência/recuperação de SD estão na seção 13; há ensaio exploratório multinó de SD no mesmo host, sem garantia de recuperação física. Os ganhos de contribuição da seção 15 são exclusivamente sintéticos.
 
 ### 11.5. Prazo interno e preservação das evidências
 
@@ -605,3 +605,28 @@ Comparam-se estratégias comerciais (markup de 35% sobre CPV, individual e conju
 As 30 repetições variam carteiras e sementes, preservando a mesma carteira entre métodos. Não isolam somente a aleatoriedade do SA em uma instância fixa. A simulação complementar usa 5.000 vetores uniformes comuns entre estratégias por carteira, com aceites integrais Bernoulli independentes. A frequência de qualquer excesso entre sete recursos pode ser elevada mesmo com viabilidade em expectativa; não é uma garantia operacional.
 
 A [entrega técnica](entregas/otimizacao-de-sistemas.md) registra reprodução e integração. Resultados completos, contagens de viabilidade, dispersão, tabelas LaTeX e quatro figuras estão em [os-v1](resultados/os-v1/). As limitações do modelo v1 e da exclusividade intragrupo são preservadas; não houve retreinamento. O artigo definitivo e a política para risco produtivo permanecem pendentes.
+
+
+## 16. Validação distribuída da entrega final de SD
+
+Em 13/12/2026, os serviços comerciais foram implantados em um kind com um control-plane e dois workers, isolados da plataforma Compose. A [entrega final](entregas/sd-final.md) registra versões, recursos, configurações, métricas e limitações; o [ADR-006](adr/006-kubernetes-local-seguranca-e-observabilidade.md) define segurança e observabilidade. O modelo de aceite v1, os contratos comerciais, as entradas industriais e os algoritmos de OS permanecem preservados.
+
+### 16.1 Unidade experimental e protocolo
+
+A unidade experimental de infraestrutura é a execução de requisições HTTP e lotes comerciais de até 100 cotações. Essas requisições exercitam o modelo existente; não acrescentam demanda industrial, não alimentam treinamento e não modificam as carteiras econômicas de OS. O HPA varia somente o número de réplicas do serviço de inferência. CPU de referência de 100m e alvo de 60% são parâmetros operacionais do ensaio, sem interpretação produtiva ou econômica.
+
+Registrar a concorrência, duração, códigos HTTP, latências observadas no cliente e a série temporal de réplicas/utilização retornada pelo HPA. Verificar crescimento e redução sem carga artificial de CPU. A latência síncrona inclui TLS, gateway e inferência; o tempo de lote distingue processamento no consumidor e espera ponta a ponta. São medições exploratórias de uma máquina com serviços Compose concorrentes, sem inferência estatística de ganho de desempenho ou SLA.
+
+Os ensaios de falha interrompem consumidor, inferência e broker, recriam pods e verificam persistência. Distinguir requisição recusada, lote persistido ainda não publicado, execução em retentativa e resultado concluído. A outbox é testada pela interface de loopback do pod quando a readiness retira o gateway do serviço público; isso não representa disponibilidade pública durante falha da dependência. A recuperação deve preservar UUID/hash, correlação, número de resultados e contagem única de conclusão, com confirmação Kafka posterior à persistência.
+
+### 16.2 Integridade e observabilidade
+
+Comparar probabilidades dos fluxos síncrono e assíncrono sob os mesmos atributos, exigir o hash do artefato e preservar as validações de elegibilidade. Não retreinar nem recalibrar o modelo para obter melhor resultado de infraestrutura. A rejeição de credenciais, operações não autorizadas e tráfego indevido é validada separadamente da qualidade probabilística do modelo.
+
+Usar métricas com labels limitados a serviço, rota, método e status; a identificação individual fica nos logs JSON e nos cabeçalhos de correlação. `traceparent` acompanha o caminho gateway–inferência e gateway–outbox–Kafka–consumidor–inferência. O dashboard consulta métricas reais; o rastreamento utiliza logs correlacionados, sem backend externo de spans.
+
+Os testes de regressão de ID/OS, as simulações e as auditorias matemáticas do portal verificam compatibilidade com o novo transporte. Conferir hashes dos arquivos protegidos e inventário do Lakehouse antes/depois. O incidente real de disco interrompeu um ensaio; a evidência é mantida, a carga foi repetida após a recuperação e o preparo passou a verificar a partição do Docker. Não comparar o ensaio interrompido com uma execução estável como se fossem repetições equivalentes.
+
+### 16.3 Limites de validade
+
+Nós kind são containers no mesmo host, sem independência física. MongoDB e Kafka únicos dependem de reinício e persistência local; volumes não são backup ou tolerância à perda do disco. O HPA demonstra uma resposta operacional às métricas, sem garantir redução de latência, escalabilidade linear ou capacidade industrial adicional. O TLS local autoassinado, as exceções do Metrics Server e a autenticação interna limitada ao ambiente de demonstração estão explicitados na entrega. Streaming industrial, API externa e alertas de processo continuam sob a Entrega 3 de ID.

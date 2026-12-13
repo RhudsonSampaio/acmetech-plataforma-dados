@@ -1,0 +1,69 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kafka-init
+  namespace: acmetech-sd
+spec:
+  backoffLimit: 6
+  template:
+    metadata:
+      labels:
+        app: kafka-init
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: acmetech-sd-worker2
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: init
+        image: apache/kafka:3.9.0
+        command:
+        - /bin/sh
+        - /config/inicializar-kafka.sh
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 384Mi
+        env:
+        - name: KAFKA_HEAP_OPTS
+          value: -Xms64m -Xmx192m
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: config
+          mountPath: /config
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: kafka-admin
+            path: kafka-admin
+      - name: config
+        configMap:
+          name: kafka-config
+      - name: tmp
+        emptyDir: {}

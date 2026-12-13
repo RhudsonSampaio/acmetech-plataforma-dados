@@ -39,13 +39,13 @@ Executar a plataforma integralmente local: Compose para os serviços e Kubernete
 
 Preservar o Checkpoint 2 de 04/12 e a entrega final de 14/12. A meta interna é concluir a versão final integrada em 06/12/2026, incluindo requisitos tecnológicos e científicos. Planejar ensaios de vazão/latência, parada de produtor, reinício de consumidor e falhas de pod/nó/broker. Reportar lag, perdas, duplicatas, persistência e recuperação; nós kind no mesmo host e broker único não comprovam alta disponibilidade física. Prometheus e Grafana deverão sustentar a observabilidade, junto a logs e rastros.
 
-Containerizar/versionar serviços, externalizar configurações/credenciais e definir volumes e restauração. A validação final inclui armazenamento, pipelines, inferência, otimização e interface de precificação via localhost. Centralizar comandos no Makefile e ampliar `make help` conforme implementações validadas; alvos kind ainda não existem; `make demo-sd` e `make integrar-sd` demonstram este checkpoint. Preservar etapas intermediárias com tags, documentação, testes e evidências. Após domingo, priorizar submissões, apresentações, estudos e correções, mantendo pendências explícitas.
+Containerizar/versionar serviços, externalizar configurações/credenciais e definir volumes e restauração. A validação final inclui armazenamento, pipelines, inferência, otimização e interface de precificação via localhost. Centralizar comandos no Makefile e ampliar `make help` conforme implementações validadas; alvos kind estão disponíveis na entrega final; `make demo-sd` e `make integrar-sd` demonstram este checkpoint. Preservar etapas intermediárias com tags, documentação, testes e evidências. Após domingo, priorizar submissões, apresentações, estudos e correções, mantendo pendências explícitas.
 
 ## Implementação existente
 
 O [Compose da Fundação](../../docker-compose.yml) executa MongoDB, SeaweedFS, ingestão e Mongo Express. Esse ambiente fornece uma base local para ID e foi preservado. O mesmo Compose padrão também executa gateway, inferência, consumidor, Kafka/KRaft e Kafka UI; cada serviço Python de SD possui Dockerfile próprio. O pipeline offline também continua disponível, sem retreinamento.
 
-Gateway e inferência são serviços independentes com health checks; manifestos Kubernetes, HPA e observabilidade distribuída continuam pendentes. As interfaces Mongo Express e SeaweedFS permitem inspeção local, sem substituir a observabilidade prevista para SD.
+Gateway e inferência são serviços independentes com health checks; a entrega final acrescenta manifestos Kubernetes, HPA, segurança e observabilidade em ambiente isolado. As interfaces Mongo Express e SeaweedFS permitem inspeção local, sem substituir a observabilidade prevista para SD.
 
 ### Primeira etapa do Checkpoint 2 — validada offline
 
@@ -61,7 +61,7 @@ No teste experimental, log loss 0,633460, Brier 0,221715 e ROC-AUC 0,689341, con
 
 [Entrega](../entregas/checkpoint-2.md): inferência e gateway FastAPI independentes, Swagger local, Kafka 3.9.0 em KRaft, consumidor e Kafka UI. Lotes usam outbox MongoDB, identificação por UUID/hash, posse com token, persistência antes do commit, deduplicação e quarentena. O contrato recebe preços candidato/referência e fábrica previamente atribuída; não escolhe a unidade nem otimiza preço.
 
-`make testar-sd` executa todos os testes; `make integrar-sd` compara fluxos, verifica offsets e interfaces; `make demo-sd` mede latência/lote. O roteiro separado de falhas interrompe e restaura serviços sem apagar volumes. Bases comerciais estão publicadas no SeaweedFS por versão, perfil e instância. Broker único não demonstra alta disponibilidade; tópicos industriais, Kubernetes/HPA e Prometheus/Grafana permanecem futuros.
+`make testar-sd` executa todos os testes; `make integrar-sd` compara fluxos, verifica offsets e interfaces; `make demo-sd` mede latência/lote. O roteiro separado de falhas interrompe e restaura serviços sem apagar volumes. Bases comerciais estão publicadas no SeaweedFS por versão, perfil e instância. No escopo desse checkpoint, broker único não demonstra alta disponibilidade; Kubernetes/HPA e Prometheus/Grafana foram acrescentados na entrega final, e os tópicos industriais permanecem futuros.
 
 ## Próximas etapas
 
@@ -71,9 +71,9 @@ No teste experimental, log loss 0,633460, Brier 0,221715 e ROC-AUC 0,689341, con
 4. Ampliar proteção e limites operacionais do gateway/inferência já implementados, conforme requisitos da entrega final.
 5. Ampliar experimentos Kafka, retenção/recuperação e dimensionamento; definir tópicos industriais próprios sem misturar contratos.
 6. Preservar o Checkpoint 2 validado, seus comandos Make, testes, evidências e tag, sem alterar os marcos anteriores.
-7. Implantar em Kubernetes, configurar HPA e validar comportamento sob carga e falhas.
-8. Incorporar segurança e observabilidade; definir e medir metas de latência, vazão e disponibilidade.
-9. Integrar a inferência com OS para avaliação de preços candidatos; acordar limites de chamadas e estratégia de uso em experimentos.
+7. Preservar a implantação Kubernetes/HPA validada na entrega final e reproduzir seus ensaios a cada alteração operacional.
+8. Acompanhar segurança e observabilidade implantadas; estabelecer metas além das medições exploratórias, sem tratar os resultados locais como SLA.
+9. Preservar a integração da inferência com OS para avaliação de preços candidatos; acordar limites de chamadas e estratégia de uso em experimentos.
 10. Avaliar os perfis de carga do gerador, identificando réplicas computacionais e medindo vazão, tempo e memória; registrar o tamanho de cada carteira otimizada separadamente do histórico de 36 meses.
 
 A integração depende de contratos compatíveis entre preço, contexto comercial e versão do modelo. O uso eventual de Kafka pelo streaming de ID exige acordo específico de tópicos e esquemas. Critérios de validação no [roadmap](../roadmap.md).
@@ -87,3 +87,14 @@ A [Entrega 2 de ID](../entregas/entrega-2.md) acrescenta recursos sintéticos na
 ## Integração validada com OS
 
 A [etapa de OS](../entregas/otimizacao-de-sistemas.md) congela a Gold da Entrega 2 e reutiliza o modelo de aceite v1, sem retreinamento ou mudança dos contratos anteriores. O portal já recomenda preços com fábrica e recurso fixos, compara estratégias e informa inviabilidade e sobrecarga simulada. Compromissos regulares da ACME permanecem fora da carteira. A hipótese probabilística do aceite intragrupo é preservada explicitamente nesta versão, sem tornar toda nova cotação obrigatória. Artigo e revisão final de OS permanecem pendentes. Os prazos oficiais e a meta interna de 06/12 são mantidos.
+
+
+## Entrega final — 14/12/2026
+
+A [validação de 13/12](../entregas/sd-final.md) disponibiliza kind 0.30.0/Kubernetes 1.34.0 com três nós, namespace e dados independentes do Compose. Gateway, inferência e consumidor têm duas réplicas distribuídas entre workers, requests/limits, probes e PDBs. O HPA usa Metrics Server para variar a inferência entre duas e quatro réplicas sob carga HTTP real. O pipeline e o contrato de predição permanecem os mesmos.
+
+A segurança inclui entrada HTTPS local, token obrigatório no gateway e na inferência do kind, host permitido, limites de corpo/taxa, MongoDB com usuário de aplicação, Kafka SASL/ACLs, Pod Security restricted e Calico/NetworkPolicies com negação por padrão. Segredos gerados ficam fora do Git e são montados conforme a necessidade de cada serviço. O Compose preserva as chamadas de OS e publica suas interfaces somente no loopback.
+
+Prometheus coleta métricas HTTP, duração, processo e eventos de lotes; o Grafana recebe dashboard provisionado. Logs JSON e cabeçalhos de correlação acompanham HTTP, outbox, Kafka e consumidor. Foram verificadas rejeições de segurança, bloqueio de tráfego indevido, retentativas, confirmação após persistência e reentrega sem duplicação lógica. As limitações de um host, broker/MongoDB únicos e TLS local constam no relatório.
+
+Operação: `make subir-k8s`, `make status-k8s`, `make interfaces-k8s`, `make logs-k8s`, `make validar-sd-final`, `make carga-sd-final`, `make falhas-sd-final` e `make parar-k8s`. `make testar-sd-final` executa as regressões e `make regredir-compose-sd-final` preserva as evidências antigas. Decisões no [ADR-006](../adr/006-kubernetes-local-seguranca-e-observabilidade.md). As etapas antigas e suas tags permanecem preservadas; futuras extensões devem partir desses contratos e evidências.

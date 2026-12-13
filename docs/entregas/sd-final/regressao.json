@@ -1,0 +1,33 @@
+{
+  "fontes_protegidas": 118,
+  "fontes_alteradas": [],
+  "suites": {
+    "sd": {
+      "tests": 62.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 2.533
+    },
+    "id": {
+      "tests": 23.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 16.265
+    },
+    "os": {
+      "tests": 51.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0,
+      "time": 13.543
+    }
+  },
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "tags": [
+    "8e3f77dfe87f7f2370a301417b3eb0248a39dfc8 refs/tags/checkpoint-2",
+    "faf104655f5603493f6a87e79ed0111bc6037323 refs/tags/entrega-1",
+    "4b59445f4e72bd3861e7be89d0d24b3a741a7865 refs/tags/entrega-2"
+  ]
+}

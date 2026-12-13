@@ -12,6 +12,7 @@ from pymongo.errors import PyMongoError
 from sd.swagger import DIRETORIO as swagger_ui_path
 
 from sd.configuracao import Configuracao
+from sd.observabilidade import instrumentar
 from sd.contratos import Lote, Predicao, ResultadoLote, SolicitacaoInferencia
 from sd.http import ClienteInferencia, entrada_invalida
 from sd.mensageria import Publicador, executar_outbox
@@ -26,6 +27,7 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
         app.state.repo = repositorio or Repositorio(config)
         app.state.repo.preparar()
         app.state.publicador = publicador or Publicador(config)
+        app.state.publicador.telemetria = app.state.telemetria
         app.state.cliente = cliente or ClienteInferencia(config)
         parada = Event()
         thread = Thread(
@@ -121,6 +123,7 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
             raise HTTPException(404, "Lote não encontrado.")
         return app.state.repo.apresentar(registro)
 
+    instrumentar(app, "gateway")
     return app
 
 

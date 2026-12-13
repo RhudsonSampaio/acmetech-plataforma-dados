@@ -21,3 +21,21 @@ class Configuracao:
     def __post_init__(self):
         if min(self.timeout, self.intervalo, self.max_tentativas) <= 0:
             raise ValueError("Timeout, intervalo e tentativas devem ser positivos.")
+
+
+def opcoes_kafka(config):
+    opcoes = {"bootstrap.servers": config.kafka}
+    caminho = os.getenv("SD_KAFKA_CREDENCIAIS_ARQUIVO")
+    if caminho:
+        import json
+
+        segredo = json.loads(Path(caminho).read_text())
+        opcoes.update(
+            {
+                "security.protocol": "SASL_PLAINTEXT",
+                "sasl.mechanism": "PLAIN",
+                "sasl.username": segredo["usuario"],
+                "sasl.password": segredo["senha"],
+            }
+        )
+    return opcoes

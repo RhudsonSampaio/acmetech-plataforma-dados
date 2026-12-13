@@ -1,0 +1,4 @@
+services:
+  ferramentas-sd:
+    volumes:
+      - ./docs/entregas/sd-final:/evidencias

@@ -1,0 +1,53 @@
+{
+  "alvos": [
+    {
+      "servico": "gateway",
+      "pod": "gateway-664cbbdd5f-b92ls",
+      "saude": "up"
+    },
+    {
+      "servico": "inferencia",
+      "pod": "inferencia-768c66c8dd-xgtsp",
+      "saude": "up"
+    },
+    {
+      "servico": "consumidor",
+      "pod": "consumidor-58bc8989f5-wwl9l",
+      "saude": "up"
+    },
+    {
+      "servico": "gateway",
+      "pod": "gateway-664cbbdd5f-qq6tp",
+      "saude": "up"
+    },
+    {
+      "servico": "consumidor",
+      "pod": "consumidor-58bc8989f5-cn5rn",
+      "saude": "up"
+    },
+    {
+      "servico": "inferencia",
+      "pod": "inferencia-768c66c8dd-x4wgv",
+      "saude": "up"
+    }
+  ],
+  "dashboard_uid": "acmetech-sd",
+  "paineis": 8,
+  "requisicoes_observadas": [
+    {
+      "metric": {},
+      "value": [
+        1797191387.042,
+        "145179"
+      ]
+    }
+  ],
+  "eventos_correlacionados": 65,
+  "servicos_rastreados": [
+    "consumidor",
+    "gateway",
+    "inferencia"
+  ],
+  "concluido": true,
+  "executado_em": "2026-12-13T19:49:47.043589+00:00"
+}

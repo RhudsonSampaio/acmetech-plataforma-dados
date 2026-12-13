@@ -72,3 +72,8 @@ Dependências e critérios no [roadmap](../roadmap.md). A meta interna de 06/12/
 ## Integração validada com OS
 
 A [etapa de OS](../entregas/otimizacao-de-sistemas.md) congela a Gold da Entrega 2 e reutiliza o modelo de aceite v1, sem retreinamento ou mudança dos contratos anteriores. O portal já recomenda preços com fábrica e recurso fixos, compara estratégias e informa inviabilidade e sobrecarga simulada. Compromissos regulares da ACME permanecem fora da carteira. A hipótese probabilística do aceite intragrupo é preservada explicitamente nesta versão, sem tornar toda nova cotação obrigatória. Artigo e revisão final de OS permanecem pendentes. Os prazos oficiais e a meta interna de 06/12 são mantidos.
+
+
+## Compatibilidade com a entrega final de SD
+
+A [entrega final de SD](../entregas/sd-final.md), validada em 13/12, executa inferência e lotes comerciais em kind isolado, com dados próprios e Prometheus/Grafana. O Compose de ID, o catálogo, os Parquets, a Gold e o portal permanecem preservados. As regressões industriais são executadas novamente sem reprocessar os lotes históricos. O monitoramento implementado cobre os serviços comerciais; não antecipa o streaming, a API externa ou os alertas de anomalias industriais previstos para 17/12.

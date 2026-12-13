@@ -35,3 +35,4 @@ typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
 uvicorn==0.34.0
+prometheus-client==0.22.1

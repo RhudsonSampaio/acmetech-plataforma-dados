@@ -1,0 +1,60 @@
+{
+  "cenarios": {
+    "consumidores_interrompidos": {
+      "lote_id": "fe7b4f5d-eeba-4ca7-8b04-6632894d89c6",
+      "estado_interrompido": {
+        "status": "na_fila",
+        "tentativas": 0,
+        "processamentos_concluidos": 0,
+        "resultados": 0
+      },
+      "recuperacao_s": 1.895437901999685,
+      "processamentos_concluidos": 1
+    },
+    "inferencia_indisponivel": {
+      "lote_id": "f9a9f28b-18c4-4340-b9ec-69cf544dde00",
+      "submissao_diagnostica": "loopback do pod; gateway público fora de readiness",
+      "estado_interrompido": {
+        "status": "processando",
+        "tentativas": 1,
+        "processamentos_concluidos": 0,
+        "resultados": 0
+      },
+      "http_durante_falha": 504,
+      "recuperacao_s": 8.284261737000634,
+      "tentativas": 3,
+      "processamentos_concluidos": 1
+    },
+    "kafka_interrompido_outbox": {
+      "lote_id": "57dc3746-4b82-4c61-8b24-2e7dd423ab25",
+      "submissao_diagnostica": "loopback do pod",
+      "estado_interrompido": {
+        "status": "pendente_publicacao",
+        "tentativas": 0,
+        "processamentos_concluidos": 0,
+        "resultados": 0
+      },
+      "recuperacao_s": 15.83763935999923,
+      "processamentos_concluidos": 1
+    },
+    "mongodb_recriado": {
+      "lote_preservado": "57dc3746-4b82-4c61-8b24-2e7dd423ab25",
+      "recuperacao_s": 5.56332164000014,
+      "estado_apos": {
+        "status": "concluido",
+        "tentativas": 1,
+        "processamentos_concluidos": 1,
+        "resultados": 1
+      }
+    },
+    "replica_inferencia_recriada": {
+      "pod_removido": "inferencia-768c66c8dd-dcdbr",
+      "http": {
+        "200": 40
+      },
+      "recuperacao_s": 6.589771396998913
+    }
+  },
+  "concluido": true,
+  "executado_em": "2026-12-13T19:34:02.829204+00:00"
+}

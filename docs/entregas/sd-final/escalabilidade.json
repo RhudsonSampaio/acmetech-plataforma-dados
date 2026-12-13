@@ -1,0 +1,3766 @@
+{
+  "carga": {
+    "duracao_s": 150.04979353499948,
+    "concorrencia": 12,
+    "requisicoes": 35663,
+    "codigos": {
+      "200": 35662,
+      "503": 1
+    },
+    "requisicoes_s": 237.67443566446173,
+    "latencia_ms": {
+      "mediana": 50.02356799923291,
+      "p95": 79.77519999985816,
+      "maximo": 170.0368959991465
+    }
+  },
+  "carga_sem_erros": false,
+  "replicas_iniciais": 2,
+  "maximo_replicas_prontas": 4,
+  "replicas_finais": 2,
+  "amostras": [
+    {
+      "instante": "2026-12-13T19:41:44.082536+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:38:29Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-13T19:38:59Z"
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:35:18Z",
+            "lastUpdateTime": "2026-12-13T19:35:18Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 16,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "updatedReplicas": 2
+      }
+    },
+    {
+      "instante": "2026-12-13T19:41:44.375794+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:38:29Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-13T19:38:59Z"
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:35:18Z",
+            "lastUpdateTime": "2026-12-13T19:35:18Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 16,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "updatedReplicas": 2
+      }
+    },
+    {
+      "instante": "2026-12-13T19:41:49.481600+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:38:29Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-13T19:38:59Z"
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:35:18Z",
+            "lastUpdateTime": "2026-12-13T19:35:18Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 16,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "updatedReplicas": 2
+      }
+    },
+    {
+      "instante": "2026-12-13T19:41:54.591997+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:38:29Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-13T19:38:59Z"
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:35:18Z",
+            "lastUpdateTime": "2026-12-13T19:35:18Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 16,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "updatedReplicas": 2
+      }
+    },
+    {
+      "instante": "2026-12-13T19:41:59.695308+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:38:29Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-13T19:38:59Z"
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:35:18Z",
+            "lastUpdateTime": "2026-12-13T19:35:18Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 16,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "updatedReplicas": 2
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:04.795906+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "the HPA controller was able to update the target scale to 4",
+            "reason": "SucceededRescale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:00Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 108,
+                "averageValue": "108m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:00Z",
+            "lastUpdateTime": "2026-12-13T19:42:00Z",
+            "message": "Deployment does not have minimum availability.",
+            "reason": "MinimumReplicasUnavailable",
+            "status": "False",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 2,
+        "replicas": 4,
+        "unavailableReplicas": 2,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:10.528196+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "the HPA controller was able to update the target scale to 4",
+            "reason": "SucceededRescale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:00Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 108,
+                "averageValue": "108m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:15.638500+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "the HPA controller was able to update the target scale to 4",
+            "reason": "SucceededRescale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:00Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 108,
+                "averageValue": "108m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:20.803387+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 962,
+                "averageValue": "962m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:25.911201+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 962,
+                "averageValue": "962m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:31.277540+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 653,
+                "averageValue": "653m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:36.473401+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 653,
+                "averageValue": "653m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:41.671921+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 653,
+                "averageValue": "653m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:46.900210+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:52.710759+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:42:57.821732+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:02.928944+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:08.318163+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:13.427816+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:18.531645+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 500,
+                "averageValue": "500m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:23.640376+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 500,
+                "averageValue": "500m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:28.742242+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 500,
+                "averageValue": "500m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:33.970628+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:39.077324+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:44.183163+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:49.287677+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:54.403631+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:43:59.512609+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:04.617214+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:09.758735+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:14.977872+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:20.072038+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:25.338604+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:30.428752+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 501,
+                "averageValue": "501m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:35.545955+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 384,
+                "averageValue": "384m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:40.636666+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 384,
+                "averageValue": "384m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:45.725536+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 384,
+                "averageValue": "384m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:51.441247+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 143,
+                "averageValue": "143m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:44:56.551954+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:15Z",
+            "message": "the desired replica count is more than the maximum replica count",
+            "reason": "TooManyReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 143,
+                "averageValue": "143m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:01.648873+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:06.863629+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:11.955709+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:17.156221+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:22.248493+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:27.339211+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:32.457452+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:37.743310+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:42.951643+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:01Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 4,
+        "lastScaleTime": "2026-12-13T19:42:00Z"
+      },
+      "deployment": {
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 17,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "updatedReplicas": 4
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:48.058524+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "the HPA controller was able to update the target scale to 3",
+            "reason": "SucceededRescale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:46Z",
+            "message": "the desired replica count is decreasing faster than the maximum scale rate",
+            "reason": "ScaleDownLimit",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 3,
+        "lastScaleTime": "2026-12-13T19:45:46Z"
+      },
+      "deployment": {
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 18,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:53.146774+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "the HPA controller was able to update the target scale to 3",
+            "reason": "SucceededRescale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:46Z",
+            "message": "the desired replica count is decreasing faster than the maximum scale rate",
+            "reason": "ScaleDownLimit",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 3,
+        "lastScaleTime": "2026-12-13T19:45:46Z"
+      },
+      "deployment": {
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 18,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+      }
+    },
+    {
+      "instante": "2026-12-13T19:45:58.246019+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "the HPA controller was able to update the target scale to 3",
+            "reason": "SucceededRescale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:46Z",
+            "message": "the desired replica count is decreasing faster than the maximum scale rate",
+            "reason": "ScaleDownLimit",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 4,
+        "desiredReplicas": 3,
+        "lastScaleTime": "2026-12-13T19:45:46Z"
+      },
+      "deployment": {
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 18,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+      }
+    },
+    {
+      "instante": "2026-12-13T19:46:03.335614+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:46Z",
+            "message": "the desired replica count is decreasing faster than the maximum scale rate",
+            "reason": "ScaleDownLimit",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 3,
+        "desiredReplicas": 3,
+        "lastScaleTime": "2026-12-13T19:45:46Z"
+      },
+      "deployment": {
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 18,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+      }
+    },
+    {
+      "instante": "2026-12-13T19:46:08.695342+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:46Z",
+            "message": "the desired replica count is decreasing faster than the maximum scale rate",
+            "reason": "ScaleDownLimit",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 3,
+        "desiredReplicas": 3,
+        "lastScaleTime": "2026-12-13T19:45:46Z"
+      },
+      "deployment": {
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 18,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+      }
+    },
+    {
+      "instante": "2026-12-13T19:46:13.786007+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:46Z",
+            "message": "the desired replica count is decreasing faster than the maximum scale rate",
+            "reason": "ScaleDownLimit",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 3,
+        "desiredReplicas": 3,
+        "lastScaleTime": "2026-12-13T19:45:46Z"
+      },
+      "deployment": {
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 18,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+      }
+    },
+    {
+      "instante": "2026-12-13T19:46:18.899137+00:00",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:53Z",
+            "message": "the HPA controller was able to update the target scale to 2",
+            "reason": "SucceededRescale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:33:57Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:45:46Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 2,
+                "averageValue": "2m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 3,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-13T19:46:16Z"
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-13T19:09:38Z",
+            "lastUpdateTime": "2026-12-13T19:30:58Z",
+            "message": "ReplicaSet \"inferencia-768c66c8dd\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-13T19:42:06Z",
+            "lastUpdateTime": "2026-12-13T19:42:06Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 19,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "updatedReplicas": 2
+      }
+    }
+  ],
+  "concluido": true,
+  "executado_em": "2026-12-13T19:46:19.191117+00:00"
+}

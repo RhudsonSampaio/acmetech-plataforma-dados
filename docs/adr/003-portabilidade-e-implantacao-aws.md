@@ -1,6 +1,6 @@
 # ADR-003: Arquitetura Distribuída, Execução Local e Portabilidade
 
-* **Status:** Aceito; execução integralmente local é a decisão definitiva desta versão acadêmica. A plataforma integrada ainda não está implementada.
+* **Status:** Aceito; execução integralmente local é a decisão definitiva desta versão acadêmica. A plataforma local integra ID/OS e os serviços comerciais; streaming industrial permanece pendente.
 * **Data:** 2026-12-04
 * **Contexto:** A AcmeTech representa matriz e duas filiais com produtores independentes, processamento analítico e precificação centralizados. A Fundação já executa MongoDB, SeaweedFS e ingestão Bronze em Docker Compose; SD dispõe de geração comercial, regressão logística e serviços do Checkpoint 2 validados localmente. A estratégia anterior de implantação final na AWS é substituída pela execução integralmente local, sem dependência de créditos, contas ou serviços externos de infraestrutura. O caminho deste arquivo é mantido para preservar links e histórico do ADR.
 
@@ -18,8 +18,8 @@
 | Inferência | Scikit-learn em serviço FastAPI containerizado | Pipeline, gateway e inferência validados sem retreinamento |
 | Otimização | Python em serviço local containerizado | Gradiente com penalidades, SA e experimentos implementados |
 | Execução de serviços | Docker Compose | Fundação, SD e perfil id com Spark/Airflow/portal implementados; integração final pendente |
-| Replicação e recuperação | Kubernetes local com kind e HPA | Pendente |
-| Observabilidade | Prometheus e Grafana, logs e rastreabilidade | Pendente |
+| Replicação e recuperação | Kubernetes local com kind e HPA | SD validado em três nós isolados; HPA de inferência e recuperação |
+| Observabilidade | Prometheus e Grafana, logs e rastreabilidade | SD validado com métricas, dashboard e logs correlacionados |
 | Precificação | Interface web acessível via localhost | Indicadores e recomendação experimental de preços implementados |
 | Operação e versionamento | Makefile e GitHub | Makefile e repositório existentes; comandos evoluem com as implementações |
 
@@ -29,7 +29,7 @@ Kafka deverá separar telemetria e lotes comerciais por contratos/tópicos. O en
 
 Docker Compose sustenta a operação local. Kubernetes com kind atende aos requisitos acadêmicos de replicação, escalabilidade, HPA e recuperação; não é eliminado pela retirada da nuvem. Dimensionar workers, brokers e réplicas à CPU, memória e disco disponíveis. Registrar a topologia realmente executada e qualquer ensaio não realizado. Não reduzir os critérios de conclusão apenas porque o host tem recursos limitados.
 
-Definir a responsabilidade e o endpoint de cada serviço em Compose e kind, sem duplicar gravações ou consumidores com efeitos não controlados. Nós kind no mesmo host permitem experimentos de falha lógica, sem demonstrar disponibilidade entre hosts físicos independentes. A configuração multinó e a persistência ainda precisam de implementação e evidência.
+Definir a responsabilidade e o endpoint de cada serviço em Compose e kind, sem duplicar gravações ou consumidores com efeitos não controlados. Nós kind no mesmo host permitem experimentos de falha lógica, sem demonstrar disponibilidade entre hosts físicos independentes. A configuração multinó e a persistência de SD foram validadas na entrega final, com dados independentes do Compose.
 
 ### Operação centralizada pelo Makefile
 
@@ -71,7 +71,7 @@ Preservar etapas intermediárias com documentação específica, testes, evidên
 
 * **Positivas:** operação local reproduzível, sem custos ou permissões de nuvem, comandos centralizados e evidências acadêmicas versionadas no GitHub; contratos preservam portabilidade futura.
 * **Negativas:** recursos do host são compartilhados, exigindo dimensionamento e controle de contenção; falha física do host afeta toda a plataforma, mesmo com múltiplos nós kind.
-* **Pendências:** implementar os serviços restantes de ID/OS, Kubernetes/HPA, Prometheus/Grafana, segurança, persistência/recuperação e interface; validar integração e experimentos. A mudança documental não comprova execução desses componentes.
+* **Pendências:** streaming industrial, API externa e validações adicionais da Entrega 3 de ID. Kubernetes/HPA, observabilidade, controles de segurança e recuperação de SD estão na entrega final; portabilidade futura e backup fora do host não foram demonstrados.
 
 
 ## Evidência posterior: Entrega 2 de ID
@@ -82,3 +82,10 @@ O perfil `id` acrescenta Spark, Airflow, PostgreSQL e portal industrial, com lim
 ## Evidência posterior: Otimização de Sistemas
 
 O perfil `os` acrescenta serviço de recomendação e integra a precificação ao portal existente. O [ADR-005](005-otimizacao-comercial-com-penalidades.md) registra métodos, congelamento e validação de viabilidade. Makefile cobre subida, testes, experimentos e demonstração. Não altera o modelo v1, os volumes ou as tags anteriores. Artigo, revisão final e requisitos pendentes de Kubernetes/streaming/observabilidade seguem seus respectivos marcos.
+
+
+## Evolução validada — entrega final de SD
+
+Em 13/12/2026, a [entrega final](../entregas/sd-final.md) valida Kubernetes local, HPA, segurança, observabilidade e recuperação, conforme o [ADR-006](006-kubernetes-local-seguranca-e-observabilidade.md). O Compose permanece como ambiente de ID/OS e o kind executa cópias isoladas dos serviços de SD. Credenciais, MongoDB, Kafka e volumes são próprios, sem duplicar o consumo da instância operacional.
+
+Os três nós kind têm limites agregados de 6 CPUs/7,5 GiB. A preparação verifica RAM e a partição efetivamente usada pelo Docker; um incidente real de disco levou à restrição de caches por nó e à rotação de logs. Não houve exclusão de volumes ou mudança nas tags antigas. Streaming industrial e API externa continuam sob os critérios da Entrega 3 de ID; esta evolução não altera as formulações, os experimentos ou o artigo de OS.
