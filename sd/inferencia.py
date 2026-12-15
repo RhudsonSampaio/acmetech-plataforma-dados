@@ -10,6 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from threadpoolctl import threadpool_limits
 
 from comercial.modelo import carregar_pipeline, prever_probabilidade
+from sd.cache import CachePredicoes
 from sd.configuracao import Configuracao
 from sd.observabilidade import instrumentar
 from sd.contratos import Lote, Predicao, SolicitacaoInferencia
@@ -35,7 +36,9 @@ def criar_app(config=None):
         if list(app.state.pipeline.feature_names_in_) != metadata["atributos"]:
             raise RuntimeError("Atributos do pipeline divergem dos metadados.")
         app.state.metadata = metadata
+        app.state.cache = CachePredicoes(metadata["modelo_sha256"], app.state.telemetria)
         yield
+        app.state.cache.close()
 
     app = FastAPI(title="AcmeTech — Inferência", version="1.0.0", lifespan=lifespan)
 
@@ -44,9 +47,9 @@ def criar_app(config=None):
     def predizer(cotacoes, requisicao_id):
         try:
             with threadpool_limits(limits=1):
-                p = prever_probabilidade(
-                    app.state.pipeline, pd.DataFrame([c.atributos() for c in cotacoes])
-                )
+                p = app.state.cache.executar(cotacoes, lambda faltantes: prever_probabilidade(
+                    app.state.pipeline, pd.DataFrame([c.atributos() for c in faltantes])
+                ))
         except ValueError as erro:
             raise HTTPException(
                 422, "Atributos incompatíveis com o contrato de predição."

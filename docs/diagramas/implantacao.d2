@@ -127,7 +127,7 @@ local: Local · dados e serviços {
     top: 110
     left: 0
   }
-  modelo: "Gateway · inferência · consumidor\nPipeline experimental preservado" {
+  modelo: "Gateway · pedidos · inferência\nKafka · consumidor · Redis" {
     class: implementado
     top: 220
     left: 0
@@ -161,12 +161,12 @@ distribuicao: Local · distribuição e observabilidade {
     top: 110
     left: 0
   }
-  resiliencia: "Resiliência · segurança\nTLS · token · ACLs · persistência" {
+  resiliencia: "Resiliência · segurança\nIngress · JWT · ACLs · histórico" {
     class: implementado
     top: 220
     left: 0
   }
-  metricas: "Prometheus · Grafana\nMétricas · logs JSON · rastros" {
+  metricas: "Prometheus · Grafana\nMétricas · logs JSON · Jaeger" {
     class: implementado
     top: 330
     left: 0

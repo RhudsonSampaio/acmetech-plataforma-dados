@@ -8,6 +8,7 @@ def main():
     for nome, servico, caminho in [
         ("Gateway / Swagger", "gateway", "/docs"),
         ("Gateway / saúde", "gateway", "/health/ready"),
+        ("Jaeger Compose", "jaeger", "/jaeger/"),
         ("Kafka UI", "kafka-ui", ""),
         ("Mongo Express", "mongo-express", ""),
         ("SeaweedFS Filer", "seaweedfs", ""),

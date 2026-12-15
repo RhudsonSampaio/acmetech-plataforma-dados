@@ -6,6 +6,10 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from sd.autenticacao import emitir
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives import serialization
+
 from sd.configuracao import Configuracao, opcoes_kafka
 from sd.observabilidade import (
     FormatoJSON,
@@ -20,7 +24,12 @@ from sd.observabilidade import (
 @pytest.fixture
 def protegido(monkeypatch, tmp_path):
     token = tmp_path / "token"
-    token.write_text("a" * 64)
+    chave = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    publica = tmp_path / "publica.pem"
+    publica.write_bytes(chave.public_key().public_bytes(serialization.Encoding.PEM,
+                                                       serialization.PublicFormat.SubjectPublicKeyInfo))
+    monkeypatch.setenv("SD_CHAVE_PUBLICA_ARQUIVO", str(publica))
+    token.write_text(emitir(chave, "teste", "acmetech-api", ["comercial"]))
     monkeypatch.setenv("SD_TOKEN_ARQUIVO", str(token))
     monkeypatch.setenv("SD_EXIGIR_TOKEN", "1")
     monkeypatch.setenv("SD_HOSTS_PERMITIDOS", "testserver")
@@ -35,7 +44,9 @@ def protegido(monkeypatch, tmp_path):
         return {"status": "vivo"}
 
     instrumentar(app, "teste")
-    return TestClient(app)
+    client = TestClient(app)
+    client.token = token.read_text()
+    return client
 
 
 def test_credencial_obrigatoria_falha_fechada(monkeypatch, tmp_path):
@@ -62,7 +73,7 @@ def test_autenticacao_sem_mudar_contrato(protegido, credencial):
 
 def test_host_trace_e_swagger(protegido):
     headers = {
-        "Authorization": "Bearer " + "a" * 64,
+        "Authorization": "Bearer " + protegido.token,
         "traceparent": "00-" + "b" * 32 + "-" + "c" * 16 + "-01",
         "x-request-id": "validacao-1",
     }
@@ -85,7 +96,7 @@ def test_host_trace_e_swagger(protegido):
 
 
 def test_metricas_sem_cardinalidade_por_id(protegido):
-    headers = {"Authorization": "Bearer " + "a" * 64}
+    headers = {"Authorization": "Bearer " + protegido.token}
     for identificador in ("segredo-id-1", "segredo-id-2"):
         assert (
             protegido.post("/v1/recurso/" + identificador, headers=headers).status_code
@@ -105,7 +116,7 @@ def test_contextos_isolados_e_propagacao(protegido):
             assert filho["trace_id"] == pai["trace_id"]
             assert filho["parent_span_id"] == pai["span_id"]
             assert filho["span_id"] != pai["span_id"]
-            assert cabecalhos_servico()["Authorization"] == "Bearer " + "a" * 64
+            assert cabecalhos_servico()["Authorization"] == "Bearer " + protegido.token
         assert cabecalhos_rastro()["traceparent"].split("-")[2] == pai["span_id"]
     assert cabecalhos_rastro() == {}
     with contexto({"traceparent": None, "x-request-id": None}) as invalido:

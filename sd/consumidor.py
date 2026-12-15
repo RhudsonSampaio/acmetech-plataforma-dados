@@ -12,7 +12,7 @@ from sd.configuracao import Configuracao, opcoes_kafka
 from sd.observabilidade import Telemetria, contexto, configurar_logs, servir_trabalhador
 from sd.contratos import EventoLote, Lote
 from sd.http import ClienteInferencia
-from sd.repositorio import Repositorio, agora
+from sd.cliente_pedidos import ClientePedidos
 
 logger = logging.getLogger(__name__)
 telemetria = Telemetria("consumidor")
@@ -60,19 +60,8 @@ def _consumir_mensagem(consumer, mensagem, repo, cliente, config):
         processar_evento(repo, cliente, evento, config)
     except (ValidationError, ValueError) as erro:
         chave = f"{mensagem.topic()}:{mensagem.partition()}:{mensagem.offset()}"
-        repo.rejeitadas.update_one(
-            {"_id": chave},
-            {
-                "$setOnInsert": {
-                    "erro": type(erro).__name__,
-                    "recebido_em": agora(),
-                    "conteudo": (mensagem.value() or b"")[:2048].decode(
-                        errors="replace"
-                    ),
-                }
-            },
-            upsert=True,
-        )
+        repo.registrar_rejeitada(chave, type(erro).__name__,
+                                 (mensagem.value() or b"")[:2048].decode(errors="replace"))
     consumer.commit(message=mensagem, asynchronous=False)
     telemetria.evento(
         "offset_confirmado", particao=mensagem.partition(), offset=mensagem.offset()
@@ -97,7 +86,7 @@ def main():
         else logging.basicConfig(level=logging.INFO)
     )
     config = Configuracao()
-    repo, cliente = Repositorio(config), ClienteInferencia(config)
+    repo, cliente = ClientePedidos(config), ClienteInferencia(config)
     repo.preparar()
     consumer = Consumer(
         {
@@ -146,7 +135,7 @@ def main():
         servidor.shutdown()
         consumer.close()
         cliente.close()
-        repo.client.close()
+        repo.close()
 
 
 if __name__ == "__main__":

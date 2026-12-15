@@ -15,7 +15,7 @@ import httpx
 async def main():
     duracao = int(os.getenv("DURACAO_CARGA", "150"))
     concorrencia = int(os.getenv("CONCORRENCIA_CARGA", "12"))
-    token = Path("/segredos/token-api").read_text().strip()
+    token = Path(os.getenv("ARQUIVO_TOKEN_CARGA", "/segredos/token-demo")).read_text().strip()
     inicio = time.monotonic()
     limite = inicio + duracao
     latencias = []
@@ -33,7 +33,7 @@ async def main():
         key_account=True,
     )
     async with httpx.AsyncClient(
-        base_url="http://gateway:8000",
+        base_url=os.getenv("URL_CARGA", "http://gateway:8000"),
         timeout=20,
         headers={"Authorization": "Bearer " + token},
     ) as cliente:
@@ -44,7 +44,9 @@ async def main():
                 try:
                     r = await cliente.post(
                         "/v1/inferencias",
-                        json={**entrada, "requisicao_id": str(uuid4())},
+                        json={**entrada, "requisicao_id": str(uuid4()),
+                              "quantidade": 80 + len(latencias),
+                              "preco_candidato": 22 + (time.perf_counter_ns() % 1000000) / 1000000},
                     )
                     codigos[str(r.status_code)] += 1
                     if r.status_code == 200:

@@ -132,57 +132,190 @@ services:
     mem_limit: 256m
 
   inferencia:
-    <<: *sd
+    init: true
+    restart: unless-stopped
     environment:
-      <<: *ambiente
+      SD_LOG_JSON: '1'
+      URI_MONGO: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
+      BANCO_SD: ${BANCO_SD:-acmetech_sd}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      URL_INFERENCIA: http://inferencia:8000
+      TIMEOUT_INFERENCIA: ${TIMEOUT_INFERENCIA:-10}
+      MAX_TENTATIVAS: ${MAX_TENTATIVAS:-15}
+      INTERVALO_RETENTATIVA: ${INTERVALO_RETENTATIVA:-2}
       SD_SERVICO: inferencia
+      URL_REDIS: redis://redis:6379/0
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    mem_limit: 768m
+    cpus: 1.0
+    stop_grace_period: 20s
+    logging: &id001
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
     build:
       context: .
       dockerfile: sd/docker/inferencia/Dockerfile
-    command: ['uvicorn', 'sd.inferencia:app', '--host', '0.0.0.0', '--port', '8000']
-    mem_limit: 768m
-    healthcheck: &health
-      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=5)"]
+    command:
+    - uvicorn
+    - sd.inferencia:app
+    - --host
+    - 0.0.0.0
+    - --port
+    - '8000'
+    healthcheck: &id002
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',
+        timeout=5)
       interval: 10s
       timeout: 6s
       retries: 6
       start_period: 10s
-
   gateway:
-    <<: *sd
+    init: true
+    restart: unless-stopped
     environment:
-      <<: *ambiente
+      SD_LOG_JSON: '1'
+      URL_INFERENCIA: http://inferencia:8000
+      TIMEOUT_INFERENCIA: ${TIMEOUT_INFERENCIA:-10}
+      MAX_TENTATIVAS: ${MAX_TENTATIVAS:-15}
+      INTERVALO_RETENTATIVA: ${INTERVALO_RETENTATIVA:-2}
       SD_SERVICO: gateway
+      URL_PEDIDOS: http://pedidos:8000
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    mem_limit: 512m
+    cpus: 1.0
+    stop_grace_period: 20s
+    logging: *id001
     build:
       context: .
       dockerfile: sd/docker/gateway/Dockerfile
     ports:
-      - '127.0.0.1:${PORTA_GATEWAY:-8080}:8000'
+    - 127.0.0.1:${PORTA_GATEWAY:-8080}:8000
     depends_on:
-      mongodb:
-        condition: service_healthy
       inferencia:
         condition: service_healthy
-      kafka-init:
-        condition: service_completed_successfully
-    healthcheck: *health
-
+      pedidos:
+        condition: service_healthy
+    healthcheck: *id002
   consumidor:
-    <<: *sd
+    init: true
+    restart: unless-stopped
     environment:
-      <<: *ambiente
+      SD_LOG_JSON: '1'
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      URL_INFERENCIA: http://inferencia:8000
+      TIMEOUT_INFERENCIA: ${TIMEOUT_INFERENCIA:-10}
+      MAX_TENTATIVAS: ${MAX_TENTATIVAS:-15}
+      INTERVALO_RETENTATIVA: ${INTERVALO_RETENTATIVA:-2}
       SD_SERVICO: consumidor
+      URL_PEDIDOS: http://pedidos:8000
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    mem_limit: 512m
+    cpus: 1.0
+    stop_grace_period: 20s
+    logging: *id001
     build:
       context: .
       dockerfile: sd/docker/consumidor/Dockerfile
-    command: ['python', '-m', 'sd.consumidor']
+    command:
+    - python
+    - -m
+    - sd.consumidor
     depends_on:
-      mongodb:
-        condition: service_healthy
       inferencia:
         condition: service_healthy
       kafka-init:
         condition: service_completed_successfully
+      pedidos:
+        condition: service_healthy
+  pedidos:
+    init: true
+    restart: unless-stopped
+    environment:
+      SD_LOG_JSON: '1'
+      URI_MONGO: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
+      BANCO_SD: ${BANCO_SD:-acmetech_sd}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      URL_INFERENCIA: http://inferencia:8000
+      TIMEOUT_INFERENCIA: ${TIMEOUT_INFERENCIA:-10}
+      MAX_TENTATIVAS: ${MAX_TENTATIVAS:-15}
+      INTERVALO_RETENTATIVA: ${INTERVALO_RETENTATIVA:-2}
+      SD_SERVICO: pedidos
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    mem_limit: 512m
+    cpus: 1.0
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    build:
+      context: .
+      dockerfile: sd/docker/pedidos/Dockerfile
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',
+        timeout=5)
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 10s
+    command:
+    - uvicorn
+    - sd.pedidos:app
+    - --host
+    - 0.0.0.0
+    - --port
+    - '8000'
+  redis:
+    image: redis:7.4.2-alpine
+    command:
+    - redis-server
+    - --maxmemory
+    - 64mb
+    - --maxmemory-policy
+    - allkeys-lru
+    - --save
+    - ''
+    - --appendonly
+    - 'no'
+    mem_limit: 128m
+    cpus: 0.5
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: 'true'
+      SPAN_STORAGE_TYPE: memory
+      MEMORY_MAX_TRACES: '2000'
+      QUERY_BASE_PATH: /jaeger
+    ports:
+    - 127.0.0.1:${PORTA_JAEGER:-16686}:16686
+    mem_limit: 384m
+    cpus: 0.5
+    restart: unless-stopped
 
   kafka-ui:
     image: provectuslabs/kafka-ui:v0.7.2

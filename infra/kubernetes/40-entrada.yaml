@@ -6,9 +6,9 @@ metadata:
 spec:
   type: NodePort
   selector:
-    app: entrada
+    app: ingress
   ports:
-  - name: http
+  - name: https
     port: 8443
     targetPort: 8443
     nodePort: 30443
@@ -44,8 +44,8 @@ spec:
         image: nginxinc/nginx-unprivileged:1.28-alpine
         imagePullPolicy: IfNotPresent
         ports:
-        - containerPort: 8443
-          name: https
+        - containerPort: 8080
+          name: http
         env: []
         securityContext:
           allowPrivilegeEscalation: false
@@ -67,9 +67,6 @@ spec:
         - name: config
           mountPath: /config
           readOnly: true
-        - name: tls
-          mountPath: /tls
-          readOnly: true
         - name: tmp
           mountPath: /tmp
           readOnly: false
@@ -79,6 +76,14 @@ spec:
         - /config/nginx.conf
         - -g
         - daemon off;
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+          periodSeconds: 10
       volumes:
       - name: segredos
         secret:
@@ -90,9 +95,201 @@ spec:
       - name: config
         configMap:
           name: edge-config
-      - name: tls
-        secret:
-          secretName: tls-sd
-          defaultMode: 288
       - name: tmp
         emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: entrada-interna
+  namespace: acmetech-sd
+spec:
+  selector:
+    app: entrada
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ingress
+  namespace: acmetech-sd
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ingress
+  namespace: acmetech-sd
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - discovery.k8s.io
+  resources:
+  - endpointslices
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses/status
+  verbs:
+  - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ingress
+  namespace: acmetech-sd
+subjects:
+- kind: ServiceAccount
+  name: ingress
+  namespace: acmetech-sd
+roleRef:
+  kind: Role
+  name: ingress
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: acmetech-ingress
+rules:
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingressclasses
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: acmetech-ingress
+subjects:
+- kind: ServiceAccount
+  name: ingress
+  namespace: acmetech-sd
+roleRef:
+  kind: ClusterRole
+  name: acmetech-ingress
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: acmetech
+spec:
+  controller: traefik.io/ingress-controller
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: acmetech
+  namespace: acmetech-sd
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: 'true'
+spec:
+  ingressClassName: acmetech
+  tls:
+  - hosts:
+    - localhost
+    secretName: tls-sd
+  rules:
+  - host: localhost
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: entrada-interna
+            port:
+              number: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingress
+  namespace: acmetech-sd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ingress
+  template:
+    metadata:
+      labels:
+        app: ingress
+    spec:
+      serviceAccountName: ingress
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: ingress
+        image: traefik:v3.3.6
+        args:
+        - --entrypoints.websecure.address=:8443
+        - --providers.kubernetesingress=true
+        - --providers.kubernetesingress.namespaces=acmetech-sd
+        - --providers.kubernetesingress.ingressclass=acmetech
+        - --log.format=json
+        - --accesslog=true
+        - --accesslog.format=json
+        ports:
+        - containerPort: 8443
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 128Mi
+        readinessProbe:
+          tcpSocket:
+            port: 8443
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: 8443
+          periodSeconds: 10

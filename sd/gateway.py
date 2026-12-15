@@ -1,6 +1,5 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
-from threading import Event, Thread
 from uuid import UUID
 
 import httpx
@@ -15,8 +14,8 @@ from sd.configuracao import Configuracao
 from sd.observabilidade import instrumentar
 from sd.contratos import Lote, Predicao, ResultadoLote, SolicitacaoInferencia
 from sd.http import ClienteInferencia, entrada_invalida
-from sd.mensageria import Publicador, executar_outbox
-from sd.repositorio import ConflitoLote, Repositorio
+from sd.repositorio import ConflitoLote
+from sd.cliente_pedidos import ClientePedidos
 
 
 def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
@@ -24,23 +23,12 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
 
     @asynccontextmanager
     async def lifespan(app):
-        app.state.repo = repositorio or Repositorio(config)
+        app.state.repo = repositorio or ClientePedidos(config)
         app.state.repo.preparar()
-        app.state.publicador = publicador or Publicador(config)
-        app.state.publicador.telemetria = app.state.telemetria
         app.state.cliente = cliente or ClienteInferencia(config)
-        parada = Event()
-        thread = Thread(
-            target=executar_outbox,
-            args=(app.state.repo, app.state.publicador, parada, config.intervalo),
-            daemon=True,
-        )
-        thread.start()
         yield
-        parada.set()
-        thread.join(timeout=8)
         app.state.cliente.close()
-        app.state.repo.client.close()
+        app.state.repo.close()
 
     app = FastAPI(
         title="AcmeTech — API Gateway",
@@ -69,8 +57,7 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
     @app.get("/health/ready")
     def ready():
         try:
-            app.state.repo.client.admin.command("ping")
-            if not app.state.cliente.pronto() or not app.state.publicador.pronto():
+            if not app.state.repo.pronto():
                 raise RuntimeError("Dependência indisponível.")
         except Exception as erro:
             raise HTTPException(503, "Dependências de SD indisponíveis.") from erro
@@ -79,7 +66,11 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
     @app.post("/v1/inferencias", response_model=Predicao)
     def inferir(cotacao: SolicitacaoInferencia):
         try:
-            return app.state.cliente.inferir(cotacao)
+            predicao = app.state.cliente.inferir(cotacao)
+            app.state.repo.registrar_inferencia(cotacao, predicao)
+            return predicao
+        except ConflitoLote as erro:
+            raise HTTPException(409, str(erro)) from erro
         except httpx.TimeoutException as erro:
             raise HTTPException(504, "Tempo limite da inferência excedido.") from erro
         except httpx.HTTPStatusError as erro:
@@ -98,14 +89,14 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
             return app.state.repo.apresentar(app.state.repo.criar(lote))
         except ConflitoLote as erro:
             raise HTTPException(409, str(erro)) from erro
-        except PyMongoError as erro:
+        except (PyMongoError, httpx.HTTPError) as erro:
             raise HTTPException(503, "Persistência de lotes indisponível.") from erro
 
     @app.get("/v1/lotes/{lote_id}", response_model=ResultadoLote)
     def consultar(lote_id: UUID):
         try:
             registro = app.state.repo.obter(lote_id)
-        except PyMongoError as erro:
+        except (PyMongoError, httpx.HTTPError) as erro:
             raise HTTPException(503, "Persistência de lotes indisponível.") from erro
         if registro is None:
             raise HTTPException(404, "Lote não encontrado.")
@@ -117,11 +108,21 @@ def criar_app(config=None, repositorio=None, publicador=None, cliente=None):
     def reprocessar(lote_id: UUID):
         try:
             registro = app.state.repo.reprocessar(lote_id)
-        except PyMongoError as erro:
+        except (PyMongoError, httpx.HTTPError) as erro:
             raise HTTPException(503, "Persistência de lotes indisponível.") from erro
         if registro is None:
             raise HTTPException(404, "Lote não encontrado.")
         return app.state.repo.apresentar(registro)
+
+    @app.get("/v1/historico/{requisicao_id}")
+    def historico(requisicao_id: UUID):
+        try:
+            registro = app.state.repo.historico(requisicao_id)
+        except httpx.HTTPError as erro:
+            raise HTTPException(503, "Histórico indisponível.") from erro
+        if registro is None:
+            raise HTTPException(404, "Histórico não encontrado.")
+        return registro
 
     instrumentar(app, "gateway")
     return app

@@ -80,29 +80,10 @@ spec:
           operator: In
           values:
           - inferencia
+          - pedidos
     ports:
     - protocol: TCP
       port: 8000
-  - to:
-    - podSelector:
-        matchExpressions:
-        - key: app
-          operator: In
-          values:
-          - mongodb
-    ports:
-    - protocol: TCP
-      port: 27017
-  - to:
-    - podSelector:
-        matchExpressions:
-        - key: app
-          operator: In
-          values:
-          - kafka
-    ports:
-    - protocol: TCP
-      port: 9092
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -142,7 +123,17 @@ spec:
     ports:
     - protocol: TCP
       port: 8000
-  egress: []
+  egress:
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - redis
+    ports:
+    - protocol: TCP
+      port: 6379
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -178,19 +169,10 @@ spec:
           operator: In
           values:
           - inferencia
+          - pedidos
     ports:
     - protocol: TCP
       port: 8000
-  - to:
-    - podSelector:
-        matchExpressions:
-        - key: app
-          operator: In
-          values:
-          - mongodb
-    ports:
-    - protocol: TCP
-      port: 27017
   - to:
     - podSelector:
         matchExpressions:
@@ -224,9 +206,7 @@ spec:
         - key: app
           operator: In
           values:
-          - gateway
-          - consumidor
-          - verificador
+          - pedidos
     ports:
     - protocol: TCP
       port: 27017
@@ -254,7 +234,7 @@ spec:
         - key: app
           operator: In
           values:
-          - gateway
+          - pedidos
           - consumidor
           - kafka-init
           - verificador
@@ -338,9 +318,16 @@ spec:
   - Ingress
   - Egress
   ingress:
-  - ports:
+  - from:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - ingress
+    ports:
     - protocol: TCP
-      port: 8443
+      port: 8080
   egress:
   - to:
     - podSelector:
@@ -362,6 +349,16 @@ spec:
     ports:
     - protocol: TCP
       port: 9090
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - jaeger
+    ports:
+    - protocol: TCP
+      port: 16686
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -416,6 +413,7 @@ spec:
           values:
           - gateway
           - inferencia
+          - pedidos
     ports:
     - protocol: TCP
       port: 8000
@@ -429,16 +427,6 @@ spec:
     ports:
     - protocol: TCP
       port: 9000
-  - to:
-    - podSelector:
-        matchExpressions:
-        - key: app
-          operator: In
-          values:
-          - mongodb
-    ports:
-    - protocol: TCP
-      port: 27017
   - to:
     - podSelector:
         matchExpressions:
@@ -459,6 +447,26 @@ spec:
     ports:
     - protocol: TCP
       port: 9090
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - redis
+    ports:
+    - protocol: TCP
+      port: 6379
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - jaeger
+    ports:
+    - protocol: TCP
+      port: 16686
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -497,6 +505,7 @@ spec:
           values:
           - gateway
           - inferencia
+          - pedidos
     ports:
     - protocol: TCP
       port: 8000
@@ -520,3 +529,183 @@ spec:
       port: 443
     - protocol: TCP
       port: 6443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: permitir-pedidos
+  namespace: acmetech-sd
+spec:
+  podSelector:
+    matchLabels:
+      app: pedidos
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - gateway
+          - consumidor
+          - verificador
+          - prometheus
+    ports:
+    - protocol: TCP
+      port: 8000
+  egress:
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - mongodb
+    ports:
+    - protocol: TCP
+      port: 27017
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - kafka
+    ports:
+    - protocol: TCP
+      port: 9092
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: permitir-redis
+  namespace: acmetech-sd
+spec:
+  podSelector:
+    matchLabels:
+      app: redis
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - inferencia
+          - verificador
+    ports:
+    - protocol: TCP
+      port: 6379
+  egress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: permitir-jaeger
+  namespace: acmetech-sd
+spec:
+  podSelector:
+    matchLabels:
+      app: jaeger
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - gateway
+          - inferencia
+          - pedidos
+          - consumidor
+    ports:
+    - protocol: TCP
+      port: 4318
+  - from:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - entrada
+          - verificador
+    ports:
+    - protocol: TCP
+      port: 16686
+  egress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: permitir-ingress
+  namespace: acmetech-sd
+spec:
+  podSelector:
+    matchLabels:
+      app: ingress
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - ports:
+    - protocol: TCP
+      port: 8443
+  egress:
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - entrada
+    ports:
+    - protocol: TCP
+      port: 8080
+  - to:
+    - ipBlock:
+        cidr: 172.16.0.0/12
+    - ipBlock:
+        cidr: 10.96.0.1/32
+    ports:
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 6443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: exportar-traces
+  namespace: acmetech-sd
+spec:
+  podSelector:
+    matchExpressions:
+    - key: app
+      operator: In
+      values:
+      - gateway
+      - inferencia
+      - pedidos
+      - consumidor
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchExpressions:
+        - key: app
+          operator: In
+          values:
+          - jaeger
+    ports:
+    - protocol: TCP
+      port: 4318

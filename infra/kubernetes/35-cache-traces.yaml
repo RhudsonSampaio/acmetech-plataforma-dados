@@ -1,0 +1,161 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: acmetech-sd
+spec:
+  selector:
+    app: redis
+  ports:
+  - name: p6379
+    port: 6379
+    targetPort: 6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: acmetech-sd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: redis
+        image: redis:7.4.2-alpine
+        env: []
+        ports:
+        - containerPort: 6379
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 128Mi
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        readinessProbe:
+          tcpSocket:
+            port: 6379
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: 6379
+          periodSeconds: 10
+        command:
+        - redis-server
+        - --maxmemory
+        - 64mb
+        - --maxmemory-policy
+        - allkeys-lru
+        - --save
+        - ''
+        - --appendonly
+        - 'no'
+      volumes:
+      - name: tmp
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jaeger
+  namespace: acmetech-sd
+spec:
+  selector:
+    app: jaeger
+  ports:
+  - name: p4318
+    port: 4318
+    targetPort: 4318
+  - name: p16686
+    port: 16686
+    targetPort: 16686
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+  namespace: acmetech-sd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jaeger
+  template:
+    metadata:
+      labels:
+        app: jaeger
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: jaeger
+        image: jaegertracing/all-in-one:1.76.0
+        env:
+        - name: COLLECTOR_OTLP_ENABLED
+          value: 'true'
+        - name: SPAN_STORAGE_TYPE
+          value: memory
+        - name: MEMORY_MAX_TRACES
+          value: '2000'
+        - name: QUERY_BASE_PATH
+          value: /jaeger
+        ports:
+        - containerPort: 4318
+        - containerPort: 16686
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 384Mi
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        readinessProbe:
+          tcpSocket:
+            port: 4318
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: 4318
+          periodSeconds: 10
+      volumes:
+      - name: tmp
+        emptyDir: {}

@@ -43,10 +43,12 @@ help:
 	  '  make logs-k8s           Consulta logs SD; RASTRO=trace_id filtra a correlação' \
 	  '  make testar-sd-final    Executa regressões SD, ID e OS em arquivos próprios' \
 	  '  make regredir-compose-sd-final Verifica HTTP, lotes e interfaces no Compose' \
+	  '  make token-sd           Emite JWT de demonstração em arquivo ignorado' \
+	  '  make coordenacao-sd-final Valida exclusividade e fencing entre réplicas' \
 	  '  make validar-sd-final   Valida fluxos, segurança e observabilidade no kind' \
 	  '  make carga-sd-final     Mede carga HTTP e aumento/redução do HPA' \
 	  '  make falhas-sd-final    Interrompe e restaura somente componentes do kind' \
-	  '  make diagramas          Regenera os três SVGs usando D2 e TALA' \
+	  '  make diagramas          Regenera os quatro SVGs usando D2 e TALA' \
 	  '' \
 	  'Comercial: PYTHON_COMERCIAL, PERFIL_COMERCIAL, DADOS_COMERCIAIS, MODELO_COMERCIAL.' \
 	  'Pré-requisitos e resultados: docs/resultados/aceite-v1.md e docs/runbook.md.' \
@@ -87,6 +89,7 @@ diagramas:
 	$(D2) --layout=tala docs/diagramas/arquitetura.d2 docs/diagramas/arquitetura.svg
 	$(D2) --layout=tala docs/diagramas/fundacao.d2 docs/diagramas/fundacao.svg
 	$(D2) --layout=tala docs/diagramas/implantacao.d2 docs/diagramas/implantacao.svg
+	$(D2) --layout=tala docs/diagramas/sd-final.d2 docs/diagramas/sd-final.svg
 
 PYTHON_COMERCIAL ?= python3
 PERFIL_COMERCIAL ?= desenvolvimento
@@ -108,10 +111,10 @@ testar-sd:
 	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m pytest -q tests --junitxml=/evidencias/junit-sd.xml
 
 integrar-sd:
-	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m scripts.integrar_sd
+	$(COMPOSE_SD) run --build --rm --no-deps -v "$(EVIDENCIAS_SD_FINAL):/evidencias" ferramentas-sd python -m scripts.integrar_sd
 
 demo-sd:
-	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m scripts.demonstrar_sd
+	$(COMPOSE_SD) run --build --rm --no-deps -v "$(EVIDENCIAS_SD_FINAL):/evidencias" ferramentas-sd python -m scripts.demonstrar_sd
 
 publicar-comercial:
 	$(COMPOSE_SD) run --build --rm --no-deps ferramentas-sd python -m sd.publicar_comercial --dados /dados/comercial/$(PERFIL_COMERCIAL) --evidencia /evidencias/publicacao-$(PERFIL_COMERCIAL).json
@@ -170,7 +173,7 @@ inspecionar-portal:
 
 
 PYTHON_K8S ?= python3
-EVIDENCIAS_SD_FINAL = $(CURDIR)/docs/entregas/sd-final
+EVIDENCIAS_SD_FINAL ?= $(CURDIR)/docs/entregas/sd-final/validacao-2026-12-15
 .PHONY: preparar-k8s subir-k8s parar-k8s status-k8s interfaces-k8s logs-k8s testar-sd-final validar-sd-final carga-sd-final falhas-sd-final
 preparar-k8s:
 	$(PYTHON_K8S) -m scripts.kubernetes preparar
@@ -197,16 +200,23 @@ testar-sd-final:
 	$(COMPOSE_SD) --profile id run --rm --no-deps -v "$(EVIDENCIAS_SD_FINAL):/validacao" spark env PYTHONPATH=.:pipelines python -m pytest -q -p no:cacheprovider industrial/testes tests/test_fundacao.py --junitxml=/validacao/junit-id.xml
 
 validar-sd-final:
-	$(PYTHON_K8S) -m scripts.validar_sd_final integrar
-	$(PYTHON_K8S) -m scripts.validar_sd_final seguranca
-	$(PYTHON_K8S) -m scripts.validar_sd_final observabilidade
+	$(PYTHON_K8S) -m scripts.validar_entrega_sd integrar
+	$(PYTHON_K8S) -m scripts.validar_entrega_sd coordenacao
+	$(PYTHON_K8S) -m scripts.validar_entrega_sd observabilidade
 
 carga-sd-final:
-	$(PYTHON_K8S) -m scripts.validar_sd_final carga
+	$(PYTHON_K8S) -m scripts.validar_entrega_sd carga
 
 falhas-sd-final:
-	$(PYTHON_K8S) -m scripts.validar_sd_final falhas
+	$(PYTHON_K8S) -m scripts.validar_entrega_sd falhas
 
 .PHONY: regredir-compose-sd-final
 regredir-compose-sd-final:
 	$(COMPOSE_SD) -f docker-compose.yml -f infra/compose.sd-final-testes.yaml run --build --rm --no-deps --user $$(id -u):$$(id -g) ferramentas-sd python -m scripts.integrar_sd
+
+.PHONY: token-sd coordenacao-sd-final
+token-sd:
+	$(PYTHON_K8S) -m scripts.token_sd
+
+coordenacao-sd-final:
+	$(PYTHON_K8S) -m scripts.validar_entrega_sd coordenacao

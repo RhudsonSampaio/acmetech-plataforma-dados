@@ -173,7 +173,7 @@ def test_gateway_mongo_indisponivel_e_conflito(lote):
         )
         repo.obter.return_value = None
         assert client.get(f"/v1/lotes/{lote.lote_id}").status_code == 404
-        repo.client.admin.command.side_effect = ServerSelectionTimeoutError("offline")
+        repo.pronto.side_effect = ServerSelectionTimeoutError("offline")
         assert client.get("/health/ready").status_code == 503
 
 
@@ -270,9 +270,9 @@ def test_quarentena_antes_do_commit(conteudo):
     repo, consumer, msg = Mock(), Mock(), Mock()
     msg.value.return_value = conteudo
     consumir_mensagem(consumer, msg, repo, Mock(), Configuracao())
-    repo.rejeitadas.update_one.assert_called_once()
+    repo.registrar_rejeitada.assert_called_once()
     consumer.commit.assert_called_once_with(message=msg, asynchronous=False)
-    repo.rejeitadas.update_one.side_effect = ServerSelectionTimeoutError("offline")
+    repo.registrar_rejeitada.side_effect = ServerSelectionTimeoutError("offline")
     consumer.reset_mock()
     with pytest.raises(ServerSelectionTimeoutError):
         consumir_mensagem(consumer, msg, repo, Mock(), Configuracao())

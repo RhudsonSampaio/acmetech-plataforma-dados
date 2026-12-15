@@ -1,0 +1,27 @@
+vars: {d2-config: {layout-engine: tala; theme-id: 0; dark-theme-id: 200; pad: 32}}
+direction: down
+style.fill: transparent
+classes: {
+  servico: {style: {fill: "#E5F2E8"; stroke: "#7DA78A"; font-color: "#23452E"; border-radius: 10; font-size: 18; stroke-width: 1}}
+  dado: {shape: cylinder; style: {fill: "#EFF6FD"; stroke: "#6E9BCA"; font-color: "#245383"; font-size: 16; stroke-width: 1}}
+}
+cliente: "Cliente · JWT RS256" {class: servico}
+entrada: "Ingress TLS · Traefik\nNginx · limites de tráfego" {class: servico}
+gateway: "API Gateway\nValidação · correlação" {class: servico}
+inferencia: "Inferência · HPA 2–4\nModelo aceite-v1 preservado" {class: servico}
+redis: "Redis\nCache derivado · TTL 300 s" {class: dado}
+pedidos: "Pedidos\nHistórico · outbox · posse" {class: servico}
+mongo: "MongoDB\nProprietário: pedidos" {class: dado}
+kafka: "Kafka · KRaft\nTópico comercial" {class: servico}
+consumidor: "Consumidor\nPersistência antes do commit" {class: servico}
+observabilidade: "Prometheus · Grafana · Jaeger\nMétricas · logs JSON · spans OTel" {class: servico; style.fill: "#F5F0FC"; style.stroke: "#A38AC9"; style.font-color: "#68448E"}
+cliente -> entrada -> gateway
+gateway -> inferencia: "síncrono"
+inferencia -> redis: "cache-aside"
+gateway -> pedidos: "histórico / lote"
+pedidos -> mongo
+pedidos -> kafka: "outbox" {style.stroke-dash: 4}
+kafka -> consumidor: "assíncrono" {style.stroke-dash: 4}
+consumidor -> inferencia: "mesmo pipeline"
+consumidor -> pedidos: "posse / resultado"
+gateway -> observabilidade: "telemetria" {style.stroke-dash: 2}

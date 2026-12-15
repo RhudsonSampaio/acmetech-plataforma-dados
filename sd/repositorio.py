@@ -27,6 +27,7 @@ class Repositorio:
         )
         self.banco = self.client[config.banco]
         self.lotes = self.banco.lotes
+        self.inferencias = self.banco.inferencias
         self.rejeitadas = self.banco.mensagens_rejeitadas
 
     def preparar(self):
@@ -89,7 +90,7 @@ class Repositorio:
 
     def concluir(self, registro, resultados, duracao):
         atualizacao = self.lotes.update_one(
-            {"_id": registro["_id"], "token": registro["token"]},
+            {"_id": registro["_id"], "token": registro["token"], "lease_ate": {"$gt": agora()}},
             {
                 "$set": {
                     "status": "concluido",
@@ -107,7 +108,7 @@ class Repositorio:
 
     def falhar(self, registro, erro, definitivo):
         atualizacao = self.lotes.update_one(
-            {"_id": registro["_id"], "token": registro["token"]},
+            {"_id": registro["_id"], "token": registro["token"], "lease_ate": {"$gt": agora()}},
             {
                 "$set": {
                     "status": "falhou" if definitivo else "aguardando_retentativa",
@@ -134,6 +135,35 @@ class Repositorio:
             },
         )
         return self.obter(lote_id)
+
+    def registrar_rejeitada(self, chave, erro, conteudo):
+        self.rejeitadas.update_one({"_id": chave}, {"$setOnInsert": {
+            "erro": erro, "recebido_em": agora(), "conteudo": conteudo,
+        }}, upsert=True)
+
+    def registrar_inferencia(self, cotacao, predicao):
+        import hashlib
+        conteudo = hashlib.sha256(cotacao.model_dump_json().encode()).hexdigest()
+        registro = {"_id": str(cotacao.requisicao_id), "conteudo_sha256": conteudo,
+                    "cotacao": cotacao.model_dump(mode="json"),
+                    "resultado": predicao.model_dump(mode="json"),
+                    "rastro": cabecalhos_rastro(), "criado_em": agora()}
+        try:
+            self.inferencias.insert_one(registro)
+        except DuplicateKeyError:
+            if self.inferencias.find_one({"_id": registro["_id"]})["conteudo_sha256"] != conteudo:
+                raise ConflitoLote("Requisição já utilizada com outro conteúdo.")
+
+    def historico(self, requisicao_id):
+        registro = self.inferencias.find_one({"_id": str(requisicao_id)})
+        if registro:
+            return {"requisicao_id": str(requisicao_id), "fluxo": "sincrono",
+                    "resultados": [registro["resultado"]], "criado_em": registro["criado_em"]}
+        registro = self.obter(requisicao_id)
+        if registro and registro["status"] == "concluido":
+            return {"requisicao_id": str(requisicao_id), "fluxo": "assincrono",
+                    "resultados": registro["resultados"], "criado_em": registro["criado_em"]}
+        return None
 
     @staticmethod
     def apresentar(registro):

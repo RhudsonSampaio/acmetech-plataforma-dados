@@ -1,4 +1,4 @@
 services:
   ferramentas-sd:
     volumes:
-      - ./docs/entregas/sd-final:/evidencias
+      - ./docs/entregas/sd-final/validacao-2026-12-15:/evidencias

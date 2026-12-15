@@ -104,6 +104,17 @@ def preparar():
     def ler(nome):
         return (segredos / nome).read_text().strip()
 
+    privada = segredos / "jwt-privada.pem"
+    publica = segredos / "jwt-publica.pem"
+    if not privada.exists():
+        executar(["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048", "-out", privada], capturar=True)
+    privada.chmod(0o600)
+    executar(["openssl", "pkey", "-in", privada, "-pubout", "-out", publica], capturar=True)
+    from scripts.token_sd import emitir
+    for servico in ["gateway", "inferencia", "pedidos", "consumidor"]:
+        arquivo = segredos / ("jwt-" + servico)
+        arquivo.write_text(emitir(privada, servico, "acmetech-interno", ["servico"], 86400))
+        arquivo.chmod(0o600)
     gerados = {
         "uri-mongo": f"mongodb://acmetech_sd:{ler('mongo-app')}@mongodb:27017/acmetech_sd?authSource=acmetech_sd",
         "kafka-cliente.json": json.dumps(
@@ -221,10 +232,10 @@ def subir():
     kubectl("apply", "--server-side", "-f", "infra/kubernetes/vendor/calico-vxlan.yaml")
     kubectl("apply", "-f", "infra/kubernetes/vendor/metrics-server.yaml")
     kubectl("wait", "--for=condition=Ready", "nodes", "--all", "--timeout=240s")
-    executar(["docker", "compose", "build", "gateway", "inferencia", "consumidor"])
+    executar(["docker", "compose", "build", "gateway", "inferencia", "consumidor", "pedidos"])
     imagens = []
-    for nome in ["gateway", "inferencia", "consumidor"]:
-        imagem = "acmetech-sd-" + nome + ":1.1.0"
+    for nome in ["gateway", "inferencia", "consumidor", "pedidos"]:
+        imagem = "acmetech-sd-" + nome + ":1.2.0"
         compose = json.loads(
             executar(["docker", "compose", "config", "--format", "json"], capturar=True)
         )
@@ -251,7 +262,7 @@ def subir():
             ]
         )
     kubectl("apply", "-f", "infra/kubernetes/00-namespace.yaml")
-    arquivos = [p for p in segredos.iterdir() if p.name not in {"tls.crt", "tls.key"}]
+    arquivos = [p for p in segredos.iterdir() if p.name not in {"tls.crt", "tls.key", "jwt-privada.pem", "jwt-publica.pem", "token-demo", "token-api"}]
     segredo = kubectl(
         "create",
         "secret",
@@ -290,6 +301,7 @@ def subir():
             for n in ["kafka.properties", "iniciar-kafka.sh", "inicializar-kafka.sh"]
         ],
     )
+    configmap("jwt-publica", [segredos / "jwt-publica.pem"])
     configmap("mongo-config", [pastas / "usuario-mongo.js"])
     configmap("edge-config", [pastas / "nginx.conf"])
     configmap(
@@ -311,11 +323,11 @@ def subir():
     kubectl(
         "wait", "--for=condition=complete", "job/kafka-init", "-n", NS, "--timeout=180s"
     )
-    for arquivo in ["30-servicos.yaml", "40-entrada.yaml", "50-observabilidade.yaml"]:
+    for arquivo in ["35-cache-traces.yaml", "30-servicos.yaml", "40-entrada.yaml", "50-observabilidade.yaml"]:
         kubectl("apply", "-f", "infra/kubernetes/" + arquivo)
-    for nome in ["gateway", "inferencia", "consumidor"]:
+    for nome in ["gateway", "inferencia", "consumidor", "pedidos"]:
         kubectl("rollout", "restart", "deployment/" + nome, "-n", NS)
-    for nome in ["gateway", "inferencia", "consumidor", "entrada"]:
+    for nome in ["gateway", "inferencia", "consumidor", "pedidos", "entrada"]:
         kubectl("rollout", "status", "deployment/" + nome, "-n", NS, "--timeout=240s")
     for nome in ["prometheus", "grafana"]:
         kubectl("rollout", "status", "statefulset/" + nome, "-n", NS, "--timeout=240s")
@@ -335,7 +347,7 @@ def parar():
 
 
 def logs(rastro=None):
-    for nome in ["gateway", "inferencia", "consumidor"]:
+    for nome in ["gateway", "inferencia", "consumidor", "pedidos"]:
         linhas = kubectl(
             "logs",
             "-n",
@@ -361,7 +373,7 @@ def main():
     args = parser.parse_args()
     if args.acao == "interfaces":
         print(
-            "Gateway/Swagger: https://localhost:18443/docs\nPrometheus: https://localhost:18443/prometheus/\nGrafana: http://localhost:13000/d/acmetech-sd\nCredenciais locais: artefatos/kubernetes/segredos (arquivos 0600, fora do Git)."
+            "Gateway/Swagger: https://localhost:18443/docs\nJaeger: https://localhost:18443/jaeger/\nPrometheus: https://localhost:18443/prometheus/\nGrafana: http://localhost:13000/d/acmetech-sd\nCredenciais locais: artefatos/kubernetes/segredos (arquivos 0600, fora do Git)."
         )
     elif args.acao == "logs":
         logs(args.rastro)

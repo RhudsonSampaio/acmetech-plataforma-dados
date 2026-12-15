@@ -1,7 +1,6 @@
 """Telemetria de transporte, independente dos contratos comerciais e do modelo."""
 
 import contextvars
-import hmac
 import json
 import logging
 import os
@@ -13,6 +12,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from uuid import uuid4
+
+from opentelemetry import trace
+from sd.autenticacao import verificar
+from sd.rastreamento import span
+import jwt
 
 from prometheus_client import (
     CollectorRegistry,
@@ -38,7 +42,7 @@ def cabecalhos_rastro():
         {}
         if not r
         else {
-            "traceparent": f"00-{r['trace_id']}-{r['span_id']}-01",
+            "traceparent": f"00-{r['trace_id']}-{r['span_id']}-{r['trace_flags']:02x}",
             "x-request-id": r["request_id"],
         }
     )
@@ -54,19 +58,20 @@ def contexto(cabecalhos=None):
     identificacao = cabecalhos.get("x-request-id", "") or ""
     if not isinstance(identificacao, str):
         identificacao = ""
-    r = {
-        "trace_id": pai[1] if pai else uuid4().hex,
-        "span_id": uuid4().hex[:16],
-        "parent_span_id": pai[2] if pai else None,
-        "request_id": (
-            identificacao if PADRAO_ID.fullmatch(identificacao) else uuid4().hex
-        ),
-    }
-    token = RASTRO.set(r)
-    try:
-        yield r
-    finally:
-        RASTRO.reset(token)
+    with span("transporte", cabecalhos, trace.SpanKind.SERVER) as atual:
+        identificador = atual.get_span_context()
+        r = {
+            "trace_id": format(identificador.trace_id, "032x"),
+            "span_id": format(identificador.span_id, "016x"),
+            "trace_flags": int(identificador.trace_flags),
+            "parent_span_id": pai[2] if pai else None,
+            "request_id": identificacao if PADRAO_ID.fullmatch(identificacao) else uuid4().hex,
+        }
+        token = RASTRO.set(r)
+        try:
+            yield r
+        finally:
+            RASTRO.reset(token)
 
 
 class FormatoJSON(logging.Formatter):
@@ -163,6 +168,8 @@ class MiddlewareSD:
     def __init__(self, app, telemetria):
         self.app, self.telemetria = app, telemetria
         self.token = token_servico()
+        if os.getenv("SD_EXIGIR_TOKEN") == "1" and not os.getenv("SD_CHAVE_PUBLICA_ARQUIVO"):
+            raise RuntimeError("Autenticação obrigatória sem chave pública.")
         self.hosts = {
             h.strip()
             for h in os.getenv("SD_HOSTS_PERMITIDOS", "").split(",")
@@ -188,7 +195,7 @@ class MiddlewareSD:
                             (b"x-request-id", r["request_id"].encode()),
                             (
                                 b"traceparent",
-                                f"00-{r['trace_id']}-{r['span_id']}-01".encode(),
+                                f"00-{r['trace_id']}-{r['span_id']}-{r['trace_flags']:02x}".encode(),
                             ),
                             (b"x-content-type-options", b"nosniff"),
                             (b"x-frame-options", b"DENY"),
@@ -206,19 +213,24 @@ class MiddlewareSD:
                     return await JSONResponse(
                         {"detail": "Host não permitido."}, status_code=400
                     )(scope, receive, responder)
-                if self.token and scope["path"].startswith("/v1/"):
-                    fornecido = headers.get("authorization", "")
-                    if not hmac.compare_digest(
-                        fornecido.encode(), ("Bearer " + self.token).encode()
-                    ):
+                if scope["path"].startswith(("/v1/", "/interno/")):
+                    try:
+                        verificar(headers.get("authorization", ""), scope["path"])
+                    except jwt.InvalidTokenError:
                         return await JSONResponse(
-                            {"detail": "Credencial de serviço inválida ou ausente."},
-                            status_code=401,
+                            {"detail": "JWT inválido, expirado ou ausente."}, status_code=401,
                             headers={"WWW-Authenticate": "Bearer"},
                         )(scope, receive, responder)
                 return await self.app(scope, receive, responder)
             finally:
                 rota = getattr(scope.get("route"), "path", "__outra__")
+                atual = trace.get_current_span()
+                atual.update_name(f"{scope['method']} {rota}")
+                atual.set_attribute("http.request.method", scope["method"])
+                atual.set_attribute("http.route", rota)
+                atual.set_attribute("http.response.status_code", status)
+                if status >= 500:
+                    atual.set_status(trace.StatusCode.ERROR)
                 if rota != "/metrics":
                     self.telemetria.http.labels(
                         self.telemetria.servico, scope["method"], rota, str(status)
@@ -257,7 +269,7 @@ def instrumentar(app, servico):
         if os.getenv("SD_TOKEN_ARQUIVO") or os.getenv("SD_EXIGIR_TOKEN") == "1":
             schema.setdefault("components", {}).setdefault("securitySchemes", {})[
                 "TokenSD"
-            ] = {"type": "http", "scheme": "bearer"}
+            ] = {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}
             for caminho, metodos in schema.get("paths", {}).items():
                 if caminho.startswith("/v1/"):
                     for operacao in metodos.values():

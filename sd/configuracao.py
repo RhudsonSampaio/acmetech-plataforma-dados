@@ -13,6 +13,7 @@ class Configuracao:
     topico: str = "acmetech.comercial.inferencia.lotes.v1"
     grupo: str = "acmetech-comercial-inferencia-v1"
     inferencia: str = os.getenv("URL_INFERENCIA", "http://inferencia:8000")
+    pedidos: str = os.getenv("URL_PEDIDOS", "http://pedidos:8000")
     modelo: Path = Path(os.getenv("DIRETORIO_MODELO", "modelos/aceite-v1"))
     timeout: float = float(os.getenv("TIMEOUT_INFERENCIA", "10"))
     intervalo: float = float(os.getenv("INTERVALO_RETENTATIVA", "2"))

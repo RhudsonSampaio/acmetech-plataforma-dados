@@ -42,7 +42,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: gateway
-        image: acmetech-sd-gateway:1.1.0
+        image: acmetech-sd-gateway:1.2.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000
@@ -53,28 +53,23 @@ spec:
         - name: SD_EXIGIR_TOKEN
           value: '1'
         - name: SD_TOKEN_ARQUIVO
-          value: /segredos/token-api
+          value: /segredos/jwt-gateway
         - name: SD_HOSTS_PERMITIDOS
-          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local
+          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local,pedidos,pedidos.acmetech-sd.svc.cluster.local
         - name: SD_SERVICO
           value: gateway
-        - name: URI_MONGO
-          valueFrom:
-            secretKeyRef:
-              name: credenciais-sd
-              key: uri-mongo
-        - name: BANCO_SD
-          value: acmetech_sd
-        - name: KAFKA_BOOTSTRAP_SERVERS
-          value: kafka:9092
         - name: URL_INFERENCIA
           value: http://inferencia:8000
-        - name: SD_KAFKA_CREDENCIAIS_ARQUIVO
-          value: /segredos/kafka-cliente.json
         - name: TIMEOUT_INFERENCIA
           value: '5'
         - name: INTERVALO_RETENTATIVA
           value: '2'
+        - name: SD_CHAVE_PUBLICA_ARQUIVO
+          value: /chaves/jwt-publica.pem
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://jaeger:4318
+        - name: URL_PEDIDOS
+          value: http://pedidos:8000
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -95,6 +90,9 @@ spec:
         - name: tmp
           mountPath: /tmp
           readOnly: false
+        - name: chaves
+          mountPath: /chaves
+          readOnly: true
         command:
         - uvicorn
         - sd.gateway:app
@@ -130,12 +128,13 @@ spec:
           secretName: credenciais-sd
           defaultMode: 288
           items:
-          - key: token-api
-            path: token-api
-          - key: kafka-cliente.json
-            path: kafka-cliente.json
+          - key: jwt-gateway
+            path: jwt-gateway
       - name: tmp
         emptyDir: {}
+      - name: chaves
+        configMap:
+          name: jwt-publica
       topologySpreadConstraints:
       - maxSkew: 1
         topologyKey: kubernetes.io/hostname
@@ -211,7 +210,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: inferencia
-        image: acmetech-sd-inferencia:1.1.0
+        image: acmetech-sd-inferencia:1.2.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000
@@ -222,11 +221,19 @@ spec:
         - name: SD_EXIGIR_TOKEN
           value: '1'
         - name: SD_TOKEN_ARQUIVO
-          value: /segredos/token-api
+          value: /segredos/jwt-inferencia
         - name: SD_HOSTS_PERMITIDOS
-          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local
+          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local,pedidos,pedidos.acmetech-sd.svc.cluster.local
         - name: SD_SERVICO
           value: inferencia
+        - name: SD_CHAVE_PUBLICA_ARQUIVO
+          value: /chaves/jwt-publica.pem
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://jaeger:4318
+        - name: URL_PEDIDOS
+          value: http://pedidos:8000
+        - name: URL_REDIS
+          value: redis://redis:6379/0
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -247,6 +254,9 @@ spec:
         - name: tmp
           mountPath: /tmp
           readOnly: false
+        - name: chaves
+          mountPath: /chaves
+          readOnly: true
         command:
         - uvicorn
         - sd.inferencia:app
@@ -282,10 +292,13 @@ spec:
           secretName: credenciais-sd
           defaultMode: 288
           items:
-          - key: token-api
-            path: token-api
+          - key: jwt-inferencia
+            path: jwt-inferencia
       - name: tmp
         emptyDir: {}
+      - name: chaves
+        configMap:
+          name: jwt-publica
       topologySpreadConstraints:
       - maxSkew: 1
         topologyKey: kubernetes.io/hostname
@@ -361,7 +374,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: consumidor
-        image: acmetech-sd-consumidor:1.1.0
+        image: acmetech-sd-consumidor:1.2.0
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 9000
@@ -372,28 +385,27 @@ spec:
         - name: SD_EXIGIR_TOKEN
           value: '1'
         - name: SD_TOKEN_ARQUIVO
-          value: /segredos/token-api
+          value: /segredos/jwt-consumidor
         - name: SD_HOSTS_PERMITIDOS
-          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local
+          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local,pedidos,pedidos.acmetech-sd.svc.cluster.local
         - name: SD_SERVICO
           value: consumidor
-        - name: URI_MONGO
-          valueFrom:
-            secretKeyRef:
-              name: credenciais-sd
-              key: uri-mongo
-        - name: BANCO_SD
-          value: acmetech_sd
-        - name: KAFKA_BOOTSTRAP_SERVERS
-          value: kafka:9092
         - name: URL_INFERENCIA
           value: http://inferencia:8000
-        - name: SD_KAFKA_CREDENCIAIS_ARQUIVO
-          value: /segredos/kafka-cliente.json
         - name: TIMEOUT_INFERENCIA
           value: '5'
         - name: INTERVALO_RETENTATIVA
           value: '2'
+        - name: SD_CHAVE_PUBLICA_ARQUIVO
+          value: /chaves/jwt-publica.pem
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://jaeger:4318
+        - name: URL_PEDIDOS
+          value: http://pedidos:8000
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: kafka:9092
+        - name: SD_KAFKA_CREDENCIAIS_ARQUIVO
+          value: /segredos/kafka-cliente.json
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -414,6 +426,9 @@ spec:
         - name: tmp
           mountPath: /tmp
           readOnly: false
+        - name: chaves
+          mountPath: /chaves
+          readOnly: true
         command:
         - python
         - -m
@@ -445,12 +460,15 @@ spec:
           secretName: credenciais-sd
           defaultMode: 288
           items:
-          - key: token-api
-            path: token-api
+          - key: jwt-consumidor
+            path: jwt-consumidor
           - key: kafka-cliente.json
             path: kafka-cliente.json
       - name: tmp
         emptyDir: {}
+      - name: chaves
+        configMap:
+          name: jwt-publica
       topologySpreadConstraints:
       - maxSkew: 1
         topologyKey: kubernetes.io/hostname
@@ -514,3 +532,184 @@ spec:
       - type: Pods
         value: 1
         periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pedidos
+  namespace: acmetech-sd
+spec:
+  type: ClusterIP
+  selector:
+    app: pedidos
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos
+  namespace: acmetech-sd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pedidos
+  template:
+    metadata:
+      labels:
+        app: pedidos
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8000'
+    spec:
+      serviceAccountName: sd
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: pedidos
+        image: acmetech-sd-pedidos:1.2.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SD_LOG_JSON
+          value: '1'
+        - name: SD_EXIGIR_TOKEN
+          value: '1'
+        - name: SD_TOKEN_ARQUIVO
+          value: /segredos/jwt-pedidos
+        - name: SD_HOSTS_PERMITIDOS
+          value: localhost,127.0.0.1,gateway,inferencia,inferencia.acmetech-sd.svc.cluster.local,gateway.acmetech-sd.svc.cluster.local,pedidos,pedidos.acmetech-sd.svc.cluster.local
+        - name: SD_SERVICO
+          value: pedidos
+        - name: URL_INFERENCIA
+          value: http://inferencia:8000
+        - name: TIMEOUT_INFERENCIA
+          value: '5'
+        - name: INTERVALO_RETENTATIVA
+          value: '2'
+        - name: SD_CHAVE_PUBLICA_ARQUIVO
+          value: /chaves/jwt-publica.pem
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://jaeger:4318
+        - name: URL_PEDIDOS
+          value: http://pedidos:8000
+        - name: URI_MONGO
+          valueFrom:
+            secretKeyRef:
+              name: credenciais-sd
+              key: uri-mongo
+        - name: BANCO_SD
+          value: acmetech_sd
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: kafka:9092
+        - name: SD_KAFKA_CREDENCIAIS_ARQUIVO
+          value: /segredos/kafka-cliente.json
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 384Mi
+        volumeMounts:
+        - name: segredos
+          mountPath: /segredos
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+          readOnly: false
+        - name: chaves
+          mountPath: /chaves
+          readOnly: true
+        command:
+        - uvicorn
+        - sd.pedidos:app
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8000'
+        - --no-access-log
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /health/live
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 60
+      volumes:
+      - name: segredos
+        secret:
+          secretName: credenciais-sd
+          defaultMode: 288
+          items:
+          - key: jwt-pedidos
+            path: jwt-pedidos
+          - key: kafka-cliente.json
+            path: kafka-cliente.json
+      - name: tmp
+        emptyDir: {}
+      - name: chaves
+        configMap:
+          name: jwt-publica
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: pedidos
+        matchLabelKeys:
+        - pod-template-hash
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - acmetech-sd-worker
+                - acmetech-sd-worker2
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pedidos
+  namespace: acmetech-sd
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: pedidos
