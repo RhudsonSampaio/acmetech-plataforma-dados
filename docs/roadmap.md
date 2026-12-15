@@ -242,3 +242,20 @@ Implementação e experimentos técnicos validados em cenário sintético. [Repr
 - [x] Demonstrar fluxo ID → OS → SD → OS com rastreabilidade de uma recomendação.
 
 **Critério de validação:** reconstruir uma recomendação a partir do custo, modelo e restrições utilizados, com unidades compatíveis e entradas inválidas ou indisponíveis tratadas explicitamente.
+
+
+## Auditoria final SD — 15/12/2026
+
+O prazo oficial de 14/12 e a meta interna de 06/12 permanecem registrados; a complementação e suas evidências são posteriores. O marco final não recebe tag antes da inclusão do relatório autoral.
+
+- [x] Pedidos proprietário do banco comercial; gateway e consumidor sem acesso MongoDB.
+- [x] Histórico síncrono e consulta dos resultados assíncronos.
+- [x] Redis com TTL, chave versionada e continuidade da inferência sem cache.
+- [x] JWT RS256 com assinatura, expiração, audiência e escopo validados.
+- [x] Ingress Kubernetes com Traefik e TLS; ConfigMaps, Secrets e políticas de rede.
+- [x] OpenTelemetry/Jaeger com spans reais e correlação aos logs JSON.
+- [x] Exclusividade entre réplicas, reentrega, quarentena e regressões SD/ID/OS.
+- [ ] Incluir o relatório técnico autoral em PDF e revisar a submissão.
+- [ ] Criar/publicar `entrega-final` após a inclusão do relatório e confirmação do autor.
+
+[Resultados, limites e roteiro de demonstração](entregas/sd-final/material-relatorio.md). A análise hipotética AWS atende U04; não representa infraestrutura implementada. As entregas anteriores e suas evidências permanecem preservadas.

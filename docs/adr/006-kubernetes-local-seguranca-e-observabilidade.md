@@ -1,6 +1,6 @@
 # ADR-006: Kubernetes local isolado, segurança e observabilidade
 
-* **Status:** Aceito; validação registrada na entrega final de SD.
+* **Status:** Aceito; complementado pelo [ADR-007](007-fronteiras-cache-jwt-e-traces.md) em 15/12/2026.
 * **Data:** 2026-12-13
 * **Contexto:** O Checkpoint 2 já disponibiliza inferência, gateway, Kafka e processamento idempotente de lotes. A entrega final exige Kubernetes, HPA, recuperação, segurança e observabilidade, preservando a operação do portal e da otimização em Compose.
 
@@ -17,7 +17,7 @@ MongoDB e Kafka/KRaft permanecem instâncias únicas, com volumes `Retain` próp
 ### Segurança
 
 - Expor a entrada HTTPS e o Grafana somente em `127.0.0.1`; MongoDB, Kafka e inferência usam serviços ClusterIP.
-- Exigir token Bearer nas rotas comerciais de gateway e inferência no kind, sem mudar os corpos dos contratos. Swagger recebe o mecanismo de autorização correspondente.
+- Exigir JWT RS256, conforme ADR-007, nas rotas comerciais de gateway e inferência no kind, sem mudar os corpos dos contratos. Swagger recebe o mecanismo de autorização correspondente.
 - Gerar segredos aleatórios em arquivos locais `0600`, diretório `0700`, e transferi-los para Secrets sem imprimir seus valores. Montar apenas as chaves necessárias em cada serviço.
 - Usar conta MongoDB com `readWrite` exclusivamente no banco de SD; Kafka com SASL/PLAIN e ACLs para tópico/grupo comerciais e publicação idempotente.
 - Aplicar Pod Security `restricted`, usuário sem privilégios, filesystem da imagem somente para leitura, capacidades removidas, seccomp e ausência de token Kubernetes nos serviços. Prometheus recebe somente leitura de pods no namespace para descoberta.
@@ -29,13 +29,13 @@ O Compose mantém o contrato local utilizado por OS, sem exigir token nas chamad
 
 Coletar contadores HTTP, histogramas de duração, CPU/memória do processo, publicações, persistências, confirmações e retentativas. Evitar identificadores de cotação, lote ou cliente nos labels das métricas. Provisionar dashboard Grafana e regras de alerta Prometheus. Limitar a retenção do Prometheus a 24 horas/256 MB.
 
-Registrar eventos da aplicação em JSON e propagar `traceparent`/`x-request-id` entre gateway, inferência, outbox e consumidor. A correlação usa o formato W3C de `traceparent`; não introduz coletor de spans ou dependência de serviço externo. Não registrar corpo comercial, token ou senha.
+Registrar eventos da aplicação em JSON e propagar `traceparent`/`x-request-id` entre gateway, inferência, outbox e consumidor. A implementação inicial correlacionava logs por W3C; o ADR-007 acrescenta spans reais OpenTelemetry e Jaeger local. Não registrar corpo comercial, token ou senha.
 
 ## Alternativas consideradas
 
 * **Migrar a plataforma inteira para Kubernetes nesta entrega:** amplia o risco operacional de ID/OS sem necessidade para validar SD. O portal e os pipelines permanecem em Compose.
 * **Compartilhar MongoDB/Kafka e volumes do Compose:** simplifica recursos, mas mistura ensaios destrutivos de falha com a operação de OS. Foram adotados dados e credenciais independentes.
-* **Cloud, service mesh ou plataforma adicional de tracing:** fora do escopo local; os requisitos são atendidos com componentes já utilizados e correlação de logs.
+* **Cloud real e service mesh:** fora do escopo local. O ADR-007 acrescenta Jaeger para cumprir a visualização de traces exigida em U07.
 
 ## Consequências e limites
 

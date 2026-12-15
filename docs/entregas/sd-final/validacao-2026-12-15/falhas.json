@@ -1,0 +1,37 @@
+{
+  "executado_em": "2026-12-15T13:59:46.263065+00:00",
+  "redis": {
+    "antes": {},
+    "apos_hit_miss": {
+      "cache_miss": 1.0,
+      "cache_hit": 1.0
+    },
+    "miss_ms": 76.5350789997683,
+    "hit_ms": 9.765250999407726,
+    "indisponivel_status": [
+      200,
+      200,
+      200
+    ],
+    "indisponivel_latencias_ms": [
+      134.8429830004534,
+      118.00656800005527,
+      14.300928000011481
+    ],
+    "probabilidade_preservada": true,
+    "janela_sem_redis_s": 0.2812224689996583
+  },
+  "inferencia": {
+    "status_indisponivel": 504,
+    "latencia_falha_ms": 5006.1393719997795,
+    "recuperacao_s": 11.221822642999541
+  },
+  "pod": {
+    "removido": "inferencia-6bdd46c6dd-6tvk5",
+    "requisicoes": 30,
+    "codigos": {
+      "200": 30
+    },
+    "recuperacao_observada_s": 5.717743747999521
+  }
+}

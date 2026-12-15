@@ -200,8 +200,8 @@ testar-sd-final:
 	$(COMPOSE_SD) --profile id run --rm --no-deps -v "$(EVIDENCIAS_SD_FINAL):/validacao" spark env PYTHONPATH=.:pipelines python -m pytest -q -p no:cacheprovider industrial/testes tests/test_fundacao.py --junitxml=/validacao/junit-id.xml
 
 validar-sd-final:
-	$(PYTHON_K8S) -m scripts.validar_entrega_sd integrar
 	$(PYTHON_K8S) -m scripts.validar_entrega_sd coordenacao
+	$(PYTHON_K8S) -m scripts.validar_entrega_sd integrar
 	$(PYTHON_K8S) -m scripts.validar_entrega_sd observabilidade
 
 carga-sd-final:

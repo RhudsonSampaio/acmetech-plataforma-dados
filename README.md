@@ -42,9 +42,9 @@ O [Checkpoint 2 de SD](docs/entregas/checkpoint-2.md) reúne contrato HTTP, lote
 
 O Swagger recebeu um tema visual de cânions, com adaptação aos modos claro e escuro. A documentação continua interativa, com as mesmas rotas e contratos.
 
-A [entrega final de SD](docs/entregas/sd-final.md) acrescenta um kind isolado com três nós, HPA de 2 a 4 réplicas de inferência, autenticação, políticas de rede e Prometheus/Grafana. O Compose continua atendendo o portal de OS, com os mesmos contratos e modelo. Os dados e as credenciais do kind são independentes.
+A [entrega final de SD](docs/entregas/sd-final.md) acrescenta um kind isolado com três nós, HPA de 2 a 4 réplicas de inferência, JWT RS256, Ingress, Redis, histórico comercial e Prometheus/Grafana/Jaeger. O Compose continua atendendo o portal de OS, com os mesmos contratos e modelo. Os dados e as credenciais do kind são independentes.
 
-Use `make subir-k8s`, `make validar-sd-final`, `make carga-sd-final` e `make falhas-sd-final`. `make interfaces-k8s` lista Swagger HTTPS (`https://localhost:18443/docs`), Prometheus e Grafana (`http://localhost:13000`). O acesso comercial no kind exige token local; os procedimentos estão na entrega. `make parar-k8s` para os nós sem apagar volumes.
+Use `make subir-k8s`, `make validar-sd-final`, `make carga-sd-final` e `make falhas-sd-final`. `make interfaces-k8s` lista Swagger HTTPS (`https://localhost:18443/docs`), Prometheus e Grafana (`http://localhost:13000`). Use `make token-sd` para emitir um JWT de dez minutos e autorize-o no Swagger. O Compose preserva as chamadas locais de OS. A [auditoria U01–U07 e o material para o relatório](docs/entregas/sd-final/material-relatorio.md) reúnem evidências, análise hipotética AWS e roteiro preenchido. A tag final aguardará o relatório autoral. `make parar-k8s` para os nós sem apagar volumes.
 
 A [Entrega 2 de ID](docs/entregas/entrega-2.md) publica CPV, custo incremental e capacidade residual em contratos Gold versionados. Use `make subir-id`, `make testar-id`, `make pipeline-id`, `make integrar-id` e `make demo-id`. O portal industrial fica em `http://localhost:8083` e o Airflow em `http://localhost:8084`. O portal lê os dados publicados e reúne os links das interfaces; a recomendação de preços está integrada na etapa de OS abaixo.
 
@@ -64,11 +64,11 @@ A proposta é ter produtores IoT independentes na matriz e nas duas filiais, com
 
 A decisão desta versão acadêmica é executar toda a plataforma localmente: SeaweedFS, MongoDB, Kafka, Spark, Airflow, serviços Python e interface web de precificação via localhost. Docker Compose organiza os serviços; Kubernetes local com kind atende aos experimentos de replicação, HPA, escalabilidade e recuperação. Prometheus e Grafana já monitoram os serviços de SD no kind. A Fundação, o cenário industrial, Spark, Airflow, portal de indicadores, modelo, gateway, inferência, Kafka e consumidor de lotes já existem; kind, HPA, segurança e observabilidade de SD foram validados; o streaming industrial definitivo continua pendente; a recomendação de preços já está integrada ao portal em cenário sintético.
 
-O Makefile centraliza a operação, e o GitHub mantém o versionamento. Gateway, inferência e consumidor possuem Dockerfiles próprios em `sd/docker/`; as dependências do modelo e seu artefato permanecem iguais. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
+O Makefile centraliza a operação, e o GitHub mantém o versionamento. Gateway, pedidos, inferência e consumidor possuem Dockerfiles próprios em `sd/docker/`; as dependências do modelo e seu artefato permanecem iguais. Não haverá implantação AWS nem dependência de créditos ou contas de infraestrutura. Containers, configuração externa, dependências fixadas e API S3 preservam a portabilidade para uma implantação futura, fora do escopo acadêmico atual. A API externa prevista em ID continua como requisito de integração, com tratamento de indisponibilidade e alternativa local para reprodução.
 
 ![Implantação local: produtores das três fábricas convergem para Kafka e serviços centrais em Compose, com kind para replicação e recuperação e Prometheus/Grafana para observabilidade. Verde indica componentes existentes; neutro, pendentes.](docs/diagramas/implantacao.svg)
 
-Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os três diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) consolida a execução local, a persistência e a portabilidade. O nome histórico do arquivo foi preservado; a estratégia AWS foi substituída.
+Fonte: [implantacao.d2](docs/diagramas/implantacao.d2). `make diagramas` regenera os quatro diagramas. O [ADR-003](docs/adr/003-portabilidade-e-implantacao-aws.md) consolida a execução local, a persistência e a portabilidade. O nome histórico do arquivo foi preservado; a estratégia AWS foi substituída.
 
 Use `make help` para consultar os comandos disponíveis. Os alvos de SD cobrem testes, demonstração, falhas e publicação comercial; os de ID já cobrem Spark, DAG, contratos e portal. Os comandos de OS cobrem recomendação, testes, experimentos e integração; os alvos de kind já cobrem implantação isolada, HPA, falhas e observabilidade.
 
@@ -81,7 +81,7 @@ Use `make help` para consultar os comandos disponíveis. Os alvos de SD cobrem t
 | 04/12/2026 | SD | Checkpoint 2 — Compose, gateway, inferência síncrona e lote assíncrono via Kafka | [Validado localmente](docs/entregas/checkpoint-2.md) |
 | 06/12/2026 | OS | Trabalho final e artigo científico | Implementação e experimentos validados; artigo em revisão |
 | 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | [Validado localmente](docs/entregas/entrega-2.md) |
-| 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | [Validado localmente em 13/12](docs/entregas/sd-final.md) |
+| 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | [Validado em 13/12; complementado em 15/12](docs/entregas/sd-final.md) |
 | 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Pendente |
 
 O prazo interno pretendido é **06/12/2026 (domingo)** para concluir a versão final integrada das três disciplinas, com todos os requisitos funcionais, científicos e tecnológicos, não apenas um MVP. Os prazos oficiais acima e as etapas intermediárias permanecem; a meta interna não marca pendências como concluídas. Cada etapa deverá preservar documentação, testes, evidências e tags de commits validados. Após domingo, o foco passa a submissões, apresentações, estudos e eventuais correções.

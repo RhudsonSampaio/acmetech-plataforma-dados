@@ -1,0 +1,80 @@
+{
+  "executado_em": "2026-12-15T14:06:56.447805+00:00",
+  "commit": "8891c31b84226c36c9f5047f172fee83dc7bc2cc",
+  "git_inicial_limpo": true,
+  "sem_env": true,
+  "sem_bases": true,
+  "projeto_compose": "acmetech-validacao-20261215",
+  "volumes_independentes_preservados": true,
+  "resultados": [
+    {
+      "comando": [
+        "make",
+        "subir"
+      ],
+      "codigo": 0,
+      "log": "artefatos/validacao-sd-20261215/etapa-0.log"
+    },
+    {
+      "comando": [
+        "make",
+        "subir-id"
+      ],
+      "codigo": 0,
+      "log": "artefatos/validacao-sd-20261215/etapa-1.log"
+    },
+    {
+      "comando": [
+        "make",
+        "gerar-comercial",
+        "PYTHON_COMERCIAL=docker compose -p acmetech-validacao-20261215 -f docker-compose.yml -f /home/rhudson/Documentos/PUC/acmetech-plataforma-dados/artefatos/validacao-sd-20261215/volumes.yaml run --rm --no-deps ferramentas-sd python",
+        "DADOS_COMERCIAIS=/dados/comercial/desenvolvimento"
+      ],
+      "codigo": 0,
+      "log": "artefatos/validacao-sd-20261215/etapa-2.log"
+    },
+    {
+      "comando": [
+        "make",
+        "publicar-comercial"
+      ],
+      "codigo": 0,
+      "log": "artefatos/validacao-sd-20261215/etapa-3.log"
+    },
+    {
+      "comando": [
+        "make",
+        "integrar-sd"
+      ],
+      "codigo": 0,
+      "log": "artefatos/validacao-sd-20261215/etapa-4.log"
+    },
+    {
+      "comando": [
+        "make",
+        "pipeline-id"
+      ],
+      "codigo": 0,
+      "log": "artefatos/validacao-sd-20261215/etapa-5.log"
+    },
+    {
+      "comando": [
+        "make",
+        "subir-os"
+      ],
+      "codigo": 0,
+      "log": "artefatos/validacao-sd-20261215/etapa-6.log"
+    },
+    {
+      "comando": [
+        "make",
+        "integrar-os"
+      ],
+      "codigo": 2,
+      "log": "artefatos/validacao-sd-20261215/etapa-7.log"
+    }
+  ],
+  "concluido": false,
+  "sd_id_validados": true,
+  "limite_os": "O snapshot científico congelado exige o manifesto Gold histórico e o catálogo comercial com seus hashes. Regenerar a Gold produz outro manifesto, e o catálogo/validação de OS recusam o estado novo com 503/hash divergente. Nenhuma proteção científica foi removida. A regressão de OS e o portal serão conferidos no ambiente original preservado."
+}

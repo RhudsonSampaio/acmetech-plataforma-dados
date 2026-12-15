@@ -1,5 +1,11 @@
 # Sistemas Distribuídos — entrega final de 14/12/2026
 
+Validação inicial em 13/12/2026, preservada abaixo como registro histórico. A auditoria U01–U07 de **15/12** completou cache Redis, JWT RS256, histórico síncrono, propriedade do banco pelo serviço de pedidos, Ingress Traefik e spans OpenTelemetry/Jaeger. A referência atual é o [material para o relatório](sd-final/material-relatorio.md), com [roteiro preenchido em PDF](sd-final/roteiro-demonstracao.pdf), [análise hipotética AWS](sd-final/aws-hipotetica.md) e [novas evidências](sd-final/validacao-2026-12-15/). Os comandos Make atuais usam os novos roteiros; os resultados de 13/12 não foram substituídos.
+
+O relatório técnico autoral e a tag `entrega-final` permanecem pendentes por instrução do responsável. Não houve submissão automática.
+
+## Registro da validação inicial — 13/12
+
 Validação local em 13/12/2026. A entrega acrescenta Kubernetes/kind, HPA, recuperação, segurança e observabilidade aos serviços comerciais do Checkpoint 2. O Compose continua executando ID, OS e o portal com auditoria matemática. Não houve retreinamento, alteração dos contratos comerciais, exclusão de volumes, mudança de tags anteriores ou modificação do artigo de OS.
 
 ## Requisitos e implementação

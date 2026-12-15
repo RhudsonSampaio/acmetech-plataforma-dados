@@ -1,0 +1,17 @@
+{
+  "executado_em": "2026-12-15T14:14:08.908278+00:00",
+  "gateway": {
+    "uri_mongo_no_ambiente": false,
+    "chave_privada_montada": false,
+    "token_kubernetes_montado": false,
+    "uid": 10001,
+    "mongo_bloqueado": true
+  },
+  "consumidor": {
+    "uri_mongo_no_ambiente": false,
+    "chave_privada_montada": false,
+    "token_kubernetes_montado": false,
+    "uid": 10001,
+    "mongo_bloqueado": true
+  }
+}

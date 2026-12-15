@@ -1,0 +1,55 @@
+{
+  "executado_em": "2026-12-15T14:17:13.836966+00:00",
+  "servicos_trace": [
+    "consumidor",
+    "gateway",
+    "inferencia",
+    "pedidos"
+  ],
+  "spans": 98,
+  "trace_id": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+  "logs_correlacionados": 99,
+  "alvos": [
+    {
+      "servico": "consumidor",
+      "pod": "consumidor-779dcdd9b8-j8qvd",
+      "saude": "up"
+    },
+    {
+      "servico": "pedidos",
+      "pod": "pedidos-66fb884cd9-xrzch",
+      "saude": "up"
+    },
+    {
+      "servico": "gateway",
+      "pod": "gateway-6bf4fc5c6-xh4dg",
+      "saude": "up"
+    },
+    {
+      "servico": "pedidos",
+      "pod": "pedidos-66fb884cd9-qnc2x",
+      "saude": "up"
+    },
+    {
+      "servico": "gateway",
+      "pod": "gateway-6bf4fc5c6-ks7c6",
+      "saude": "up"
+    },
+    {
+      "servico": "consumidor",
+      "pod": "consumidor-779dcdd9b8-vqmg7",
+      "saude": "up"
+    },
+    {
+      "servico": "inferencia",
+      "pod": "inferencia-6b9c9ffb5-ch4h9",
+      "saude": "up"
+    },
+    {
+      "servico": "inferencia",
+      "pod": "inferencia-6b9c9ffb5-bd5wn",
+      "saude": "up"
+    }
+  ],
+  "concluido": true
+}

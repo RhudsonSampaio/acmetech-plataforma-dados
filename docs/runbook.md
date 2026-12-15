@@ -168,14 +168,15 @@ make logs-k8s
 make parar-k8s
 ```
 
-Execute carga e falhas separadamente, depois de concluir o rollout e as regressões. Os testes de falha atuam somente no namespace `acmetech-sd` e restauram as réplicas no encerramento. As evidências novas ficam em `docs/entregas/sd-final/`; os arquivos das entregas anteriores não são sobrescritos. `make validar-portal` e `make inspecionar-portal` continuam disponíveis para a regressão funcional e visual de OS.
+Execute carga e falhas separadamente, depois de concluir o rollout e as regressões. Os testes de falha atuam somente no namespace `acmetech-sd` e restauram as réplicas no encerramento. As evidências novas ficam em `docs/entregas/sd-final/validacao-2026-12-15/`; os arquivos das entregas anteriores não são sobrescritos. `make validar-portal` e `make inspecionar-portal` continuam disponíveis para a regressão funcional e visual de OS.
 
 O cluster utiliza `artefatos/kubernetes/kubeconfig`; os comandos Make não modificam o contexto Kubernetes pessoal. Ferramentas ficam em `artefatos/ferramentas/bin`. `make parar-k8s` para os containers dos três nós e mantém seus volumes. `make subir-k8s` retoma o cluster e reaplica os manifestos. Não é necessário executar `kind delete cluster`, `docker volume prune` ou `make derrubar` para encerrar esta entrega.
 
 ### Acesso e credenciais
 
 - Gateway/Swagger: `https://localhost:18443/docs`. O certificado autoassinado está em `artefatos/kubernetes/segredos/tls.crt`; os roteiros Python confiam explicitamente nele.
-- Rotas comerciais no kind exigem o token de `artefatos/kubernetes/segredos/token-api`. No Swagger, use **Authorize** e informe seu conteúdo. Não publique o token em exemplos, prints ou commits.
+- Rotas comerciais no kind exigem JWT RS256. Execute `make token-sd`; o token público de dez minutos fica em `artefatos/kubernetes/segredos/token-demo`. No Swagger, use **Authorize** e informe seu conteúdo. Não publique o token em exemplos, prints ou commits.
+- Jaeger: `https://localhost:18443/jaeger/`. Usuário `acmetech`; senha no mesmo arquivo do Grafana.
 - Prometheus: `https://localhost:18443/prometheus/`. Usuário `acmetech`; senha em `artefatos/kubernetes/segredos/grafana-admin`.
 - Grafana: `http://localhost:13000/d/acmetech-sd`. Mesmo usuário e senha local; dashboard provisionado automaticamente.
 - Os endpoints Compose continuam nas portas habituais, publicados em `127.0.0.1`. A chamada interna de OS à inferência mantém o contrato local.
@@ -193,3 +194,41 @@ Confira a partição usada pelo Docker, além da partição do repositório. O p
 Um incidente real de disco interrompeu o Kafka do Compose durante a validação. A recuperação preservou os volumes, removeu apenas imagens intermediárias desta sessão e caches sem uso nos nós e retomou o Kafka original. O procedimento passou a carregar imagens apenas onde utilizadas; logs de SD/Kafka no Compose têm rotação. Evidência em [incidente-disco.json](entregas/sd-final/incidente-disco.json). Não execute limpezas globais ou exclusão de volumes como procedimento padrão.
 
 Se o broker parar após falta de espaço, restaure espaço suficiente antes de `docker compose start kafka`; confira `docker compose ps`, `make regredir-compose-sd-final` e o portal. Em falhas do kind, use `make status-k8s`, `make logs-k8s` e os eventos do namespace. Credenciais persistentes não devem ser regeneradas ou alteradas isoladamente: MongoDB, Kafka e clientes precisam de atualização coordenada.
+
+
+### Complementação obrigatória U01–U07 — 15/12
+
+Pedidos é o único proprietário do MongoDB comercial. Gateway e consumidor usam sua API interna, com timeout. O histórico pode ser consultado em `GET /v1/historico/{requisicao_id}`; para lotes, use o UUID do lote. Redis mantém probabilidades derivadas por modelo/atributos durante 300 segundos e é dispensável para a inferência. O Jaeger recebe spans OpenTelemetry; seus dados são voláteis e devem ser capturados antes de reiniciar ou saturar a retenção.
+
+`make subir-k8s` renova os JWT internos de 24 horas e reinicia os serviços. A chave privada permanece no host, fora do Secret. Não altere isoladamente as credenciais dos bancos persistentes. A [decisão](adr/007-fronteiras-cache-jwt-e-traces.md) registra os limites de segurança e cache.
+
+```bash
+make validar-sd-final
+make coordenacao-sd-final
+make carga-sd-final
+make falhas-sd-final
+node scripts/capturar_sd_final.cjs
+```
+
+Execute os ensaios sequencialmente. As falhas são induzidas exclusivamente no kind e restauradas em `finally`. A validação de coordenação pausa temporariamente os consumidores; a fila permanece persistida. `make validar-sd-final` coleta um trace novo antes da inspeção no Jaeger. Capturas exigem Chrome e Node com `ws`; a plataforma não depende deles.
+
+Para reproduzir a plataforma integrada em clone limpo:
+
+```bash
+cp -n .env.example .env
+make subir
+make subir-id                       # constrói a imagem Spark antes de usar a mesma imagem no portal
+make gerar-comercial PYTHON_COMERCIAL='docker compose run --rm --no-deps ferramentas-sd python' DADOS_COMERCIAIS=/dados/comercial/desenvolvimento
+make publicar-comercial
+make pipeline-id
+make subir-os
+make integrar-sd
+make validar-portal
+```
+
+Os Parquets comerciais são gerados e publicados por perfil/versão/instância; não são incluídos no Git. Não execute treinamento para reproduzir SD: o pipeline validado já é versionado. Um ambiente vazio precisa do processamento industrial para disponibilizar Gold ao portal/OS. Os volumes do Compose e do kind são independentes. `make parar` e `make parar-k8s` preservam os dados.
+
+Evidências atuais e roteiro PDF: [material-relatorio.md](entregas/sd-final/material-relatorio.md). A análise AWS atende exclusivamente U04 e não altera a decisão de execução local.
+
+
+**Limite confirmado no clone limpo:** SD, geração/publicação comercial, Spark, Airflow, portal industrial e pipeline Bronze/Silver/Gold foram reproduzidos. A precificação de OS utiliza o snapshot científico histórico: uma Gold recém-gerada tem outro manifesto e seu hash é recusado por `make integrar-os`; o catálogo do portal de OS também depende dos objetos comerciais históricos. Não substituir o snapshot ou remover a validação para contornar esse limite. A instalação original, seus objetos e o portal com auditoria foram preservados. Consulte `clone-limpo.json` nas novas evidências para a falha real e as etapas aprovadas.

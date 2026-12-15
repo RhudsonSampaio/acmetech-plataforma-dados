@@ -1,0 +1,4933 @@
+{
+  "executado_em": "2026-12-15T14:17:13.657389+00:00",
+  "data": [
+    {
+      "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+      "spans": [
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "6fdcf9ec2c5a047a",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190738769,
+          "duration": 6768,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "85ff5c369fceea5a",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190827398,
+          "duration": 6333,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "57144c109755398d",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190869431,
+          "duration": 6984,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "c6dc2996efd39e97",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191070444,
+          "duration": 7031,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "ee8f459b14af0468",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "af891bc3089519ea"
+            }
+          ],
+          "startTime": 1797344190845452,
+          "duration": 1288,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "7ccfeed583b4f06b",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190812024,
+          "duration": 7623,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "28789db2c2a540af",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "ee1ade7f8a6613f9"
+            }
+          ],
+          "startTime": 1797344191057393,
+          "duration": 1953,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "8227bf8087d7af84",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "d225a25e55823aae"
+            }
+          ],
+          "startTime": 1797344191131848,
+          "duration": 2554,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "85f9ce2bab2514ac",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190783475,
+          "duration": 6121,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "0794d7d25a2c338b",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190565078,
+          "duration": 165072,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "150e1f34171acf89",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "85ff5c369fceea5a"
+            }
+          ],
+          "startTime": 1797344190831609,
+          "duration": 1461,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "3c1ff4e590668969",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "57144c109755398d"
+            }
+          ],
+          "startTime": 1797344190874396,
+          "duration": 1379,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "185ec069acb3964e",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "ee1ade7f8a6613f9"
+            }
+          ],
+          "startTime": 1797344191060228,
+          "duration": 1628,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "386ea4b0819374f2",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "54696438b445f6a8"
+            }
+          ],
+          "startTime": 1797344191025699,
+          "duration": 1927,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "28377bf1d25076ff",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "2956c914f3b57e16"
+            }
+          ],
+          "startTime": 1797344191116595,
+          "duration": 1941,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "35a4b1b4b29cb413",
+          "operationName": "POST /v1/lotes",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191189273,
+          "duration": 10924,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 202
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/lotes"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "f2837f9dae9cda8b",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "85f9ce2bab2514ac"
+            }
+          ],
+          "startTime": 1797344190784787,
+          "duration": 2023,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "489c40dd93ce0517",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190769556,
+          "duration": 6113,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "f0c453d70806f802",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191101076,
+          "duration": 6115,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "845b36005009cc24",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "9bf439b53b5992a8"
+            }
+          ],
+          "startTime": 1797344191013622,
+          "duration": 1535,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "dc701618698840b2",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190914596,
+          "duration": 6404,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "fd2f18b1e4818803",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "af891bc3089519ea"
+            }
+          ],
+          "startTime": 1797344190842623,
+          "duration": 2039,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "3fc966ed79e19c8f",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "d11355cd2491da3c"
+            }
+          ],
+          "startTime": 1797344190995293,
+          "duration": 1983,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "94ef84195d57318d",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "8c882193e0655775"
+            }
+          ],
+          "startTime": 1797344190859488,
+          "duration": 1452,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "c19b9cc5eedd266d",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "2956c914f3b57e16"
+            }
+          ],
+          "startTime": 1797344191119473,
+          "duration": 1511,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "966199c0a9fd6d42",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "dc701618698840b2"
+            }
+          ],
+          "startTime": 1797344190918925,
+          "duration": 1364,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "b23e2c0997a492d7",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "70dc59fc6b57dfd0"
+            }
+          ],
+          "startTime": 1797344190934253,
+          "duration": 1572,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "010a8aafbba7ed44",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191085855,
+          "duration": 6827,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "5303d0f6126a93e8",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "fd8ae66642f137ac"
+            }
+          ],
+          "startTime": 1797344191166307,
+          "duration": 1890,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "2ab0f7560306a041",
+          "operationName": "POST /interno/lotes/{lote_id}/concluir",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "5a246e44c0146048"
+            }
+          ],
+          "startTime": 1797344191622762,
+          "duration": 3453,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/lotes/{lote_id}/concluir"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "8c929f14eaacfbf1",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "9bf439b53b5992a8"
+            }
+          ],
+          "startTime": 1797344191010723,
+          "duration": 1980,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "9d67ceddcfc0ef8b",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "7ccfeed583b4f06b"
+            }
+          ],
+          "startTime": 1797344190817648,
+          "duration": 1365,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "70dc59fc6b57dfd0",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190929483,
+          "duration": 6931,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "54696438b445f6a8",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191024467,
+          "duration": 6570,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "414b1086b7593bfd",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "70dc59fc6b57dfd0"
+            }
+          ],
+          "startTime": 1797344190930851,
+          "duration": 2460,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "fa6784a9e3f10855",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "c6dc2996efd39e97"
+            }
+          ],
+          "startTime": 1797344191071687,
+          "duration": 2127,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "aeb7fa333d05a3d0",
+          "operationName": "POST /interno/posses",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "5a246e44c0146048"
+            }
+          ],
+          "startTime": 1797344191605438,
+          "duration": 4628,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/posses"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "4f3543ea468edc50",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "0c9ee72de6c7e04e"
+            }
+          ],
+          "startTime": 1797344190798318,
+          "duration": 2036,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "2c7002ddd76855ff",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "57144c109755398d"
+            }
+          ],
+          "startTime": 1797344190870718,
+          "duration": 2813,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "6211b8ff1d620d13",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "96ddee818de9313c"
+            }
+          ],
+          "startTime": 1797344190758711,
+          "duration": 1493,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "ec9bd2143af7ee55",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "010a8aafbba7ed44"
+            }
+          ],
+          "startTime": 1797344191090314,
+          "duration": 1390,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "676d172c084879da",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "d225a25e55823aae"
+            }
+          ],
+          "startTime": 1797344191135304,
+          "duration": 1441,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "edb9d4305e78795b",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "dc701618698840b2"
+            }
+          ],
+          "startTime": 1797344190915953,
+          "duration": 2133,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "97865e9006b3fbcc",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "f0c453d70806f802"
+            }
+          ],
+          "startTime": 1797344191102408,
+          "duration": 2027,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "8087e3206d31fb64",
+          "operationName": "GET /interno/lotes/{lote_id}",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "5a246e44c0146048"
+            }
+          ],
+          "startTime": 1797344191599412,
+          "duration": 4629,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/lotes/{lote_id}"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "3013154be89cba4a",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "6fdcf9ec2c5a047a"
+            }
+          ],
+          "startTime": 1797344190740220,
+          "duration": 2252,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "d11355cd2491da3c",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190993795,
+          "duration": 6686,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "6eda81a0477a5849",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "6fdcf9ec2c5a047a"
+            }
+          ],
+          "startTime": 1797344190743495,
+          "duration": 1373,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "9bde2030e7400244",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "489c40dd93ce0517"
+            }
+          ],
+          "startTime": 1797344190773693,
+          "duration": 1402,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "238c21176c57ab54",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "f0c453d70806f802"
+            }
+          ],
+          "startTime": 1797344191105255,
+          "duration": 1321,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "129266a67cc109fa",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "54696438b445f6a8"
+            }
+          ],
+          "startTime": 1797344191028561,
+          "duration": 1706,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "f1659c6b87dd4fdc",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190977434,
+          "duration": 7553,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "e5a0a32608c95e34",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "a37b8eebc21cbcce"
+            }
+          ],
+          "startTime": 1797344191146880,
+          "duration": 2076,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "e62be28f7758703c",
+          "operationName": "POST /interno/lotes",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "35a4b1b4b29cb413"
+            }
+          ],
+          "startTime": 1797344191193700,
+          "duration": 5508,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 202
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/lotes"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "8c882193e0655775",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190855376,
+          "duration": 6141,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "b3ab1684ff3a6ded",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190884177,
+          "duration": 6974,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "5c5f2dfa61bcb7cf",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190945294,
+          "duration": 7781,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "4a01a9ca231ffc7e",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "e97424fc2cb494e7"
+            }
+          ],
+          "startTime": 1797344191044235,
+          "duration": 1687,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "3bcd5b2f0cafc2e6",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "85f9ce2bab2514ac"
+            }
+          ],
+          "startTime": 1797344190787614,
+          "duration": 1384,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "d427a81941873754",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "d11355cd2491da3c"
+            }
+          ],
+          "startTime": 1797344190998179,
+          "duration": 1579,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "19518ac6e43f1bcf",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "e97424fc2cb494e7"
+            }
+          ],
+          "startTime": 1797344191040437,
+          "duration": 2924,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "5a246e44c0146048",
+          "operationName": "transporte",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "fd1451d8adbb880e"
+            }
+          ],
+          "startTime": 1797344191597985,
+          "duration": 29665,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p4",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "8b13d7371f33eb23",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "85ff5c369fceea5a"
+            }
+          ],
+          "startTime": 1797344190828712,
+          "duration": 2025,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "be7cd4b1fc49e850",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "45080314f5166803"
+            }
+          ],
+          "startTime": 1797344190901274,
+          "duration": 1963,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "9bf439b53b5992a8",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191009434,
+          "duration": 6398,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "7d1d9edef79e880a",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "58805a5e313000e8"
+            }
+          ],
+          "startTime": 1797344190966689,
+          "duration": 1514,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "af891bc3089519ea",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190841371,
+          "duration": 6025,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "b9cd50fa2040fdbf",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "7ccfeed583b4f06b"
+            }
+          ],
+          "startTime": 1797344190813291,
+          "duration": 3604,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "456b98920fa6594a",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "a37b8eebc21cbcce"
+            }
+          ],
+          "startTime": 1797344191150104,
+          "duration": 1455,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "0c9ee72de6c7e04e",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190797107,
+          "duration": 6099,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "4df03cb06a912784",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "c6dc2996efd39e97"
+            }
+          ],
+          "startTime": 1797344191074912,
+          "duration": 1627,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "3b89037ed491725d",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "fd8ae66642f137ac"
+            }
+          ],
+          "startTime": 1797344191162038,
+          "duration": 2572,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "a37b8eebc21cbcce",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191145546,
+          "duration": 6784,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "fd8ae66642f137ac",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191160604,
+          "duration": 8467,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "f492121b2d1e96b5",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "b3ab1684ff3a6ded"
+            }
+          ],
+          "startTime": 1797344190885476,
+          "duration": 2069,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "96ddee818de9313c",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190753495,
+          "duration": 7564,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "45080314f5166803",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190899968,
+          "duration": 6224,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "1ccf68e77d4d504a",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "5c5f2dfa61bcb7cf"
+            }
+          ],
+          "startTime": 1797344190950119,
+          "duration": 1984,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "d225a25e55823aae",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191130528,
+          "duration": 6881,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "6c52d8499b7c4ab1",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "58805a5e313000e8"
+            }
+          ],
+          "startTime": 1797344190962925,
+          "duration": 2752,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "86690f4ebe6a9c34",
+          "operationName": "POST /v1/inferencias/lote",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "5a246e44c0146048"
+            }
+          ],
+          "startTime": 1797344191614861,
+          "duration": 5082,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias/lote"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "fd1451d8adbb880e",
+          "operationName": "transporte",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "e62be28f7758703c"
+            }
+          ],
+          "startTime": 1797344191596715,
+          "duration": 1119,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -400.82069ms"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "7da7e5bd873aaa9f",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "0794d7d25a2c338b"
+            }
+          ],
+          "startTime": 1797344190566845,
+          "duration": 158549,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "72feb231e368ad40",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "489c40dd93ce0517"
+            }
+          ],
+          "startTime": 1797344190770849,
+          "duration": 2060,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "ee1ade7f8a6613f9",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191056030,
+          "duration": 6418,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "e1e4f14772d32c79",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "b3ab1684ff3a6ded"
+            }
+          ],
+          "startTime": 1797344190888653,
+          "duration": 1723,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "4c871b471b403ea5",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "0c9ee72de6c7e04e"
+            }
+          ],
+          "startTime": 1797344190801184,
+          "duration": 1386,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "3fee4440c48919c3",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "f1659c6b87dd4fdc"
+            }
+          ],
+          "startTime": 1797344190982451,
+          "duration": 1743,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "58805a5e313000e8",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344190961310,
+          "duration": 7636,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "46e333cf08360a54",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "96ddee818de9313c"
+            }
+          ],
+          "startTime": 1797344190754956,
+          "duration": 2664,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "33a436b8222f6d4c",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "5c5f2dfa61bcb7cf"
+            }
+          ],
+          "startTime": 1797344190946853,
+          "duration": 2265,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "f0e6ddcd7fd3732d",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "0794d7d25a2c338b"
+            }
+          ],
+          "startTime": 1797344190726645,
+          "duration": 2736,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "d0ba17f9b53aaa44",
+          "operationName": "POST /interno/historico",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "45080314f5166803"
+            }
+          ],
+          "startTime": 1797344190904119,
+          "duration": 1452,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/interno/historico"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "d9d1906bec54d427",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "f1659c6b87dd4fdc"
+            }
+          ],
+          "startTime": 1797344190978820,
+          "duration": 2479,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "246589f201bad9ef",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "8c882193e0655775"
+            }
+          ],
+          "startTime": 1797344190856656,
+          "duration": 1992,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "e97424fc2cb494e7",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191038985,
+          "duration": 7679,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "17641f12cacbcf95",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "010a8aafbba7ed44"
+            }
+          ],
+          "startTime": 1797344191087116,
+          "duration": 2223,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+          "spanID": "2956c914f3b57e16",
+          "operationName": "POST /v1/inferencias",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+              "spanID": "417aab2e38bd469f"
+            }
+          ],
+          "startTime": 1797344191115279,
+          "duration": 6384,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/inferencias"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "acmetech.sd"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "1.2.0"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=417aab2e38bd469f; skipping clock skew adjustment"
+          ]
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "gateway",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.30.0"
+            }
+          ]
+        },
+        "p2": {
+          "serviceName": "pedidos",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.30.0"
+            }
+          ]
+        },
+        "p3": {
+          "serviceName": "inferencia",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.30.0"
+            }
+          ]
+        },
+        "p4": {
+          "serviceName": "consumidor",
+          "tags": [
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.30.0"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

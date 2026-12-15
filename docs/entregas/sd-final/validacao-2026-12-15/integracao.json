@@ -1,0 +1,28 @@
+{
+  "executado_em": "2026-12-15T14:16:34.425940+00:00",
+  "autenticacao": {
+    "ausente": 401,
+    "invalido": 401,
+    "expirado": 401,
+    "valido": 200
+  },
+  "latencia_sincrona_ms": {
+    "p50": 10.531525000260444,
+    "p95": 12.055930999849807
+  },
+  "lote_id": "aeef5c73-5104-4d7e-a3f7-019bb6959d30",
+  "cotacoes": 100,
+  "tempo_lote_s": 0.5482210159998431,
+  "probabilidade": 0.6209765855148246,
+  "modelo_sha256": "3e833113215405c50cdf7aa19e8b3f3e4115f0b9ca80d953253d7d47cb0240ec",
+  "historico_sincrono": "52c786c6-89b4-439d-868e-ed99031877ca",
+  "historico_assincrono": "aeef5c73-5104-4d7e-a3f7-019bb6959d30",
+  "reentrega": {
+    "offset": 8,
+    "offset_confirmado": 9,
+    "quarentena": "acmetech.comercial.inferencia.lotes.v1:0:11",
+    "processamentos": 1
+  },
+  "trace_id": "0cda7a8d65f94a70a5eaac4c3c3a7454",
+  "concluido": true
+}

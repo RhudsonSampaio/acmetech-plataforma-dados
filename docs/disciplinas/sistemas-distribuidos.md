@@ -10,7 +10,7 @@ Disponibilizar uma regressão logística para estimar a probabilidade de aceite 
 | --- | --- | --- |
 | 21/11/2026 — Checkpoint 1 | Marco acadêmico inicial | Entregue conforme cronograma informado; artefatos não identificados no repositório |
 | 04/12/2026 — Checkpoint 2 | Compose, gateway, inferência síncrona e lote assíncrono via Kafka | [Validado localmente](../entregas/checkpoint-2.md) |
-| 14/12/2026 — Entrega final | Kubernetes, HPA, resiliência, segurança e observabilidade | Pendente |
+| 14/12/2026 — Entrega final | Kubernetes, HPA, resiliência, segurança e observabilidade | Validação tecnológica em 13/12, complementada em 15/12; relatório autoral pendente |
 
 Definir contratos de inferência, identificar requisições e lotes, versionar o modelo e permitir consulta ou recuperação dos resultados assíncronos. O desfecho será o aceite binário da cotação; preço relativo, quantidade, SKU, segmento e histórico anterior são atributos candidatos. A configuração v1 e o pipeline offline estão implementados; contratos de rede e lotes comerciais estão validados no Checkpoint 2; parâmetros industriais definitivos e integração com OS permanecem pendentes.
 
@@ -98,3 +98,10 @@ A segurança inclui entrada HTTPS local, token obrigatório no gateway e na infe
 Prometheus coleta métricas HTTP, duração, processo e eventos de lotes; o Grafana recebe dashboard provisionado. Logs JSON e cabeçalhos de correlação acompanham HTTP, outbox, Kafka e consumidor. Foram verificadas rejeições de segurança, bloqueio de tráfego indevido, retentativas, confirmação após persistência e reentrega sem duplicação lógica. As limitações de um host, broker/MongoDB únicos e TLS local constam no relatório.
 
 Operação: `make subir-k8s`, `make status-k8s`, `make interfaces-k8s`, `make logs-k8s`, `make validar-sd-final`, `make carga-sd-final`, `make falhas-sd-final` e `make parar-k8s`. `make testar-sd-final` executa as regressões e `make regredir-compose-sd-final` preserva as evidências antigas. Decisões no [ADR-006](../adr/006-kubernetes-local-seguranca-e-observabilidade.md). As etapas antigas e suas tags permanecem preservadas; futuras extensões devem partir desses contratos e evidências.
+
+
+### Auditoria e complementação U01–U07 — 15/12
+
+A auditoria posterior ao prazo identificou e completou requisitos obrigatórios: serviço de pedidos como proprietário exclusivo do banco comercial, histórico síncrono, Redis com TTL e degradação, JWT RS256, controlador Ingress e OpenTelemetry/Jaeger. O protocolo comercial e o pipeline validado permanecem preservados. A posse distribuída foi verificada entre duas réplicas; persistência antecede confirmação e reentregas não duplicam resultados.
+
+[ADR-007](../adr/007-fronteiras-cache-jwt-e-traces.md) registra alternativas e consequências. [Material para o relatório](../entregas/sd-final/material-relatorio.md) reúne a matriz U01–U07, medições, capturas, análise hipotética AWS e roteiro preenchido. O relatório autoral e a tag final aguardam o responsável; nenhuma submissão acadêmica é declarada concluída.

@@ -211,8 +211,14 @@ def observabilidade():
             if registro.get('trace_id')==rastro:logs.append(registro)
     assert {'gateway','inferencia','pedidos','consumidor'}<={l['servico'] for l in logs}
     (SAIDA/'logs-correlacionados.jsonl').write_text(''.join(json.dumps(l,ensure_ascii=False)+'\n' for l in logs))
-    alvos=admin('/prometheus/api/v1/targets')['data']['activeTargets']
-    assert len(alvos)>=8 and all(a['health']=='up' for a in alvos),alvos
+    limite = time.monotonic() + 60
+    while True:
+        alvos = admin('/prometheus/api/v1/targets')['data']['activeTargets']
+        if len(alvos) >= 8 and all(a['health'] == 'up' for a in alvos):
+            break
+        if time.monotonic() > limite:
+            raise AssertionError([(a['labels'].get('pod'), a['health']) for a in alvos])
+        time.sleep(2)
     salvar('observabilidade',{'servicos_trace':sorted(servicos),'spans':len(spans),'trace_id':rastro,
         'logs_correlacionados':len(logs),'alvos':[{'servico':a['labels']['servico'],'pod':a['labels']['pod'],'saude':a['health']} for a in alvos],'concluido':True})
     print('Spans reais gateway → inferência no Jaeger, logs correlacionados e métricas dos quatro serviços validados.')
