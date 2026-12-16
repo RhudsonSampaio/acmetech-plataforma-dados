@@ -1,0 +1,87 @@
+{
+  "marca_antes_do_atraso": "2026-12-16T02:38:43.170Z",
+  "janela_preservada": [],
+  "descarte_nativo": {
+    "consulta": "janelas_industriais",
+    "progresso": {
+      "id": "987603ca-f193-4c5e-850f-0311c7acf8fa",
+      "runId": "b1aba6c3-c1b5-4d73-b097-3ab220a37b80",
+      "name": "janelas_industriais",
+      "timestamp": "2026-12-16T02:41:10.000Z",
+      "batchId": 20,
+      "numInputRows": 32,
+      "inputRowsPerSecond": 6.4,
+      "processedRowsPerSecond": 47.5482912332838,
+      "durationMs": {
+        "addBatch": 586,
+        "commitOffsets": 12,
+        "getBatch": 6,
+        "latestOffset": 26,
+        "queryPlanning": 17,
+        "triggerExecution": 673,
+        "walCommit": 22
+      },
+      "eventTime": {
+        "avg": "2026-12-16T02:40:25.484Z",
+        "max": "2026-12-16T02:41:03.205Z",
+        "min": "2026-12-16T02:36:01.452Z",
+        "watermark": "2026-12-16T02:38:58.197Z"
+      },
+      "stateOperators": [
+        {
+          "operatorName": "stateStoreSave",
+          "numRowsTotal": 84,
+          "numRowsUpdated": 28,
+          "allUpdatesTimeMs": 16,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 4,
+          "commitTimeMs": 23,
+          "memoryUsedBytes": 28272,
+          "numRowsDroppedByWatermark": 4,
+          "numShufflePartitions": 2,
+          "numStateStoreInstances": 2,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 80,
+            "loadedMapCacheMissCount": 0,
+            "stateOnCurrentVersionSizeBytes": 24816
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "FileStreamSource[file:/estado/silver]",
+          "startOffset": {
+            "logOffset": 19
+          },
+          "endOffset": {
+            "logOffset": 20
+          },
+          "latestOffset": null,
+          "numInputRows": 32,
+          "inputRowsPerSecond": 6.4,
+          "processedRowsPerSecond": 47.5482912332838
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1
+      }
+    }
+  },
+  "evento_atrasado": {
+    "maquina_id": "M-01",
+    "unidade_fabril_id": "MATRIZ",
+    "sku": "SKU-100",
+    "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "evento_id": "dbd2ce4570515a60751b2694b40681f518fecf276d60e3ea6418b8c4d012a603",
+    "execucao_id": "controle-edb330b6dfc9",
+    "origem": "simulador-streaming:MATRIZ",
+    "versao_esquema": "industrial-1.0.0",
+    "timestamp_evento": "2026-12-16T02:36:01.452976+00:00",
+    "temp_c": 79.2118,
+    "vibracao_mms": 6.8758,
+    "pressao_bar": 9.6737,
+    "consumo_kw": 56.9328
+  },
+  "unidade_descarte": "leituras por sensor, não eventos Kafka"
+}

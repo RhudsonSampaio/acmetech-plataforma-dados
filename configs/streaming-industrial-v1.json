@@ -1,0 +1,19 @@
+{
+  "versao": "streaming-industrial-1.0.0",
+  "consulta_id": "monitoramento-v1",
+  "topico_telemetria": "acmetech.industrial.telemetria.v1",
+  "topico_alertas": "acmetech.industrial.alertas.v1",
+  "particoes": 3,
+  "intervalo_leituras_segundos": 5,
+  "intervalo_microlote_segundos": 5,
+  "janela_segundos": 60,
+  "watermark_segundos": 120,
+  "maximo_eventos_microlote": 1000,
+  "semente": 20261217,
+  "taxa_anomalias": 0.05,
+  "timeout_api_segundos": 5,
+  "tentativas_api": 3,
+  "intervalo_api_segundos": 1,
+  "busca_cambio_dias": 30,
+  "tipo_timestamp_kafka": "LogAppendTime"
+}

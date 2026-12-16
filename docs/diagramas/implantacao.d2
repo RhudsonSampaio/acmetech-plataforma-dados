@@ -71,7 +71,7 @@ classes: {
   }
 }
 
-origens: Produtores IoT independentes · propostos {
+origens: Simulação IoT · identificação por fábrica {
   class: bloco
   top: 0
   left: 0
@@ -83,19 +83,19 @@ origens: Produtores IoT independentes · propostos {
     font-color: "#845F21"
   }
   matriz: "Matriz\nTelemetria identificada" {
-    class: pendente
+    class: implementado
     width: 260
     top: 0
     left: 0
   }
   filial01: "Filial 01\nTelemetria identificada" {
-    class: pendente
+    class: implementado
     width: 260
     top: 0
     left: 314
   }
   filial02: "Filial 02\nTelemetria identificada" {
-    class: pendente
+    class: implementado
     width: 260
     top: 0
     left: 628
@@ -122,7 +122,7 @@ local: Local · dados e serviços {
     top: 0
     left: 0
   }
-  pipelines: "Spark · Airflow · portal\nSilver/Gold e indicadores" {
+  pipelines: "Spark · Airflow · streaming\nGold · alertas · PTAX · portal" {
     class: implementado
     top: 110
     left: 0
@@ -182,9 +182,9 @@ operacao: "Makefile · GitHub\nOperação e versionamento" {
   left: 336
 }
 
-origens.matriz -> kafka: {class: previsto}
-origens.filial01 -> kafka: {class: previsto}
-origens.filial02 -> kafka: {class: previsto}
+origens.matriz -> kafka: {class: fluxo}
+origens.filial01 -> kafka: {class: fluxo}
+origens.filial02 -> kafka: {class: fluxo}
 kafka -> local: {class: fluxo}
 local -> distribuicao: "Serviços SD" {class: fluxo}
 

@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[brazil]{babel}
+\usepackage{fontspec,microtype}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmonofont{lmmono10-regular.otf}
+\usepackage[left=2.5cm,right=2.2cm,top=2.55cm,bottom=2.3cm,headheight=23pt,headsep=16pt]{geometry}
+\usepackage{fancyhdr,titlesec,booktabs,tabularx,array}
+\usepackage{xcolor,graphicx,caption,amsmath,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{xurl,hyperref}
+\definecolor{navy}{HTML}{203E59}
+\definecolor{muted}{HTML}{526775}
+\definecolor{rulegray}{HTML}{C1CCD4}
+\definecolor{amber}{HTML}{945D0D}
+\definecolor{linkgreen}{HTML}{17665F}
+\definecolor{idblue}{HTML}{EEF5FC}
+\definecolor{sdpurple}{HTML}{F4F0FA}
+\definecolor{osamber}{HTML}{FFF6E8}
+\definecolor{softgreen}{HTML}{E7F1E9}
+\hypersetup{colorlinks=true,linkcolor=linkgreen,urlcolor=linkgreen,
+ pdftitle={AcmeTech | Relatório técnico de Integração de Dados II | Entrega 3},
+ pdfauthor={Rhudson Douglas Mota Sampaio},pdfsubject={Streaming industrial, alertas, qualidade e integração PTAX}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}AcmeTech\quad /\quad Integração de Dados II}
+\fancyhead[R]{\small\sffamily\color{amber}Entrega 3}
+\fancyfoot[L]{\small\sffamily\color{muted}PUC Minas\;·\; Projeto Integrador}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{3pt}
+\linespread{1.025}\emergencystretch=1.3em
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false,skip=6pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\fonte}[1]{\par\noindent{\footnotesize\color{muted}#1}\par}
+\newcommand{\rotulo}[1]{\noindent\textbf{#1}\ }
+\tikzset{box/.style={draw=rulegray,rounded corners=3pt,fill=softgreen,align=center,
+ font=\sffamily\small,minimum height=12mm,inner sep=5pt},
+ seta/.style={-{Stealth[length=2mm]},draw=muted,line width=.55pt}}
+\begin{document}
+
+\begin{center}
+{\LARGE\color{navy}AcmeTech}\par\vspace{3pt}
+{\Large\color{navy}Dos sensores industriais aos indicadores de custo e capacidade}\par\vspace{9pt}
+{\large\bfseries Rhudson Douglas Mota Sampaio}\par
+PUC Minas -- Ciência de Dados e Inteligência Artificial\par
+Integração de Dados II\;·\; Prof. Ricardo Carlini Sperandio\par
+Grupo AcmeTech\quad |\quad Matrícula 860221\par
+\href{https://github.com/RhudsonSampaio/acmetech-plataforma-dados}{RhudsonSampaio/acmetech-plataforma-dados}
+\end{center}
+\vspace{1pt}{\color{rulegray}\hrule}\vspace{1pt}
+
+\section{Resumo}
+A AcmeTech combina leituras de sensores, registros de produção e demanda regular para estimar quanto custa produzir uma unidade e quantas horas restam em cada máquina. O simulador representa sete máquinas em três fábricas. O Airflow coordena os lotes em Spark, com catálogo no MongoDB e arquivos no SeaweedFS. Na Entrega 3, Kafka e Spark Structured Streaming acrescentam monitoramento, janelas e alertas. O ensaio principal identificou 23 desvios em 336 medições, sem falsos positivos ou negativos, com latência mediana de 3,79 segundos. A PTAX oficial atualizou custos complementares. Os 44 testes e a reprodução em ambiente isolado foram aprovados.
+
+\section{Arquitetura}
+O projeto integra três disciplinas. Integração de Dados II fornece os custos e a capacidade produtiva. Sistemas Distribuídos estima a probabilidade de aceite de uma cotação. Otimização de Sistemas usa essas informações para recomendar preços. Este relatório detalha o fluxo industrial à esquerda da Figura~\ref{fig:integrada}.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\node[box,fill=idblue,text width=6.1cm,minimum height=36mm] (id) at (0,0)
+ {\textbf{Integração de Dados II}\\[4pt]Catálogo · Bronze · Silver · Gold\\Spark · Airflow · Kafka industrial\\Custos, capacidade e monitoramento};
+\node[box,fill=sdpurple,text width=6.1cm,minimum height=36mm] (sd) at (7.2,0)
+ {\textbf{Sistemas Distribuídos}\\[4pt]Histórico comercial · regressão logística\\Gateway · inferência · lotes Kafka\\kind · HPA · observabilidade};
+\node[box,fill=osamber,text width=8.5cm,minimum height=23mm] (os) at (3.6,-4)
+ {\textbf{Otimização de Sistemas}\\[4pt]Custo, capacidade e probabilidade de aceite\\Gradiente · recozimento simulado · portal e auditoria};
+\draw[seta] (id.south) -- ++(0,-.45) -| ([xshift=-2cm]os.north);
+\draw[seta] (sd.south) -- ++(0,-.45) -| ([xshift=2cm]os.north);
+\end{tikzpicture}
+\caption{Integração das disciplinas no projeto AcmeTech. O Kafka comercial e os tópicos industriais possuem contratos separados. O diagrama resume componentes existentes; a avaliação deste relatório se concentra em ID II.}
+\label{fig:integrada}
+\end{figure}
+\fonte{Base documental: README, documentos das disciplinas e \code{docs/diagramas/arquitetura.d2}.}
+
+\clearpage
+\noindent\textbf{Fluxo industrial e componentes}
+
+O simulador gera a telemetria de cada turno e registra a produção separadamente. O Spark associa as leituras ao cadastro de cada máquina. O portal consulta a última versão validada da Gold e apresenta o monitoramento contínuo em uma aba própria.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,font=\small\sffamily\bfseries,text=navy] at (-1.6,.9) {Lote · Airflow coordena a execução};
+\node[box,text width=2.4cm] (b1) at (0,0) {Simulador\\Indústria};
+\node[box,text width=2.4cm] (b2) at (3.6,0) {Bronze\\SeaweedFS (S3)};
+\node[box,text width=2.4cm] (b3) at (7.2,0) {Silver\\Qualidade};
+\node[box,text width=2.4cm] (b4) at (10.8,0) {Gold e portal\\Indicadores};
+\draw[seta] (b1)--(b2);\draw[seta] (b2)--(b3);\draw[seta] (b3)--(b4);
+\node[anchor=west,font=\small\sffamily\bfseries,text=navy] at (-1.6,-1.3) {Fluxo contínuo · duas consultas Spark Structured Streaming};
+\node[box,text width=2.4cm] (s1) at (0,-2.2) {Produtor IoT\\Três fábricas};
+\node[box,text width=2.4cm] (s2) at (3.6,-2.2) {Kafka\\Telemetria};
+\node[box,text width=2.4cm] (s3) at (7.2,-2.2) {Spark 1\\Dados e alertas};
+\node[box,text width=2.4cm] (s4) at (10.8,-2.2) {Spark 2\\Janelas e portal};
+\draw[seta] (s1)--(s2);\draw[seta] (s2)--(s3);\draw[seta] (s3)--(s4);
+\end{tikzpicture}
+\caption{Fluxos industriais implementados. Os desvios geram alertas antes do filtro usado nas agregações. A API PTAX publica custos complementares ao lote, sem substituir a Gold v1.}
+\end{figure}
+
+\begin{table}[h!]
+\caption{Componentes do ambiente local e funções no projeto.}
+\small\sffamily
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}p{4.1cm}Y@{}}
+\toprule Componente & Tecnologia e versão & Função\\\midrule
+Simulador & Python 3.11.11 & Gera leituras, produção e demanda.\\
+Catálogo e estado & MongoDB 7.0 & Limites, eventos, alertas e janelas.\\
+Armazenamento & SeaweedFS 3.79 & Arquivos e manifestos pela API S3.\\
+Processamento & Spark 3.5.5, Java 17 & Lote e duas consultas contínuas.\\
+Orquestração & Airflow 2.10.5 & Coordena as cinco tarefas da DAG ID3.\\
+Metadados & PostgreSQL 16.8 & Mantém o estado do Airflow.\\
+Portal & FastAPI 0.115.8 & Serve indicadores e monitoramento.\\
+Eventos & Kafka 3.9.0 & Tópicos de telemetria e alertas.\\
+Cliente externo & HTTPX 0.28.1 & Consulta e valida a PTAX oficial.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+O Spark executa até duas tarefas em paralelo (\code{local[2]}). O serviço contínuo tem limite de duas CPUs e 2.304 MiB de memória. O conector Kafka usa a versão 3.5.5 para Scala 2.12; seus JARs são preparados no build e conferidos por SHA-256. Não há download de dependências durante o consumo.
+
+O Compose adicional reutiliza a Fundação e mantém o ambiente local. Um produtor representa as três fábricas por identificadores; não se exige infraestrutura física independente por unidade. O processamento contínuo complementa o lote, sem recalcular seus indicadores históricos a cada leitura.
+\fonte{Configuração e versões: \code{infra/compose.id3.yaml}, \code{industrial/id3/Dockerfile} e \code{industrial/id3/jars.json}.}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth,trim=700 420 130 710,clip]{imagens/alerta-ao-vivo.png}
+\caption{Recorte do alerta no portal: M-01, sensor S-01-TEMP, 211 °C e limite de 140 °C. A correlação com o evento foi registrada em \code{capturas.json}.}
+\label{fig:monitor}
+\end{figure}
+
+\clearpage
+\section{Decisões de arquitetura e trade-offs}
+\subsection{Catálogo orientado a documentos}
+A validação exige os limites dos quatro sensores de cada máquina. Um arquivo JSON estático simplificaria a carga inicial, mas dificultaria a consulta por equipamento e versão. No MongoDB, o documento da máquina reúne os sensores e seus limites. A leitura conjunta é simples, ao custo de manter cópias do cadastro em versões distintas.
+
+\subsection{Formato dos arquivos}
+O projeto usa Parquet no lugar de CSV para preservar tipos numéricos e permitir que o Spark leia só as colunas necessárias. A inspeção direta exige uma ferramenta de leitura. O portal e os manifestos facilitam a conferência dos resultados. A Bronze contínua conserva também o conteúdo bruto e os metadados do Kafka, permitindo investigar uma rejeição sem reconstruir a mensagem.
+
+\subsection{Idempotência e publicação}
+Acrescentar linhas a cada execução duplicaria leituras. Sobrescrever os dados do dia dificultaria comparar cenários. A configuração e a semente identificam o conjunto de dados. Na Bronze em lote, o serviço compara os bytes antes de reutilizar um objeto e recusa conteúdo divergente. Na Silver e na Gold, um manifesto identifica os arquivos publicados. Essa escolha preserva o histórico e exige espaço para novas versões.
+
+No streaming, tópico, partição e offset identificam a entrega. O \code{evento_id} identifica a leitura lógica; evento e sensor identificam cada medida e alerta. Índices únicos e gravações por chave evitam duplicação lógica na retomada. O mesmo identificador com conteúdo divergente é rejeitado. Os pontos de recuperação ficam em disco persistente, fora do ciclo de vida do container.
+
+\subsection{Janelas por tempo do evento}
+Janelas deslizantes incluiriam a mesma amostra em vários intervalos. A implementação usa janelas fixas de um minuto, por fábrica, máquina e sensor, com tolerância de dois minutos de atraso (\textit{watermark}). A cadência nominal de cinco segundos corresponde a doze eventos por máquina em um minuto; falhas, desvios e execuções de teste alteram a contagem efetiva.
+
+A saída \code{update} permite consultar uma janela provisória antes do fechamento. A detecção por leitura emite o alerta antes da agregação. Duas consultas Spark separam a persistência dos eventos do cálculo das janelas, evitando encadear operadores de estado incompatíveis nesse modo. A separação exige armazenamento intermediário e dois checkpoints.
+
+\subsection{Entrega de eventos pelo Kafka}
+Confirmar o consumo antes de gravar o resultado pode perder alertas durante uma falha. A solução usa entrega ao menos uma vez, checkpoints e deduplicação no destino. Kafka, MongoDB e S3 não compartilham uma transação. Uma interrupção entre a publicação do alerta e sua confirmação no MongoDB pode repetir a mensagem no tópico; a identidade lógica permanece a mesma.
+
+A chave por máquina mantém a ordem de gravação de seus eventos na partição, mas não garante a ordem cronológica das medições. O tópico usa \code{LogAppendTime}: a latência parte do ingresso no broker, e não do horário simulado do sensor. A garantia não é de processamento exatamente uma vez entre todos os destinos.
+\fonte{Semântica implementada em \code{industrial/id3/processamento.py} e \code{streaming.py}; configuração verificada em \code{topico-telemetria.txt}. Referências oficiais ao final do relatório.}
+
+\clearpage
+\section{Modelagem de dados}
+\rotulo{Catálogo.} As coleções industriais separam fábricas, máquinas, produtos, roteiros, custos e clientes. Um índice único combina \code{dataset_id} e a chave de cada entidade. Na consulta por máquina, isso permite localizar os limites válidos no cenário usado para gerar as leituras. A matriz possui três máquinas e cada filial possui duas.
+
+\begin{table}[h!]
+\caption{Contrato da telemetria contínua, versão \code{industrial-1.0.0}.}
+\small\sffamily
+\begin{tabularx}{\linewidth}{@{}p{2.5cm}Y@{}}
+\toprule Grupo & Campos e significado\\\midrule
+Identificação & \code{evento_id} identifica o evento; \code{execucao_id} separa os ensaios; \code{dataset_id} referencia o cenário.\\
+Origem e versão & \code{maquina_id}, \code{unidade_fabril_id}, \code{sku}, \code{origem} e \code{versao_esquema}.\\
+Tempo & \code{timestamp_evento} registra a medição em UTC. O ingresso, a partição e o offset vêm do Kafka.\\
+Medições & \code{temp_c} (°C), \code{vibracao_mms} (mm/s), \code{pressao_bar} (bar) e \code{consumo_kw} (potência em kW).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+O envelope contínuo acrescenta \code{execucao_id} ao cenário industrial existente. Os campos \code{registro_id} e \code{disponivel_em} pertencem aos arquivos em lote e não são exigidos na mensagem Kafka. O campo \code{injected_anomaly} fica no gabarito separado, sem acesso pelo detector.
+
+\rotulo{Organização física.} No lote, a Bronze separa conjunto e tabela; a Silver separa válidos e rejeitados por execução; a Gold publica custos e capacidade por recurso. No streaming, a Bronze usa \code{bronze/industrial/streaming/v1/ano=YYYY/mes=MM/dia=DD/}, pela data de ingresso UTC. A Silver usa \code{silver/industrial/streaming/v1/lote=.../}; os rejeitados seguem para \code{quarentena/industrial/streaming/v1/}.
+
+As medidas válidas conservam valor, faixa e indicação de desvio. O MongoDB guarda eventos, leituras, alertas, janelas e gabarito em coleções distintas. Os checkpoints e a Silver operacional ficam em \code{artefatos/id3/estado/}. A saída PTAX possui Parquet e manifesto em \code{gold/industrial/enriquecimento-ptax/v1/versao=.../}.
+
+\section{Pipelines}
+\subsection{Processamento em lote com Airflow}
+A DAG adicional \code{acmetech_industrial_id3} preserva as quatro etapas da Entrega 2 e acrescenta a PTAX após a validação. O disparo é manual, sem recuperação automática de datas passadas. Há uma execução ativa por vez, duas novas tentativas com intervalo de 15 segundos e limite de 12 minutos por tarefa.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\foreach \nome/\tempo/\x in {bronze/1{,}39/0,silver/21{,}90/2.9,gold/8{,}83/5.8,validar/0{,}77/8.7,ptax/0{,}93/11.6}
+ {\node[box,text width=1.8cm] (\nome) at (\x,0) {\texttt{\nome}\\\tempo\ s};}
+\draw[seta] (bronze)--(silver);\draw[seta] (silver)--(gold);
+\draw[seta] (gold)--(validar);\draw[seta] (validar)--(ptax);
+\end{tikzpicture}
+\caption{Dependências da DAG ID3. Tempos das tarefas da primeira execução no ambiente limpo, calculados pelos horários registrados. O tempo total inclui também as esperas do orquestrador.}
+\end{figure}
+\fonte{Contratos: \code{industrial/id3/qualidade.py}. DAG: \code{infra/airflow/dags/industrial_id3.py}. Medições: \code{reproducao-limpa/batch-idempotencia.json}.}
+
+\clearpage
+\rotulo{Reprocessamento.} Para rever um dia, a versão atual reexecuta o conjunto de três dias com a mesma configuração e reutiliza os objetos já publicados. O procedimento conserva as linhas dos demais dias. Uma correção nos parâmetros gera outra versão. A DAG ainda não aceita uma data isolada como argumento.
+
+\subsection{Streaming e alertas}
+\rotulo{Entrada e atrasos.} Os tópicos \code{acmetech.industrial.telemetria.v1} e \code{acmetech.industrial.alertas.v1} possuem três partições, retenção de sete dias e chave \code{maquina_id}. Sua criação é explícita e idempotente. Os tópicos comerciais permanecem separados. A primeira consulta Spark preserva o conteúdo bruto, valida referências e persiste as medidas. A segunda lê a Silver operacional e calcula quantidade, média e máximo dos valores saudáveis.
+
+Eventos excessivamente atrasados permanecem na Bronze e na Silver, mas o Spark os descarta da agregação conforme o watermark. O contador de descarte nativo mede linhas de sensor; o contador de eventos atrasados compara o instante do evento com o maior instante do microlote anterior. São unidades e critérios distintos.
+
+\rotulo{Detecção.} Para cada medida numérica válida, o consumidor consulta os limites do sensor no catálogo. Um valor abaixo do mínimo ou acima do máximo gera alerta antes do filtro das agregações. O registro identifica evento, máquina, sensor, valor, faixa, ingresso e emissão. Temperatura textual segue para quarentena; temperatura de 211 °C é estruturalmente válida e gera alerta por ultrapassar 140 °C.
+
+\rotulo{Avaliação.} O simulador grava o gabarito antes da publicação. Após deduplicar por evento e sensor, um alerta com desvio injetado conta como verdadeiro positivo (VP); sem injeção, como falso positivo (FP). Uma anomalia sem alerta conta como falso negativo (FN). A precisão é $VP/(VP+FP)$ e a sensibilidade é $VP/(VP+FN)$; denominador zero resulta em valor nulo. A latência é a diferença entre emissão e ingresso no broker, em milissegundos.
+
+\subsection{Integração com API externa}
+A API PTAX do Banco Central fornece o fechamento de venda do dólar. O cliente consulta \code{CotacaoDolarPeriodo} em uma faixa de trinta dias e seleciona a publicação mais recente até o corte do cenário. Isso cobre fins de semana e feriados sem inventar cotações. O horário original de São Paulo é convertido para UTC; referência, publicação e consulta são registradas separadamente.
+
+O cliente valida esquema, valores positivos e finitos e horário de publicação. O timeout é de cinco segundos. Falhas transitórias permitem até três tentativas, com esperas iniciais de um e dois segundos. Um bloqueio em arquivo limita as chamadas locais a uma por segundo; esse limite é uma escolha do projeto, não uma quota publicada pelo Banco Central. O cliente respeita \code{Retry-After}; esperas acima de trinta segundos interrompem novas tentativas. Erros permanentes ou de esquema não são repetidos.
+
+Na indisponibilidade, o cache persistente só é usado se a cotação for válida para o corte, com origem \code{cache_fallback}. Sem referência elegível, o enriquecimento fica \code{indisponivel}. O processamento industrial continua. O resultado complementar registra a origem da Gold e os hashes dos novos arquivos, sem alterar os snapshots de Otimização.
+\fonte{Implementação: \code{industrial/id3/streaming.py}, \code{validar.py} e \code{cambio.py}. Consulta real e falhas: \code{ptax-real.json}, \code{ptax-falha.json} e \code{ptax-sem-cache.json}.}
+
+\clearpage
+\section{Qualidade de dados e testes}
+\rotulo{Bronze.} A configuração fixa a semente e os parâmetros de geração do lote. O manifesto registra arquivos e resumos SHA-256. Uma divergência entre conteúdo armazenado e gerado interrompe a gravação. No streaming, a Bronze conserva também mensagens inválidas, duplicatas e desvios, junto aos metadados do Kafka.
+
+\rotulo{Silver.} O Spark verifica versão, identificadores, datas e correspondência entre máquina, fábrica e produto. Números não finitos, tipo inválido ou referência divergente levam à quarentena. A identidade lógica elimina duplicatas. No lote, medidas fora da faixa são rejeitadas; no streaming, são conservadas para a emissão do alerta e excluídas somente das agregações saudáveis.
+
+\rotulo{Gold.} A validação confere os contratos, a composição do custo e o saldo de horas. Dados futuros ou com cobertura insuficiente podem comprometer uma decisão de preço. Quando falta informação para calcular um indicador, o contrato registra o motivo e mantém o valor nulo. O enriquecimento só aceita cotação publicada até o corte.
+
+\begin{table}[h!]
+\caption{Conferência histórica da Silver em lote, preservada da Entrega 2.}
+\small\sffamily
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule Tabela & Recebidos & Aprovados & Rejeitados\\\midrule
+Telemetria & 690 & 649 & 41\\
+Produção & 21 & 21 & 0\\
+Demanda & 7 & 7 & 0\\\midrule
+Total & 718 & 677 & 41\\\bottomrule
+\end{tabularx}
+\fonte{Fonte: \code{docs/entregas/entrega-2/integracao-id.json}.}
+\end{table}
+
+A Silver histórica rejeitou 5,94\% da telemetria: cinco duplicatas e 36 registros fora da faixa. A vibração respondeu por onze casos; temperatura e pressão, nove cada; potência, sete. Essas rejeições não são os alertas avaliados na Entrega 3.
+
+\begin{table}[h!]
+\caption{Reconciliação dos eventos contínuos nos snapshots da Entrega 3.}
+\small\sffamily
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule Medida & Principal & Ambiente limpo\\\midrule
+Recebidos & 1.525 & 260\\
+Aceitos & 1.512 & 257\\
+Rejeitados & 8 & 2\\
+Duplicados & 5 & 1\\
+Atrasados, já incluídos nos aceitos & 4 & 1\\\bottomrule
+\end{tabularx}
+\end{table}
+
+As duas colunas satisfazem recebidos = aceitos + rejeitados + duplicados. No ambiente principal, quatro rejeições tiveram temperatura textual e quatro tiveram referência cadastral divergente. As 130 medidas anômalas do snapshot abrangem vários ensaios e não representam o denominador do ensaio finito de alertas. Os números do portal podem crescer após a captura.
+
+\rotulo{Testes automatizados.} A suíte atual aprovou 44 testes, sem falhas ou erros, em 25,07 segundos; a reprodução isolada aprovou os mesmos 44 em 19,41 segundos. Os casos incluem geração, limites, duplicatas, contratos, lacunas de energia, esquema PTAX, cache e falhas transitórias. A integração real acrescentou atraso excessivo, reentrega, reinício e consulta externa. Os 23 testes da Entrega 2 permanecem como evidência histórica.
+\fonte{Fontes: \code{qualidade.json}, \code{quarentena.json}, \code{junit-id3.xml} e arquivos equivalentes em \code{reproducao-limpa/}. Evidências atuais em \code{docs/entregas/entrega-3/}.}
+
+\clearpage
+\section{Resultados}
+\subsection{Execução, repetição e recuperação}
+Os ensaios ocorreram em 15/12/2026, no horário de São Paulo; os registros em UTC já indicam 16/12. O prazo oficial da Entrega 3 é 17/12/2026. No ambiente isolado, a primeira execução da DAG ID3 levou 40,76 segundos e a segunda, 8,67 segundos. As cinco tarefas terminaram na primeira tentativa. O inventário manteve os mesmos 22 objetos do conjunto. A segunda execução reaproveita dados publicados; duas medições não permitem estimar o tempo típico de uma carga nova.
+
+A reprodução completa levou 178,68 segundos, com testes, lote, streaming, alertas, PTAX e consulta ao portal. Foram usados diretórios, portas e persistência independentes, a árvore de fontes modificada e o \code{.env.example}. As imagens base já existiam no daemon Docker. O ensaio não representa uma instalação sem cache de imagens nem um clone do HEAD anterior contendo as alterações novas.
+
+O reinício do serviço ID3 levou 15,71 segundos no ensaio principal. Os identificadores persistentes das consultas permaneceram iguais; a reentrega não aumentou as contagens lógicas de leituras e alertas. A conferência de 28 grupos de janela reproduziu quantidade, média e máximo. Um evento excessivamente atrasado permaneceu no histórico e foi descartado da agregação pelo Spark.
+
+\subsection{Alertas e latência}
+Cada ensaio finito publicou 84 eventos, correspondentes a 336 medidas. A configuração usou semente 20261217 e probabilidade de 25\% de desvio em um dos quatro sensores do evento. O gabarito ficou fora do contrato consumido pelo detector. Os identificadores de execução diferentes produziram conjuntos distintos de desvios.
+
+\begin{table}[h!]
+\caption{Confronto dos alertas com o gabarito e latência desde o broker.}
+\small\sffamily
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule Medida & Principal & Ambiente limpo\\\midrule
+Eventos / medidas & 84 / 336 & 84 / 336\\
+Verdadeiros positivos (VP) & 23 & 26\\
+Falsos positivos / falsos negativos & 0 / 0 & 0 / 0\\
+Verdadeiros negativos (VN) & 313 & 310\\
+Precisão / sensibilidade & 100\% / 100\% & 100\% / 100\%\\
+Latência mediana (ms) & 3.786,818 & 3.986,401\\
+Latência p95 (ms) & 3.818,660 & 4.043,242\\
+Alertas usados na latência & 23 & 26\\\bottomrule
+\end{tabularx}
+\end{table}
+
+O p95 usa o posto mais próximo superior. Os resultados medem desvios sintéticos dos limites cadastrados; não demonstram capacidade de reconhecer falhas industriais reais. A carga em rajada difere do envio contínuo a cada cinco segundos, e não foi definido um SLA.
+
+Uma injeção separada na M-01 produziu temperatura de 211 °C para limite de 140 °C. O arquivo \code{evento-alerta.json} relaciona o mesmo evento ao alerta emitido 2.620,628 ms após o ingresso. Outra injeção foi conferida visualmente no portal, conforme \code{capturas.json} e a Figura~\ref{fig:monitor}.
+\fonte{Fontes: \code{reproducao-limpa/batch-idempotencia.json}, \code{reproducao-limpa/reproducao.json}, \code{retomada.json}, \code{janelas-conferidas.json}, \code{watermark.json} e as duas avaliações \code{avaliacao-alertas.json}.}
+
+\clearpage
+\subsection{Indicadores industriais e efeito da PTAX}
+O portal mantém sete registros de custo e sete de capacidade para o horizonte de 7 a 8 de dezembro de 2026. O cenário usa três dias de observação, de 30 de novembro a 2 de dezembro, e considera as informações disponíveis até 05/12/2026 às 00h UTC. A Figura~\ref{fig:gold} preserva a captura histórica da Entrega 2.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\linewidth,trim=35 90 35 385,clip]{imagens/portal-gold.png}
+\caption{Recorte da captura histórica do portal: sete recursos, menor cobertura de 82,3\% e indicadores por máquina. Custos em reais por unidade; capacidades em horas.}
+\label{fig:gold}
+\end{figure}
+
+Na matriz, a M-01 produz o SKU-100. O CPV por unidade soma material de R\$ 12,5488, mão de obra direta de R\$ 2,10, energia de R\$ 0,4433 e custos indiretos de R\$ 0,1389. O total arredondado é R\$ 15,23. Nesse cenário, o custo incremental inclui material e energia e chega a R\$ 12,99.
+
+O turno de oito horas com eficiência de 80\% oferece 6,40 horas produtivas equivalentes. A demanda regular consome 3,63 horas. Restam 2,77 horas, equivalentes a 332 unidades inteiras, para novas cotações. Na M-01, os intervalos válidos cobriram 90,625\% do tempo de operação: 1.075,35 kWh integrados divididos por 0,90625 resultaram em 1.186,59 kWh estimados.
+
+A consulta oficial retornou PTAX de venda de R\$ 5,6934/US\$, referência de 04/12/2026, publicada às 16:09:23,814060 UTC. A consulta ocorreu em 16/12 às 02:30:41 UTC. A publicação precede o corte de 05/12 às 00h UTC, equivalente a 04/12 às 21h em São Paulo.
+
+Para a M-01, o material base de R\$ 12,40, fração importada de 30\% e câmbio base de R\$ 5,00 entram na expressão $12{,}40\,[(1-0{,}30)+0{,}30\times5{,}6934/5{,}00]$. O resultado é R\$ 12,9158896 por unidade, acréscimo de R\$ 0,3670896 sobre o material do cenário de câmbio 5,20. O CPV complementar chega a R\$ 15,5981 e o incremental a R\$ 13,3592; a capacidade permanece igual.
+
+Trata-se de recálculo retrospectivo publicado agora. A cotação estava disponível no corte, mas o novo conjunto enriquecido não foi disponibilizado historicamente nem usado nos experimentos de Otimização. O manifesto registra a primeira consulta que originou o artefato; consultas posteriores podem reutilizá-lo sem alterar sua proveniência.
+\fonte{Fontes: contratos e captura da Entrega 2; \code{ptax-real.json}, com sete custos complementares, caminho S3 e hashes.}
+
+\clearpage
+\section{Limitações e trabalhos futuros}
+\rotulo{Representatividade.} O lote simula três dias de operação, com probabilidade de 5\% para anomalias e de 1\% para lacunas e duplicatas. O fluxo contínuo usa 5\% de eventos com desvio; os ensaios finitos usam 25\%. Essas taxas permitem testar o sistema, mas não descrevem a frequência de falhas de uma fábrica real.
+
+\rotulo{Energia e custo.} O cálculo usa a potência do início de cada intervalo e descarta lacunas superiores a 1,01 vez o passo de quinze minutos. A extrapolação supõe consumo médio semelhante nos períodos observados e ausentes. Perda de sinal durante picos pode subestimar a energia. Uma avaliação futura pode concentrar lacunas nesses períodos e medir o efeito.
+
+\rotulo{Escala e disponibilidade.} O Spark opera em modo local, com coleta no driver limitada a mil eventos por microlote. Broker, MongoDB e host são únicos. Não foram validadas falhas físicas independentes por fábrica nem grandes cargas industriais. As coleções de deduplicação crescem com o histórico e ainda não têm política de expurgo. O reprocessamento de uma data isolada também permanece pendente.
+
+\rotulo{Persistência e recursos.} A retomada depende dos checkpoints e do estado persistente. Um ensaio temporário esgotou o espaço em \code{/home} por reservas do SeaweedFS após o fim lógico de arquivos. Os projetos temporários foram parados e 28 GiB de reservas foram liberados, mantendo tamanhos e SHA-256. A reprodução passou a exigir 18 GiB livres. Os volumes originais permaneceram preservados.
+
+\rotulo{Rede e avaliação.} O cache cambial depende do disco local; sem rede e sem referência elegível, o custo enriquecido fica indisponível. As métricas de alerta resultam de regras e desvios controlados, sem validação com falhas reais. Os testes desta etapa se concentram em ID. Os 164 arquivos protegidos de SD, modelo comercial, OS, contratos e evidências anteriores conservaram seus hashes; essas suítes não foram reexecutadas.
+
+\section{Contribuição dos integrantes}
+Rhudson Douglas Mota Sampaio (860221) desenvolveu o projeto individualmente. Suas contribuições incluem a modelagem do cenário, a integração do catálogo com as camadas de dados, o processamento em Spark, a orquestração no Airflow, o fluxo contínuo, os alertas, a integração cambial, a validação dos indicadores e a documentação.
+
+\section{Uso de ferramentas de IA}
+O ChatGPT auxiliou na organização do relatório, na revisão conceitual e na conferência dos resultados registrados. O Codex apoiou a implementação em Python, a preparação dos testes, a investigação de falhas e a documentação. O autor responde pelas decisões técnicas, pela interpretação dos resultados e pela revisão do trabalho.
+
+\fonte{Referências: Apache Spark, \href{https://spark.apache.org/docs/3.5.5/structured-streaming-programming-guide.html}{Structured Streaming 3.5.5}; Apache Kafka, \href{https://kafka.apache.org/39/generated/topic_config.html}{configuração de tópicos 3.9}; Banco Central do Brasil, \href{https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/documentacao}{documentação PTAX}. Evidências de preservação e recursos: \code{preservacao.json}, \code{incidente-disco.json} e \code{reserva-disco.json}.}
+
+\clearpage
+\appendix
+\section{Como executar}
+Use Git, Docker com Compose v2, Make e Python 3. Os ensaios usam a árvore local com as alterações de ID3 sobre a revisão \code{9e71c0d}. Esse hash identifica a base anterior, não uma versão que já contenha a Entrega 3. O relatório e os fontes novos aguardam revisão e versionamento; as tags anteriores permanecem intactas.
+
+\rotulo{Preparar o ambiente.} No diretório do projeto com os fontes de ID3, execute:
+\begin{quote}\small\ttfamily
+cp -n .env.example .env\\
+make subir-id3\\
+make interfaces
+\end{quote}
+As configurações de acesso ficam em \code{.env}. Aguarde o Airflow e o streaming iniciarem. Abra o portal em \url{http://localhost:8083/\#monitoramento}.
+
+\rotulo{Executar e conferir.} Os comandos gravam evidências na pasta da Entrega 3; use uma cópia de trabalho separada para preservar os resultados registrados neste relatório.
+\begin{quote}\small\ttfamily
+make testar-id3\\
+make batch-id3\\
+make integrar-id3\\
+make anomalia-id3\\
+make atualizar-cambio-id3\\
+make falha-api-id3\\
+make qualidade-id3\\
+make demo-id3
+\end{quote}
+O alvo \code{batch-id3} executa e repete a DAG. \code{integrar-id3} compara alertas com o gabarito e valida os fluxos reais. \code{anomalia-id3} injeta temperatura acima do limite da M-01; confira o ID retornado no portal. \code{falha-api-id3} testa o cache sem interromper os demais serviços.
+
+\begin{table}[h!]
+\caption{Interfaces locais com as portas padrão.}
+\small\sffamily
+\begin{tabularx}{\linewidth}{@{}p{2.8cm}p{4.8cm}Y@{}}
+\toprule Serviço & Endereço & O que conferir\\\midrule
+Portal industrial & \url{http://localhost:8083} & Indústria e monitoramento.\\
+Airflow & \url{http://localhost:8084} & Cinco tarefas da DAG ID3.\\
+Mongo Express & \url{http://localhost:8081} & Catálogo e coleções de ID3.\\
+SeaweedFS Filer & \url{http://localhost:8888} & Objetos de cada camada.\\
+Kafka UI & \url{http://localhost:8082} & Telemetria e alertas industriais.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\rotulo{Recuperação e encerramento.} \code{make retomar-id3} testa reinício e reentrega; \code{make reproduzir-id3} cria um projeto isolado, exige 18 GiB livres e o encerra ao terminar. \code{make parar-id3} para apenas simulador e streaming e preserva o estado. Os detalhes e o roteiro de demonstração estão em \code{docs/entregas/entrega-3/resumo.md} e \code{roteiro-demonstracao.md}.
+\end{document}

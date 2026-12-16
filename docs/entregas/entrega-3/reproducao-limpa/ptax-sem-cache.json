@@ -1,0 +1,14 @@
+{
+  "situacao": "indisponivel",
+  "consultada_em": "2026-12-16T02:41:21.971215+00:00",
+  "instante_decisao": "2026-12-05T00:00:00+00:00",
+  "tentativas": 3,
+  "consulta_real": false,
+  "falha_controlada": true,
+  "erros": [
+    "ConnectError: Indisponibilidade controlada somente no cliente PTAX.",
+    "ConnectError: Indisponibilidade controlada somente no cliente PTAX.",
+    "ConnectError: Indisponibilidade controlada somente no cliente PTAX."
+  ],
+  "origem_valor": "sem_valor"
+}

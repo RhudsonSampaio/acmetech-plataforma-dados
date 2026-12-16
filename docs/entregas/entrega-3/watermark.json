@@ -1,0 +1,132 @@
+{
+  "marca_antes_do_atraso": "2026-12-16T02:28:05.114Z",
+  "janela_preservada": [
+    {
+      "unidade_fabril_id": "MATRIZ",
+      "maquina_id": "M-01",
+      "sensor_id": "S-01-TEMP",
+      "quantidade": 12,
+      "media": 87.86054166666666,
+      "maximo": 96.3748,
+      "janela_inicio": "2026-12-16T02:25:00+00:00",
+      "janela_fim": "2026-12-16T02:26:00+00:00",
+      "provisoria": true
+    },
+    {
+      "unidade_fabril_id": "MATRIZ",
+      "maquina_id": "M-01",
+      "sensor_id": "S-01-POT",
+      "quantidade": 12,
+      "media": 50.21480833333333,
+      "maximo": 56.2422,
+      "janela_inicio": "2026-12-16T02:25:00+00:00",
+      "janela_fim": "2026-12-16T02:26:00+00:00",
+      "provisoria": true
+    },
+    {
+      "unidade_fabril_id": "MATRIZ",
+      "maquina_id": "M-01",
+      "sensor_id": "S-01-VIB",
+      "quantidade": 12,
+      "media": 6.947633333333333,
+      "maximo": 7.7988,
+      "janela_inicio": "2026-12-16T02:25:00+00:00",
+      "janela_fim": "2026-12-16T02:26:00+00:00",
+      "provisoria": true
+    },
+    {
+      "unidade_fabril_id": "MATRIZ",
+      "maquina_id": "M-01",
+      "sensor_id": "S-01-PRES",
+      "quantidade": 13,
+      "media": 8.81543076923077,
+      "maximo": 10.0787,
+      "janela_inicio": "2026-12-16T02:25:00+00:00",
+      "janela_fim": "2026-12-16T02:26:00+00:00",
+      "provisoria": true
+    }
+  ],
+  "descarte_nativo": {
+    "consulta": "janelas_industriais",
+    "progresso": {
+      "id": "6a3e99b7-96d4-4589-b2d6-49b677a95087",
+      "runId": "e1bcf9cc-90e2-4fc2-ba30-9722579cc3cf",
+      "name": "janelas_industriais",
+      "timestamp": "2026-12-16T02:30:35.000Z",
+      "batchId": 153,
+      "numInputRows": 32,
+      "inputRowsPerSecond": 6.4,
+      "processedRowsPerSecond": 73.05936073059361,
+      "durationMs": {
+        "addBatch": 315,
+        "commitOffsets": 62,
+        "getBatch": 4,
+        "latestOffset": 22,
+        "queryPlanning": 20,
+        "triggerExecution": 438,
+        "walCommit": 14
+      },
+      "eventTime": {
+        "avg": "2026-12-16T02:29:47.755Z",
+        "max": "2026-12-16T02:30:25.141Z",
+        "min": "2026-12-16T02:25:26.072Z",
+        "watermark": "2026-12-16T02:28:21.067Z"
+      },
+      "stateOperators": [
+        {
+          "operatorName": "stateStoreSave",
+          "numRowsTotal": 84,
+          "numRowsUpdated": 28,
+          "allUpdatesTimeMs": 17,
+          "numRowsRemoved": 0,
+          "allRemovalsTimeMs": 3,
+          "commitTimeMs": 30,
+          "memoryUsedBytes": 32880,
+          "numRowsDroppedByWatermark": 4,
+          "numShufflePartitions": 2,
+          "numStateStoreInstances": 2,
+          "customMetrics": {
+            "loadedMapCacheHitCount": 26,
+            "loadedMapCacheMissCount": 2,
+            "stateOnCurrentVersionSizeBytes": 25328
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "FileStreamSource[file:/estado/silver]",
+          "startOffset": {
+            "logOffset": 147
+          },
+          "endOffset": {
+            "logOffset": 148
+          },
+          "latestOffset": null,
+          "numInputRows": 32,
+          "inputRowsPerSecond": 6.4,
+          "processedRowsPerSecond": 73.05936073059361
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1
+      }
+    }
+  },
+  "evento_atrasado": {
+    "maquina_id": "M-01",
+    "unidade_fabril_id": "MATRIZ",
+    "sku": "SKU-100",
+    "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "evento_id": "39980335dc73d6f6d18608b1812c2862f4fd7e0ddd45b29b78bef03f8cc1ed94",
+    "execucao_id": "controle-db1ffd52e7b7",
+    "origem": "simulador-streaming:MATRIZ",
+    "versao_esquema": "industrial-1.0.0",
+    "timestamp_evento": "2026-12-16T02:25:26.072844+00:00",
+    "temp_c": 89.2805,
+    "vibracao_mms": 6.7561,
+    "pressao_bar": 9.5584,
+    "consumo_kw": 50.7034
+  },
+  "unidade_descarte": "leituras por sensor, não eventos Kafka"
+}

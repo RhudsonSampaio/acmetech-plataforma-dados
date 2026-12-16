@@ -1,0 +1,16 @@
+{
+  "executado_em": "2026-12-16T02:38:53.092Z",
+  "portal": {
+    "titulo": "AcmeTech · Indústria e precificação",
+    "estado": "ativo · atualizado 23:38:36",
+    "visivel": true
+  },
+  "injecao": {
+    "evento_id": "3a0494d64fb88ac541ae8817dc8902991cd1ceaee4ca6706fd4b085848c7d25e",
+    "execucao_id": "injecao-66f498244f52",
+    "sensor_id": "S-01-TEMP",
+    "valor": 211,
+    "limite_maximo": 140
+  },
+  "alerta_correlacionado": true
+}

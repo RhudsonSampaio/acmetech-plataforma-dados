@@ -1,0 +1,62 @@
+{
+  "executado_em": "2026-12-16T02:41:25.143385+00:00",
+  "execucao_id": "ensaio-ba3d551351cf",
+  "aprovado": true,
+  "eventos_ensaio": 84,
+  "sensores_ensaio": 336,
+  "tempo_total_s": 33.75846286500018,
+  "avaliacao": {
+    "execucao_id": "ensaio-ba3d551351cf",
+    "sensores_avaliados": 336,
+    "positivos_gabarito": 26,
+    "alertas_observados": 26,
+    "verdadeiros_positivos": 26,
+    "falsos_positivos": 0,
+    "falsos_negativos": 0,
+    "verdadeiros_negativos": 310,
+    "precisao": 1.0,
+    "recall": 1.0,
+    "latencia_ms": {
+      "denominador": 26,
+      "mediana": 3986.401,
+      "p95": 4043.242
+    },
+    "avaliado_em": "2026-12-16T02:40:57.413016+00:00"
+  },
+  "qualidade": {
+    "escopo": "global, eventos Kafka",
+    "recebidos": 260,
+    "aceitos": 257,
+    "rejeitados": 2,
+    "duplicados": 1,
+    "atrasados": 1,
+    "leituras_anomalas": 33,
+    "reconciliado": true,
+    "motivos_rejeicao": [
+      {
+        "_id": "temp_c:value_error",
+        "quantidade": 1
+      },
+      {
+        "_id": "referencia_cadastral_divergente",
+        "quantidade": 1
+      }
+    ]
+  },
+  "portal_http": 200,
+  "casos": [
+    "streaming",
+    "janela update",
+    "watermark nativo",
+    "duplicata",
+    "schema",
+    "referencia cadastral",
+    "anomalia controlada",
+    "PTAX real",
+    "fallback",
+    "sem cache",
+    "continuidade",
+    "portal"
+  ],
+  "reentrega_apos_reinicio": "executar scripts/retomar_id3.py separadamente"
+}

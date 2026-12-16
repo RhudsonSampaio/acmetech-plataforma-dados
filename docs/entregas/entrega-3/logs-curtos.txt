@@ -1,0 +1,40 @@
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 169, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 170, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 171, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 172, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 173, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 174, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 175, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 176, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 177, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 178, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 179, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 180, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 181, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 182, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 183, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 184, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 185, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 186, "eventos": 7}
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 187, "eventos": 7}
+[2Kstreaming-id3-1  | INFO:     127.0.0.1:58096 - "GET /health/live HTTP/1.1" 200 OK
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 163, "lote_id": "d488b49eefd24a03c1a5f47af7687feebc33b5b43d7388eb2a51edc1973f7904"}
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 164, "lote_id": "c87095814f8bee61713c3e1c1c407de25d9be5bb7773e8b5c8a664ac029eceb1"}
+[2Kstreaming-id3-1  | INFO:     127.0.0.1:51034 - "GET /health/live HTTP/1.1" 200 OK
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 165, "lote_id": "73b92a440fbee878f974c5c2b8c51c867c958e0466747ec7ae3f2269576d0306"}
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 166, "lote_id": "dcff5e92ca91b585a5ec8ee50dd21a8ac11acd17084aac8923737cf35cdfc652"}
+[2Kstreaming-id3-1  | INFO:     127.0.0.1:40196 - "GET /health/live HTTP/1.1" 200 OK
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 167, "lote_id": "2c590c20e0fd3543a66b95b51fc94d8d04605a0e84d397d2c5997b23b82d08ad"}
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 168, "lote_id": "1288a5f66d20fc7bf0ad08985667cbb63e565b54e94c93cf01166fb97178f22e"}
+[2Kstreaming-id3-1  | INFO:     127.0.0.1:54294 - "GET /health/live HTTP/1.1" 200 OK
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 169, "lote_id": "2a55d4b80801958cc62302797b966e6748659d635f9eb11af694a47174988609"}
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 170, "lote_id": "a4f11011e41d2ce2132a28ca35e40764a2344f1a25df44b4648aa6a9e0e4c8f7"}
+[2Kstreaming-id3-1  | INFO:     127.0.0.1:39794 - "GET /health/live HTTP/1.1" 200 OK
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 171, "lote_id": "1f76e5259798d2adc19377c4885bbade55b7251032b500fa7d8b3d7779cb83dc"}
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 172, "lote_id": "0145f6c8492ffd3a88ef496b7b118cf80f42d341480f3391c8bee561d8bac706"}
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 173, "lote_id": "8fe6ef246f2a35fe9705c4151f4cb92efa08de74ace2e1ef1c18e147199ae907"}
+[2Kstreaming-id3-1  | INFO:     127.0.0.1:42690 - "GET /health/live HTTP/1.1" 200 OK
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 174, "lote_id": "3946dd53ad502d2aa01004c1d6525645450baae538df74e45e6c57eb43b2891a"}
+[2Kstreaming-id3-1  | {"consulta": "bronze-silver-alertas", "eventos": 7, "lote": 175, "lote_id": "6f475000fc3f2e1bb71c75a2f91ab38ac2e635b5a0a6f34033212740e2ecef94"}
+[2Kstreaming-id3-1  | INFO:     127.0.0.1:56016 - "GET /health/live HTTP/1.1" 200 OK
+[2Ksimulador-id3-1  | {"execucao_id": "continuo-v1", "rodada": 188, "eventos": 7}

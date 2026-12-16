@@ -1,0 +1,70 @@
+services:
+  kafka-id3-init:
+    image: apache/kafka:3.9.0
+    profiles: ['id3']
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ['/bin/bash', '-ec']
+    command:
+      - |
+        for topico in acmetech.industrial.telemetria.v1 acmetech.industrial.alertas.v1; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic "$$topico" --partitions 3 --replication-factor 1 --config retention.ms=604800000 --config message.timestamp.type=LogAppendTime
+          /opt/kafka/bin/kafka-configs.sh --bootstrap-server kafka:9092 --entity-type topics --entity-name "$$topico" --alter --add-config message.timestamp.type=LogAppendTime
+        done
+    mem_limit: 256m
+    environment:
+      KAFKA_HEAP_OPTS: '-Xms64m -Xmx128m'
+  streaming-id3:
+    image: acmetech-industrial:entrega-3
+    build:
+      context: .
+      dockerfile: industrial/id3/Dockerfile
+    profiles: ['id3']
+    init: true
+    restart: unless-stopped
+    environment: &id3
+      URI_MONGO: mongodb://${USUARIO_MONGO:-acmetech}:${SENHA_MONGO:-acmetech123}@mongodb:27017/?authSource=admin
+      BANCO_ID3: acmetech_id3
+      ENDPOINT_S3: http://seaweedfs:8333
+      AWS_ACCESS_KEY_ID: ${CHAVE_ACESSO_S3:-acmetech}
+      AWS_SECRET_ACCESS_KEY: ${CHAVE_SECRETA_S3:-acmetech123}
+      BUCKET_S3: acmetech-lake
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      ESTADO_ID3: /estado
+    volumes:
+      - ./artefatos/id3/estado:/estado
+      - ./docs/entregas/entrega-3:/evidencias
+    depends_on:
+      kafka-id3-init:
+        condition: service_completed_successfully
+      mongodb:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    mem_limit: 2304m
+    cpus: 2.0
+    stop_grace_period: 40s
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live',timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+  simulador-id3:
+    image: acmetech-industrial:entrega-3
+    profiles: ['id3']
+    command: ['python', '-m', 'industrial.id3.produtor']
+    environment: *id3
+    depends_on:
+      streaming-id3:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+  portal:
+    image: acmetech-industrial:entrega-3
+    environment:
+      URL_MONITORAMENTO: http://streaming-id3:8000
+  spark:
+    volumes:
+      - ./docs/entregas/entrega-3:/evidencias

@@ -1,0 +1,12 @@
+{
+  "tentativa": "acmetech-id3-limpo-20261215-233141",
+  "resultado": "interrompida_por_ENOSPC",
+  "reproducao_anterior_aprovada": "acmetech-id3-limpo-20261215-232214",
+  "causa": "SeaweedFS 3.79 reservou cerca de 1 GiB além de EOF por arquivo .dat em dois projetos temporários",
+  "dados_e_volumes_excluidos": false,
+  "recuperacao": "reserva-disco.json comprova igualdade de tamanhos e hashes antes/depois; 28 GiB de reservas liberados",
+  "correcao_reproducao": "preflight de 18 GiB e parada/liberação de reservas além de EOF mesmo em falha; apenas projeto temporário",
+  "ocorrido_em_aproximado": "15/12/2026, 23:33, America/Sao_Paulo",
+  "espaco_livre_home_final_gib_aproximado": 26,
+  "dados_temporarios_mib_medidos_com_acesso_completo": 1103.1
+}

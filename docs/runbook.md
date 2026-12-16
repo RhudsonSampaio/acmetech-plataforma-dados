@@ -232,3 +232,56 @@ Evidências atuais e roteiro PDF: [material-relatorio.md](entregas/sd-final/mate
 
 
 **Limite confirmado no clone limpo:** SD, geração/publicação comercial, Spark, Airflow, portal industrial e pipeline Bronze/Silver/Gold foram reproduzidos. A precificação de OS utiliza o snapshot científico histórico: uma Gold recém-gerada tem outro manifesto e seu hash é recusado por `make integrar-os`; o catálogo do portal de OS também depende dos objetos comerciais históricos. Não substituir o snapshot ou remover a validação para contornar esse limite. A instalação original, seus objetos e o portal com auditoria foram preservados. Consulte `clone-limpo.json` nas novas evidências para a falha real e as etapas aprovadas.
+
+## ID — Entrega 3: operação do monitoramento
+
+Pré-requisitos: Docker/Compose, `.env` local a partir de `.env.example`, portas de ID disponíveis e espaço para persistência. `make subir-id3` usa `docker-compose.yml` + `infra/compose.id3.yaml`, constrói a imagem base de ID e a imagem derivada de ID3. Os conectores Spark/Kafka são obtidos e conferidos por SHA-256 no build. A execução não baixa JARs.
+
+Terminal 1, antes da apresentação:
+
+```bash
+make subir-id3
+make testar-id3
+make batch-id3
+make integrar-id3
+make interfaces
+```
+
+Abra o portal em `http://localhost:8083/#monitoramento`, Kafka UI em `http://localhost:8082` e Airflow em `http://localhost:8084`. A DAG adicional é `acmetech_industrial_id3`; a DAG da Entrega 2 permanece disponível. O batch mantém o cenário original e acrescenta uma tarefa PTAX complementar. A falha da API gera um estado explícito, sem impedir o sucesso das etapas industriais.
+
+Terminal 2, durante a demonstração:
+
+```bash
+make anomalia-id3          # Copie evento_id; filtre M-01 e S-01-TEMP na nova aba
+make atualizar-cambio-id3  # Consulta real ao Banco Central e persistência complementar
+make falha-api-id3         # Simula erro só no cliente PTAX; mostra cache_fallback
+make qualidade-id3        # Envia medida textual; mostra motivo de rejeição
+make demo-id3             # Consulta estado, leituras, janelas, alertas e qualidade
+```
+
+O painel atualiza a cada 5 s. A leitura por máquina e o trigger também começam em 5 s; não são garantias de latência máxima. A janela de 1 min usa tempo de evento e saída `update`, portanto aparece antes do fechamento. O watermark tolera inicialmente 2 min. Uma medida fora da faixa gera alerta antes da filtragem das médias; um erro estrutural vai para quarentena.
+
+Os tópicos `acmetech.industrial.telemetria.v1` e `acmetech.industrial.alertas.v1` são criados explicitamente, com três partições e chave por máquina. Kafka comercial não é alterado. `configs/streaming-industrial-v1.json` versiona os parâmetros; o simulador aceita `--rodadas`, `--intervalo`, `--semente`, `--taxa-anomalias` e `--execucao`. A reprodução exata das medições requer os mesmos valores, ID de execução e índice; o horário real continua variável no modo contínuo. Exemplo de um ensaio adicional isolado por identificador:
+
+```bash
+docker compose -f docker-compose.yml -f infra/compose.id3.yaml --profile id --profile id3 exec -T simulador-id3 python -m industrial.id3.produtor --rodadas 3 --intervalo 5 --semente 7 --taxa-anomalias 0.2 --execucao exemplo-id3
+```
+
+Persistência nova: banco `acmetech_id3`, prefixos `bronze/industrial/streaming/v1/`, `silver/industrial/streaming/v1/`, `quarentena/industrial/streaming/v1/` e `gold/industrial/enriquecimento-ptax/v1/`. Checkpoints, intermediários e cache PTAX ficam em `artefatos/id3/estado`, no disco de `/home`, fora do Git. O gabarito fica na coleção `gabarito`; o detector não o consulta. Não remova essa persistência para tentar corrigir offsets. Os snapshots industriais v1 e os dados de OS não são sobrescritos.
+
+```bash
+make retomar-id3       # Reinício apenas de ID3; prova reentrega e IDs persistentes
+make reproduzir-id3   # Árvore modificada copiada para projeto novo e portas próprias
+make parar-id3        # Para só simulador e streaming; mantém portal, batch e todos os dados
+```
+
+O teste limpo exige inicialmente 18 GiB livres no disco do repositório devido às reservas do SeaweedFS 3.79; ao encerrar o projeto, libera somente a reserva além do fim dos arquivos temporários, preservando tamanhos e hashes. O teste limpo cria diretório ignorado em `artefatos/entrega-3/`, cópia dos fontes atuais sem `.env`, persistência própria e portas 28081–28084, 28333, 28888, 29092, 29333 e 37017. Parte de `.env.example` e não executa SD ou OS. O projeto temporário é parado ao terminar; seus dados não são apagados. Não execute os testes de falha e a demonstração simultaneamente. As evidências novas vão a `docs/entregas/entrega-3/`; os alvos antigos que escrevem em `entrega-2/` não são usados por ID3.
+
+Para inspeção:
+
+```bash
+docker compose -f docker-compose.yml -f infra/compose.id3.yaml --profile id --profile id3 logs --tail 30 streaming-id3 simulador-id3
+docker compose exec -T mongodb mongosh --quiet --username "$USUARIO_MONGO" --password "$SENHA_MONGO" --authenticationDatabase admin --eval 'db.getSiblingDB("acmetech").industrial_maquinas.findOne({maquina_id:"M-01"})'
+```
+
+O segundo comando exige variáveis exportadas no terminal; use as credenciais locais do `.env`, sem registrá-las em evidências. Consulte [resumo e limitações](entregas/entrega-3/resumo.md) e [roteiro de apresentação](entregas/entrega-3/roteiro-demonstracao.md). O relatório final, a apresentação, o vídeo, a submissão e a tag `entrega-3` permanecem pendentes de revisão.

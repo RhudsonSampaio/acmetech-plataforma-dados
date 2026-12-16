@@ -1,0 +1,32 @@
+[
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMTAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiOTk4NGMyYWJkOTg2ZDUzN2JiNzkwYjM3MjczYzU3YjcwYjkxZTg2MzVkM2ZiOTBmYzAyYjQwMTMxNmQwYjRmZiIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS1lZGIzMzBiNmRmYzkiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjQxOjAxLjQ1NDU0NSswMDowMCIsICJ0ZW1wX2MiOiAibmFvX251bWVyaWNvIiwgInZpYnJhY2FvX21tcyI6IDYuOTgxNywgInByZXNzYW9fYmFyIjogNy41MzEsICJjb25zdW1vX2t3IjogNDAuODkzNX0=",
+    "evento_id": null,
+    "lote_id": "36ffae999697c1a7dde33afab3046552bb320832acffa680820e20a133192ad3",
+    "motivos": [
+      "temp_c:value_error"
+    ],
+    "offset": 100,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:41:01.454000+00:00",
+    "situacao": "rejeitado",
+    "tipo_timestamp_kafka": 1,
+    "topico": "acmetech.industrial.telemetria.v1"
+  },
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMzAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiNzkyNjAzZGRjNzc4ODQ0Yzk0M2QwYjk1ZTYyZDA5YmRhZDQ4ZjM2NmVmYzdhOTBlOGNjZmUxMzJiNDliMjEwNCIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS1lZGIzMzBiNmRmYzkiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjQxOjAxLjQ1NDU3NyswMDowMCIsICJ0ZW1wX2MiOiA4NC4wMTI3LCAidmlicmFjYW9fbW1zIjogNy43MjYxLCAicHJlc3Nhb19iYXIiOiA4LjEwMTMsICJjb25zdW1vX2t3IjogNTYuMzIzMn0=",
+    "evento_id": "792603ddc778844c943d0b95e62d09bdad48f366efc7a90e8ccfe132b49b2104",
+    "lote_id": "36ffae999697c1a7dde33afab3046552bb320832acffa680820e20a133192ad3",
+    "motivos": [
+      "referencia_cadastral_divergente"
+    ],
+    "offset": 101,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:41:01.454000+00:00",
+    "situacao": "rejeitado",
+    "tipo_timestamp_kafka": 1,
+    "topico": "acmetech.industrial.telemetria.v1"
+  }
+]

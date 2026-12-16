@@ -342,6 +342,7 @@
         <button data-area="industria" aria-current="page">Indústria</button
         ><button data-area="precificacao">Precificação</button
         ><button data-area="laboratorio">Laboratório de Otimização</button>
+        <button data-area="monitoramento">Monitoramento Industrial</button>
       </nav>
       <div id="area-industria" class="area">
         <section id="estado" role="status">
@@ -787,6 +788,26 @@
           </p>
         </section>
       </div>
+      <div id="area-monitoramento" class="area" hidden>
+        <section class="card" style="padding:24px">
+          <h2>Monitoramento Industrial</h2>
+          <p>Telemetria contínua das três fábricas · Spark Structured Streaming · <span id="mon-status">Aguardando conexão</span></p>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin:20px 0">
+            <label>Fábrica <select id="mon-fabrica"><option value="">Todos</option></select></label>
+            <label>Máquina <select id="mon-maquina"><option value="">Todos</option></select></label>
+            <label>Sensor <select id="mon-sensor"><option value="">Todos</option></select></label>
+            <button id="mon-atualizar" style="width:auto;align-self:end">Atualizar</button>
+          </div>
+          <h3>Qualidade</h3><p id="mon-qualidade">Aguardando reconciliação.</p>
+          <h3>Alertas operacionais</h3><p>Limites do catálogo; emissão anterior à agregação. Correlação pelo ID do evento. Limites inferiores também geram alerta.</p>
+          <div style="overflow:auto"><table><thead><tr><th>Evento</th><th>Máquina</th><th>Sensor</th><th>Valor</th><th>Máximo</th><th>Latência (ms)</th><th>Emissão UTC</th></tr></thead><tbody id="mon-alertas"></tbody></table></div>
+          <h3>Janelas de um minuto</h3><p>Atualização incremental; resultados provisórios até o watermark de dois minutos. Medidas fora da faixa não entram nas médias.</p>
+          <div style="overflow:auto"><table><thead><tr><th>Máquina</th><th>Sensor</th><th>Início UTC</th><th>Leituras</th><th>Média</th><th>Máximo</th></tr></thead><tbody id="mon-janelas"></tbody></table></div>
+          <h3>Telemetria recente</h3><div style="overflow:auto"><table><thead><tr><th>Fábrica</th><th>Máquina</th><th>Sensor</th><th>Valor</th><th>Evento UTC</th></tr></thead><tbody id="mon-leituras"></tbody></table></div>
+          <h3>Câmbio e custos complementares</h3><p id="mon-cambio">Não consultado.</p><p id="mon-fonte"></p><p id="mon-efeito"></p>
+          <p>PTAX de venda publicada até o corte do cenário. O enriquecimento complementar preserva a Gold v1 e os snapshots anteriores.</p>
+        </section>
+      </div>
       <section>
         <h2>Interfaces da plataforma</h2>
         <div class="links" id="interfaces"></div>
@@ -1062,5 +1083,6 @@
     <script defer src="/static/vendor/mathjax-3.2.2.js"></script>
     <script defer src="/static/vendor/rough-4.6.6.js"></script>
     <script defer src="/static/portal.js"></script>
+    <script defer src="/static/monitoramento.js"></script>
   </body>
 </html>

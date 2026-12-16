@@ -1,0 +1,18 @@
+{
+  "execucao_id": "ensaio-ba3d551351cf",
+  "sensores_avaliados": 336,
+  "positivos_gabarito": 26,
+  "alertas_observados": 26,
+  "verdadeiros_positivos": 26,
+  "falsos_positivos": 0,
+  "falsos_negativos": 0,
+  "verdadeiros_negativos": 310,
+  "precisao": 1.0,
+  "recall": 1.0,
+  "latencia_ms": {
+    "denominador": 26,
+    "mediana": 3986.401,
+    "p95": 4043.242
+  },
+  "avaliado_em": "2026-12-16T02:40:57.413016+00:00"
+}

@@ -54,7 +54,7 @@
     }
   }
   function area(nome) {
-    ["industria", "precificacao", "laboratorio", "auditoria"].forEach(
+    ["industria", "precificacao", "laboratorio", "auditoria", "monitoramento"].forEach(
       (n) => ($("area-" + n).hidden = n !== nome),
     );
     document.querySelectorAll("[data-area]").forEach((b) => {
@@ -63,6 +63,7 @@
     });
     $("titulo-area").textContent = {
       industria: "Indústria e capacidade",
+      monitoramento: "Monitoramento Industrial",
       precificacao: "Precificação comercial",
       laboratorio: "Laboratório de Otimização",
       auditoria: "Auditoria matemática",
@@ -1351,7 +1352,7 @@
   carregarComercial();
   const inicial = location.hash.slice(1);
   area(
-    ["industria", "precificacao", "laboratorio"].includes(inicial)
+    ["industria", "precificacao", "laboratorio", "monitoramento"].includes(inicial)
       ? inicial
       : "industria",
   );

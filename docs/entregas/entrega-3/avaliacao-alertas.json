@@ -1,0 +1,18 @@
+{
+  "execucao_id": "ensaio-4d3fe2656882",
+  "sensores_avaliados": 336,
+  "positivos_gabarito": 23,
+  "alertas_observados": 23,
+  "verdadeiros_positivos": 23,
+  "falsos_positivos": 0,
+  "falsos_negativos": 0,
+  "verdadeiros_negativos": 313,
+  "precisao": 1.0,
+  "recall": 1.0,
+  "latencia_ms": {
+    "denominador": 23,
+    "mediana": 3786.8179999999998,
+    "p95": 3818.66
+  },
+  "avaliado_em": "2026-12-16T02:30:21.065582+00:00"
+}

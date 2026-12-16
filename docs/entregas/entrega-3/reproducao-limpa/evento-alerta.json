@@ -1,0 +1,63 @@
+{
+  "injecao": {
+    "evento_id": "64f9755c33f74f180b1c2be4fbed62ea6e73038616bd35d3bc1682acb6c2340b",
+    "execucao_id": "injecao-5c664d366bd6",
+    "sensor_id": "S-01-TEMP",
+    "valor": 211.0,
+    "limite_maximo": 140
+  },
+  "alerta": {
+    "alerta_id": "64f9755c33f74f180b1c2be4fbed62ea6e73038616bd35d3bc1682acb6c2340b:S-01-TEMP",
+    "campo": "temp_c",
+    "emitido_em": "2026-12-16T02:41:16.164985+00:00",
+    "evento_id": "64f9755c33f74f180b1c2be4fbed62ea6e73038616bd35d3bc1682acb6c2340b",
+    "execucao_id": "injecao-5c664d366bd6",
+    "fora_faixa": true,
+    "latencia_ms": 2568.985,
+    "limite_maximo": 140.0,
+    "limite_minimo": 20.0,
+    "maquina_id": "M-01",
+    "publicado": true,
+    "recebido_em": "2026-12-16T02:41:13.596000+00:00",
+    "sensor_id": "S-01-TEMP",
+    "sku": "SKU-100",
+    "timestamp_evento": "2026-12-16T02:41:12.604101+00:00",
+    "unidade": "C",
+    "unidade_fabril_id": "MATRIZ",
+    "valor": 211.0
+  },
+  "evento": {
+    "atrasado": false,
+    "consumo_kw": 56.977,
+    "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "entrega_id": "acmetech.industrial.telemetria.v1:2:111",
+    "evento_id": "64f9755c33f74f180b1c2be4fbed62ea6e73038616bd35d3bc1682acb6c2340b",
+    "execucao_id": "injecao-5c664d366bd6",
+    "lote_id": "5d8c02a1f2ea6c33fd5cb99eb2a42742de143ef0b4afcd1ba39e2224f466536f",
+    "maquina_id": "M-01",
+    "origem": "simulador-streaming:MATRIZ",
+    "pressao_bar": 9.8518,
+    "sha256": "17cc281a356c1408cef87150a22b2a65003cf67db32a8e2ab99904eed986336b",
+    "sku": "SKU-100",
+    "temp_c": 211.0,
+    "timestamp_evento": "2026-12-16T02:41:12.604101Z",
+    "unidade_fabril_id": "MATRIZ",
+    "versao_esquema": "industrial-1.0.0",
+    "vibracao_mms": 6.4891
+  },
+  "evento_ensaio": {
+    "maquina_id": "M-01",
+    "unidade_fabril_id": "MATRIZ",
+    "sku": "SKU-100",
+    "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+    "evento_id": "492b3dfde6f4ce4fa4626b7694b3b485b6e5978b48ddd6c063d761e02e4b7827",
+    "execucao_id": "ensaio-ba3d551351cf",
+    "origem": "simulador-streaming:MATRIZ",
+    "versao_esquema": "industrial-1.0.0",
+    "timestamp_evento": "2026-12-16T02:40:51.385296+00:00",
+    "temp_c": 81.8393,
+    "vibracao_mms": 7.0189,
+    "pressao_bar": 9.4818,
+    "consumo_kw": 53.7913
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "resposta": {
+    "fonte": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/",
+    "endpoint": "CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)",
+    "moeda": "USD/BRL",
+    "tipo": "venda_fechamento",
+    "brl_usd": 5.6934,
+    "data_referencia": "2026-12-04",
+    "publicada_em": "2026-12-04T16:09:23.814060+00:00",
+    "consultada_em": "2026-12-16T02:41:16.797434+00:00",
+    "resposta_validada": {
+      "cotacaoCompra": 5.6928,
+      "cotacaoVenda": 5.6934,
+      "dataHoraCotacao": "2026-12-04 13:09:23.81406"
+    },
+    "instante_decisao": "2026-12-05T00:00:00+00:00",
+    "situacao": "cache_fallback",
+    "tentativas": 3,
+    "consulta_real": false,
+    "falha_controlada": true,
+    "erros": [
+      "ConnectError: Indisponibilidade controlada somente no cliente PTAX.",
+      "ConnectError: Indisponibilidade controlada somente no cliente PTAX.",
+      "ConnectError: Indisponibilidade controlada somente no cliente PTAX."
+    ],
+    "origem_valor": "cache_persistente",
+    "enriquecimento": {
+      "arquivo": {
+        "chave": "gold/industrial/enriquecimento-ptax/v1/versao=05c13c3d9217d58756c8823894d95f9b355fdecb75ceed09b5ad65f739ad450b/custos.parquet",
+        "linhas": 7,
+        "sha256": "9c372110a3f705d01d5b70ad17fbd352569665bcdd936ab17632d53fd606db97"
+      },
+      "cotacao": {
+        "brl_usd": 5.6934,
+        "consulta_real": true,
+        "consultada_em": "2026-12-16T02:40:16.648478+00:00",
+        "data_referencia": "2026-12-04",
+        "endpoint": "CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)",
+        "falha_controlada": false,
+        "fonte": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/",
+        "instante_decisao": "2026-12-05T00:00:00+00:00",
+        "moeda": "USD/BRL",
+        "publicada_em": "2026-12-04T16:09:23.814060+00:00",
+        "resposta_validada": {
+          "cotacaoCompra": 5.6928,
+          "cotacaoVenda": 5.6934,
+          "dataHoraCotacao": "2026-12-04 13:09:23.81406"
+        },
+        "situacao": "atualizado_api",
+        "tentativas": 1,
+        "tipo": "venda_fechamento"
+      },
+      "custos": [
+        {
+          "cambio_anterior": 5.2,
+          "cambio_ptax": 5.6934,
+          "cpv_brl_un": 15.598120657892299,
+          "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+          "diferenca_material_brl_un": 0.3670895999999999,
+          "incremental_brl_un": 13.35923176900341,
+          "instante_decisao": "2026-12-05T00:00:00Z",
+          "maquina_id": "M-01",
+          "material_anterior_brl_un": 12.5488,
+          "material_ptax_brl_un": 12.9158896,
+          "sku": "SKU-100",
+          "unidade_fabril_id": "MATRIZ"
+        },
+        {
+          "cambio_anterior": 5.2,
+          "cambio_ptax": 5.6934,
+          "cpv_brl_un": 22.15523824825991,
+          "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+          "diferenca_material_brl_un": 0.8392733999999997,
+          "incremental_brl_un": 20.2941271371488,
+          "instante_decisao": "2026-12-05T00:00:00Z",
+          "maquina_id": "M-02",
+          "material_anterior_brl_un": 19.2402,
+          "material_ptax_brl_un": 20.0794734,
+          "sku": "SKU-200",
+          "unidade_fabril_id": "MATRIZ"
+        },
+        {
+          "cambio_anterior": 5.2,
+          "cambio_ptax": 5.6934,
+          "cpv_brl_un": 9.139976064360154,
+          "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+          "diferenca_material_brl_un": 0.19242599999999932,
+          "incremental_brl_un": 8.150293524677615,
+          "instante_decisao": "2026-12-05T00:00:00Z",
+          "maquina_id": "M-03",
+          "material_anterior_brl_un": 7.878,
+          "material_ptax_brl_un": 8.070426,
+          "sku": "SKU-300",
+          "unidade_fabril_id": "MATRIZ"
+        },
+        {
+          "cambio_anterior": 5.2,
+          "cambio_ptax": 5.6934,
+          "cpv_brl_un": 16.58996935301856,
+          "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+          "diferenca_material_brl_un": 0.44554019999999994,
+          "incremental_brl_un": 14.137191575240783,
+          "instante_decisao": "2026-12-05T00:00:00Z",
+          "maquina_id": "M-04",
+          "material_anterior_brl_un": 13.0806,
+          "material_ptax_brl_un": 13.5261402,
+          "sku": "SKU-100",
+          "unidade_fabril_id": "FILIAL-01"
+        },
+        {
+          "cambio_anterior": 5.2,
+          "cambio_ptax": 5.6934,
+          "cpv_brl_un": 23.0244639054068,
+          "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+          "diferenca_material_brl_un": 0.9571959999999962,
+          "incremental_brl_un": 21.016439214048777,
+          "instante_decisao": "2026-12-05T00:00:00Z",
+          "maquina_id": "M-05",
+          "material_anterior_brl_un": 19.788,
+          "material_ptax_brl_un": 20.745195999999996,
+          "sku": "SKU-200",
+          "unidade_fabril_id": "FILIAL-01"
+        },
+        {
+          "cambio_anterior": 5.2,
+          "cambio_ptax": 5.6934,
+          "cpv_brl_un": 21.465585221516505,
+          "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+          "diferenca_material_brl_un": 0.7302320000000009,
+          "incremental_brl_un": 19.708261989193275,
+          "instante_decisao": "2026-12-05T00:00:00Z",
+          "maquina_id": "M-06",
+          "material_anterior_brl_un": 18.796,
+          "material_ptax_brl_un": 19.526232,
+          "sku": "SKU-200",
+          "unidade_fabril_id": "FILIAL-02"
+        },
+        {
+          "cambio_anterior": 5.2,
+          "cambio_ptax": 5.6934,
+          "cpv_brl_un": 9.521034939633253,
+          "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+          "diferenca_material_brl_un": 0.2368319999999997,
+          "incremental_brl_un": 8.417794198892512,
+          "instante_decisao": "2026-12-05T00:00:00Z",
+          "maquina_id": "M-07",
+          "material_anterior_brl_un": 8.096,
+          "material_ptax_brl_un": 8.332832,
+          "sku": "SKU-300",
+          "unidade_fabril_id": "FILIAL-02"
+        }
+      ],
+      "fonte_gold": "gold/industrial/v1/dataset=2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114/manifesto.json",
+      "fonte_gold_sha256": "3fde18ad92c31040bd1f1ab29ff3c98b2eaf65a79e871947b4dd426006a83dfa",
+      "natureza": "recalculo_retrospectivo; não disponível historicamente para OS",
+      "publicado_em": "2026-12-16T02:40:17.029184+00:00",
+      "sem_alterar_gold_v1": true,
+      "versao_complementar": "05c13c3d9217d58756c8823894d95f9b355fdecb75ceed09b5ad65f739ad450b",
+      "versao_contrato": "enriquecimento-ptax-1.0.0",
+      "manifesto": "gold/industrial/enriquecimento-ptax/v1/versao=05c13c3d9217d58756c8823894d95f9b355fdecb75ceed09b5ad65f739ad450b/manifesto.json"
+    }
+  },
+  "eventos_antes": 249,
+  "eventos_depois": 257,
+  "evento_continuidade": "0f227915c8b3e0d5041e2a99b49937e24094a726146c5f80d1a4d1520e1fa22d"
+}

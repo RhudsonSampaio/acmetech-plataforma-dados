@@ -1,0 +1,231 @@
+{
+  "aprovado": true,
+  "watermark": "2026-12-16T02:21:57.919000+00:00",
+  "grupos": 28,
+  "janelas": [
+    {
+      "maquina_id": "M-03",
+      "sensor_id": "S-03-VIB",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 4.899066666666667,
+      "maximo": 4.9923
+    },
+    {
+      "maquina_id": "M-06",
+      "sensor_id": "S-06-POT",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 39.39516666666666,
+      "maximo": 45.8635
+    },
+    {
+      "maquina_id": "M-07",
+      "sensor_id": "S-07-TEMP",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 52.734033333333336,
+      "maximo": 56.5203
+    },
+    {
+      "maquina_id": "M-07",
+      "sensor_id": "S-07-PRES",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 6.730466666666666,
+      "maximo": 7.1812
+    },
+    {
+      "maquina_id": "M-02",
+      "sensor_id": "S-02-VIB",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 5.801933333333333,
+      "maximo": 6.1857
+    },
+    {
+      "maquina_id": "M-02",
+      "sensor_id": "S-02-PRES",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 6.5346,
+      "maximo": 7.0072
+    },
+    {
+      "maquina_id": "M-04",
+      "sensor_id": "S-04-TEMP",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 87.63776666666666,
+      "maximo": 93.5546
+    },
+    {
+      "maquina_id": "M-04",
+      "sensor_id": "S-04-VIB",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 6.2698,
+      "maximo": 7.0882
+    },
+    {
+      "maquina_id": "M-03",
+      "sensor_id": "S-03-TEMP",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 49.85556666666667,
+      "maximo": 54.9504
+    },
+    {
+      "maquina_id": "M-03",
+      "sensor_id": "S-03-PRES",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 6.354233333333333,
+      "maximo": 6.9008
+    },
+    {
+      "maquina_id": "M-03",
+      "sensor_id": "S-03-POT",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 26.169666666666668,
+      "maximo": 28.0628
+    },
+    {
+      "maquina_id": "M-05",
+      "sensor_id": "S-05-VIB",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 5.458266666666667,
+      "maximo": 6.109
+    },
+    {
+      "maquina_id": "M-05",
+      "sensor_id": "S-05-PRES",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 6.8419,
+      "maximo": 8.1491
+    },
+    {
+      "maquina_id": "M-05",
+      "sensor_id": "S-05-POT",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 44.47143333333333,
+      "maximo": 47.9896
+    },
+    {
+      "maquina_id": "M-06",
+      "sensor_id": "S-06-TEMP",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 70.53053333333332,
+      "maximo": 75.1951
+    },
+    {
+      "maquina_id": "M-06",
+      "sensor_id": "S-06-VIB",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 5.2702333333333335,
+      "maximo": 5.674
+    },
+    {
+      "maquina_id": "M-06",
+      "sensor_id": "S-06-PRES",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 7.3905,
+      "maximo": 7.6879
+    },
+    {
+      "maquina_id": "M-07",
+      "sensor_id": "S-07-VIB",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 4.527200000000001,
+      "maximo": 5.134
+    },
+    {
+      "maquina_id": "M-07",
+      "sensor_id": "S-07-POT",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 28.038866666666667,
+      "maximo": 32.2842
+    },
+    {
+      "maquina_id": "M-02",
+      "sensor_id": "S-02-TEMP",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 66.80653333333333,
+      "maximo": 71.6424
+    },
+    {
+      "maquina_id": "M-02",
+      "sensor_id": "S-02-POT",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 46.082,
+      "maximo": 47.7731
+    },
+    {
+      "maquina_id": "M-04",
+      "sensor_id": "S-04-PRES",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 8.89,
+      "maximo": 9.4498
+    },
+    {
+      "maquina_id": "M-04",
+      "sensor_id": "S-04-POT",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 3,
+      "media": 47.39843333333334,
+      "maximo": 58.1334
+    },
+    {
+      "maquina_id": "M-05",
+      "sensor_id": "S-05-TEMP",
+      "inicio": "2026-12-16T02:16:00+00:00",
+      "quantidade": 2,
+      "media": 63.25615,
+      "maximo": 65.6981
+    },
+    {
+      "maquina_id": "M-05",
+      "sensor_id": "S-05-VIB",
+      "inicio": "2026-12-16T02:17:00+00:00",
+      "quantidade": 23,
+      "media": 5.5266913043478265,
+      "maximo": 6.482
+    },
+    {
+      "maquina_id": "M-05",
+      "sensor_id": "S-05-POT",
+      "inicio": "2026-12-16T02:17:00+00:00",
+      "quantidade": 24,
+      "media": 40.986683333333325,
+      "maximo": 48.4002
+    },
+    {
+      "maquina_id": "M-07",
+      "sensor_id": "S-07-VIB",
+      "inicio": "2026-12-16T02:17:00+00:00",
+      "quantidade": 24,
+      "media": 4.377445833333333,
+      "maximo": 5.1609
+    },
+    {
+      "maquina_id": "M-01",
+      "sensor_id": "S-01-VIB",
+      "inicio": "2026-12-16T02:17:00+00:00",
+      "quantidade": 25,
+      "media": 6.499564,
+      "maximo": 7.7103
+    }
+  ]
+}

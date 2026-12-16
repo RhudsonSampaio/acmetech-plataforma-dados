@@ -48,7 +48,19 @@ help:
 	  '  make validar-sd-final   Valida fluxos, segurança e observabilidade no kind' \
 	  '  make carga-sd-final     Mede carga HTTP e aumento/redução do HPA' \
 	  '  make falhas-sd-final    Interrompe e restaura somente componentes do kind' \
-	  '  make diagramas          Regenera os quatro SVGs usando D2 e TALA' \
+	  '  make subir-id3         Inicia streaming, simulador e monitoramento industrial' \
+	  '  make testar-id3        Executa testes de ID e ID3, com evidências próprias' \
+	  '  make integrar-id3      Valida streaming, alertas, qualidade e PTAX reais' \
+	  '  make demo-id3          Consulta telemetria, janelas e alertas processados' \
+	  '  make anomalia-id3      Injeta temperatura acima do limite da M-01' \
+	  '  make falha-api-id3     Demonstra fallback PTAX sem parar serviços' \
+	  '  make parar-id3         Para só o streaming e simulador, preservando estado' \
+	  '  make atualizar-cambio-id3 Consulta PTAX e publica custos complementares' \
+	  '  make qualidade-id3     Envia registro inválido e consulta a rejeição' \
+	  '  make batch-id3         Valida DAG batch e reexecução sem duplicar' \
+	  '  make retomar-id3       Reinicia só ID3 e valida reentrega' \
+	  '  make reproduzir-id3    Ensaiar versão modificada em projeto isolado' \
+	  '  make diagramas          Regenera os cinco SVGs usando D2 e TALA' \
 	  '' \
 	  'Comercial: PYTHON_COMERCIAL, PERFIL_COMERCIAL, DADOS_COMERCIAIS, MODELO_COMERCIAL.' \
 	  'Pré-requisitos e resultados: docs/resultados/aceite-v1.md e docs/runbook.md.' \
@@ -90,6 +102,7 @@ diagramas:
 	$(D2) --layout=tala docs/diagramas/fundacao.d2 docs/diagramas/fundacao.svg
 	$(D2) --layout=tala docs/diagramas/implantacao.d2 docs/diagramas/implantacao.svg
 	$(D2) --layout=tala docs/diagramas/sd-final.d2 docs/diagramas/sd-final.svg
+	$(D2) --layout=tala docs/diagramas/entrega-3.d2 docs/diagramas/entrega-3.svg
 
 PYTHON_COMERCIAL ?= python3
 PERFIL_COMERCIAL ?= desenvolvimento
@@ -220,3 +233,44 @@ token-sd:
 
 coordenacao-sd-final:
 	$(PYTHON_K8S) -m scripts.validar_entrega_sd coordenacao
+
+COMPOSE_ID3 = $(COMPOSE_SD) -f docker-compose.yml -f infra/compose.id3.yaml --profile id --profile id3
+.PHONY: subir-id3 testar-id3 integrar-id3 demo-id3 anomalia-id3 falha-api-id3 parar-id3
+subir-id3:
+	$(COMPOSE_SD) --profile id build spark
+	$(COMPOSE_ID3) build streaming-id3
+	$(COMPOSE_ID3) up -d mongodb seaweedfs kafka kafka-ui mongo-express spark postgres-airflow airflow-init airflow airflow-scheduler kafka-id3-init streaming-id3 simulador-id3 portal
+
+testar-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 env PYTHONPATH=.:pipelines python -m pytest -q industrial/testes industrial/id3/testes tests/test_fundacao.py --junitxml=/evidencias/junit-id3.xml
+
+integrar-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 python -m industrial.id3.validar
+
+demo-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 python -c "import json,urllib.request; print(json.dumps(json.load(urllib.request.urlopen('http://localhost:8000/painel')),ensure_ascii=False,indent=2))"
+
+anomalia-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 python -c "import json,urllib.request; print(json.dumps(json.load(urllib.request.urlopen(urllib.request.Request('http://localhost:8000/anomalia',data=b'{}'))),ensure_ascii=False,indent=2))"
+
+falha-api-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 python -c "import json,urllib.request; print(json.dumps(json.load(urllib.request.urlopen(urllib.request.Request('http://localhost:8000/cambio?falha=true',data=b'{}'),timeout=45)),ensure_ascii=False,indent=2))"
+
+parar-id3:
+	$(COMPOSE_ID3) stop simulador-id3 streaming-id3
+
+.PHONY: atualizar-cambio-id3 qualidade-id3 batch-id3 retomar-id3 reproduzir-id3
+atualizar-cambio-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 python -c "import json,urllib.request; print(json.dumps(json.load(urllib.request.urlopen(urllib.request.Request('http://localhost:8000/cambio',data=b'{}'),timeout=45)),ensure_ascii=False,indent=2))"
+
+qualidade-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 python -m industrial.id3.validar --apenas-invalido
+
+batch-id3:
+	$(COMPOSE_ID3) exec -T streaming-id3 python -m industrial.id3.batch
+
+retomar-id3:
+	python3 scripts/retomar_id3.py
+
+reproduzir-id3:
+	python3 scripts/reproduzir_id3.py

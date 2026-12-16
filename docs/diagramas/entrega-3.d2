@@ -1,0 +1,42 @@
+vars: {d2-config: {layout-engine: tala; theme-id: 0; dark-theme-id: 200; pad: 24}}
+direction: down
+style.fill: transparent
+classes: {
+  componente: {style: {fill: "#E5F2E8"; stroke: "#7DA78A"; font-color: "#23452E"; border-radius: 10; stroke-width: 1; font-size: 17}}
+  grupo: {label.near: top-center; style: {fill: "#EFF6FD"; stroke: "#6E9BCA"; font-color: "#245383"; border-radius: 16; stroke-width: 1}}
+}
+fontes: "Fontes industriais" {
+  class: grupo
+  simulador: "3 fábricas · 7 máquinas\n4 sensores · semente e taxa" {class: componente}
+  catalogo: "MongoDB\nIdentificação e limites" {class: componente}
+}
+fluxo: "Streaming local · ID3" {
+  class: grupo
+  kafka: "Kafka · telemetria\nChave por máquina" {class: componente}
+  spark: "Spark Structured Streaming\nBronze → validação → Silver" {class: componente}
+  alertas: "Alertas por sensor\nMongoDB + Kafka" {class: componente}
+  janelas: "Janelas de 1 minuto\nWatermark de 2 minutos" {class: componente}
+  kafka -> spark
+  spark -> alertas: "fora da faixa"
+  spark -> janelas: "medidas na faixa"
+}
+custos: "Batch e fonte externa" {
+  class: grupo
+  batch: "Airflow · Spark\nBronze → Silver → Gold v1" {class: componente}
+  ptax: "BCB · PTAX venda\nRetry · limite · cache" {class: componente}
+  complemento: "Custos complementares\nGold v1 preservada" {class: componente}
+  batch -> complemento
+  ptax -> complemento
+}
+portal: "Portal · Monitoramento Industrial\nTelemetria · janelas · alertas · qualidade · PTAX" {class: componente}
+persistencia: "SeaweedFS + MongoDB + checkpoints locais\nDados e evidências independentes dos snapshots históricos" {class: componente}
+fontes.simulador -> fluxo.kafka
+fontes.catalogo -> fluxo.spark
+fluxo.alertas -> portal
+fluxo.janelas -> portal
+custos.complemento -> portal
+fluxo.spark -> persistencia: "brutos e validados"
+portal -> persistencia: "consulta" {style.stroke-dash: 3}
+legenda: "Verde: implementado e validado localmente · entrega ao menos uma vez com deduplicação lógica" {
+  style: {fill: transparent; stroke: transparent; font-color: "#687587"; font-size: 13}
+}

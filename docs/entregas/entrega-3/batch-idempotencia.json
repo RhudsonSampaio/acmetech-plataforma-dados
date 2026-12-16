@@ -1,0 +1,93 @@
+{
+  "executado_em": "2026-12-16T02:22:36.396054+00:00",
+  "dag": "acmetech_industrial_id3",
+  "primeira": {
+    "run_id": "id3-c252cfa65a654517984fc657b33970e4",
+    "estado": "success",
+    "tempo_s": 9.277919339001528,
+    "tarefas": [
+      {
+        "task_id": "bronze",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:21.678588+00:00",
+        "end_date": "2026-12-16T02:22:22.488369+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "silver",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:23.337200+00:00",
+        "end_date": "2026-12-16T02:22:23.761052+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "gold",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:24.425397+00:00",
+        "end_date": "2026-12-16T02:22:24.890785+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "validar",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:25.654614+00:00",
+        "end_date": "2026-12-16T02:22:26.656682+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "ptax",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:27.779225+00:00",
+        "end_date": "2026-12-16T02:22:28.090170+00:00",
+        "try_number": 1
+      }
+    ]
+  },
+  "reexecucao": {
+    "run_id": "id3-a19821b4330d4a1fb8a03d6b318c068f",
+    "estado": "success",
+    "tempo_s": 6.606072453003435,
+    "tarefas": [
+      {
+        "task_id": "bronze",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:30.445745+00:00",
+        "end_date": "2026-12-16T02:22:30.885675+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "silver",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:31.562244+00:00",
+        "end_date": "2026-12-16T02:22:31.785053+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "gold",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:32.149540+00:00",
+        "end_date": "2026-12-16T02:22:32.334340+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "ptax",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:34.407312+00:00",
+        "end_date": "2026-12-16T02:22:34.806476+00:00",
+        "try_number": 1
+      },
+      {
+        "task_id": "validar",
+        "state": "success",
+        "start_date": "2026-12-16T02:22:33.268775+00:00",
+        "end_date": "2026-12-16T02:22:33.517250+00:00",
+        "try_number": 1
+      }
+    ]
+  },
+  "objetos_antes": 22,
+  "objetos_depois": 22,
+  "inventario_identico": true,
+  "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+  "objetos_historicos_preservados": 71
+}

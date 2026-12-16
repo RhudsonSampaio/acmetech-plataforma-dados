@@ -10,9 +10,9 @@ Consolidar telemetria industrial, catálogo operacional e custos diretos para pr
 | --- | --- | --- |
 | 24/11/2026 — Entrega 1 | Fundação: catálogo, armazenamento e ingestão Bronze | Entregue |
 | 08/12/2026 — Entrega 2 | Spark, Silver, Gold, Airflow e dashboard | [Validada localmente](../entregas/entrega-2.md) |
-| 17/12/2026 — Entrega 3 | Streaming, alertas, API externa e qualidade | Pendente |
+| 17/12/2026 — Entrega 3 | Streaming, alertas, API externa e qualidade | Implementação validada; relatório/submissão pendentes |
 
-Preservar os dados brutos, aplicar regras de qualidade nas transformações, associar medições aos metadados operacionais e publicar custos com unidades e período de referência definidos. A API externa e a fonte de streaming ainda precisam ser especificadas.
+Preservar os dados brutos, aplicar regras de qualidade nas transformações, associar medições aos metadados operacionais e publicar custos com unidades e período de referência definidos. Kafka industrial e PTAX/BCB foram implementados na Entrega 3, com evidências próprias.
 
 ## Expansão industrial e comercial
 
@@ -31,11 +31,11 @@ Essa evolução não altera o escopo da Entrega 1, os dados cadastrados ou as da
 - **Processamento distribuído e orquestração:** Spark executará transformações; Airflow coordenará dependências, execução e retentativas.
 - **Streaming:** processamento contínuo exige regras para tempo de evento, atraso, duplicação e ordenação.
 
-## Distribuição e portabilidade — planejadas
+## Distribuição e portabilidade
 
-Conforme o [ADR-003](../adr/003-portabilidade-e-implantacao-aws.md), cada fábrica terá produtores IoT logicamente independentes, executáveis no mesmo host, e o processamento analítico será centralizado. Kafka transportará telemetria com fábrica, máquina, origem, evento e tempo identificados; definir esquema, particionamento, retenção e tratamento de reentregas sem pressupor idempotência da Bronze.
+Conforme o [ADR-003](../adr/003-portabilidade-e-implantacao-aws.md), o processamento analítico é centralizado. O simulador de ID3 identifica as três fábricas em um container; processos fisicamente independentes por fábrica não foram ensaiados. Kafka transporta telemetria com fábrica, máquina, origem, evento e tempo identificados, em tópicos industriais próprios; checkpoints e deduplicação lógica complementam a Bronze.
 
-Executar Spark e Airflow em containers locais, com SeaweedFS como lakehouse e MongoDB como catálogo. Compose organiza os serviços; Kubernetes local com kind compõe os experimentos integrados. Preservar compatibilidade S3, configuração externa e persistência, validando restauração e reconciliação dos Parquets/metadados. AWS fica fora da versão acadêmica; portabilidade futura não exige outro armazenamento agora. A Fundação original permanece preservada; o perfil `id` acrescenta processamento industrial em lote, Spark/Airflow e portal, sem implementar streaming Kafka industrial.
+Executar Spark e Airflow em containers locais, com SeaweedFS como lakehouse e MongoDB como catálogo. Compose organiza os serviços; Kubernetes local com kind compõe os experimentos integrados. Preservar compatibilidade S3, configuração externa e persistência, validando restauração e reconciliação dos Parquets/metadados. AWS fica fora da versão acadêmica; portabilidade futura não exige outro armazenamento agora. A Fundação original permanece preservada; o perfil `id` acrescenta processamento industrial em lote, Spark/Airflow e portal. O perfil adicional `id3` implementa o streaming Kafka industrial.
 
 Preservar a Entrega 2 em 08/12 e a Entrega 3 em 17/12. A meta interna de 06/12/2026 abrange a versão final integrada, incluindo Silver/Gold, Spark, Airflow, dashboard, streaming, alertas, API externa e qualidade. Manter o requisito de integração externa com tratamento de indisponibilidade e alternativa local reproduzível. Na evolução de streaming, medir atraso, duplicatas, continuidade entre fábricas e recuperação; integrar evidências ao Prometheus/Grafana quando disponíveis.
 
@@ -45,7 +45,7 @@ Centralizar execução de pipelines, testes e demonstrações no Makefile, adici
 
 O gerador comercial e o pipeline de aceite offline já estão implementados na [primeira etapa de SD](../resultados/aceite-v1.md), com dados Parquet de desenvolvimento/experimental. O Checkpoint 2 também publica os Parquets no SeaweedFS por versão/perfil/instância, com manifesto e reconciliação de hashes, e mantém Kafka comercial separado da futura telemetria. [Reprodução e evidências](../entregas/checkpoint-2.md). Essa evidência de SD validou a elegibilidade comercial sem dimensionar filiais. A Entrega 2 posteriormente parametriza recursos e capacidade como hipóteses industriais sintéticas. A triagem sintética da matriz registra inclusive excedentes; os contratos de custo/capacidade, a telemetria por unidade e Silver/Gold estão implementados na evolução de ID, sem recalibrar o modelo comercial v1.
 
-## Implementação existente
+## Implementação da Entrega 2 preservada
 
 - Fundação preservada: catálogo legado, três máquinas originais, custos e Parquets anteriores.
 - [Cenário industrial](../../configs/industrial-v1.json): três fábricas, sete recursos, quatro sensores por máquina, produtividade, eficiência, horas, tarifas, custos, CIF e câmbio sintéticos.
@@ -62,8 +62,8 @@ Na validação local, 23 testes industriais/Fundação e os 53 anteriores passar
 1. Preservar a Entrega 2 validada e seus contratos; congelar versões antes dos experimentos de OS.
 2. Calibrar demanda/carteiras e avaliar cenários de câmbio, custos e gargalos, distinguindo hipóteses sintéticas de capacidade real.
 3. Avaliar, antes de OS, eventual versão comercial de aceite compatível com cliente cativo intragrupo, sem alterar o modelo v1 preservado.
-4. Implementar streaming industrial definitivo com produtores independentes, tópicos e contratos próprios, tratamento de atraso, duplicatas e recuperação.
-5. Implementar alertas e integração com API externa, preservando reprodução local e tratamento de indisponibilidade.
+4. Revisar o relatório final com as evidências da Entrega 3; o simulador único identifica cada fábrica, sem simular falha física independente por unidade.
+5. Ensaiar a apresentação e gravar o vídeo de contingência; revisar PDFs antes da tag e da submissão.
 6. Ampliar qualidade, atualidade, backup/restauração, observabilidade e experimentos de escalabilidade conforme os próximos marcos.
 
 Dependências e critérios no [roadmap](../roadmap.md). A meta interna de 06/12/2026 e os prazos oficiais permanecem preservados.
@@ -77,3 +77,15 @@ A [etapa de OS](../entregas/otimizacao-de-sistemas.md) congela a Gold da Entrega
 ## Compatibilidade com a entrega final de SD
 
 A [entrega final de SD](../entregas/sd-final.md), validada em 13/12, executa inferência e lotes comerciais em kind isolado, com dados próprios e Prometheus/Grafana. O Compose de ID, o catálogo, os Parquets, a Gold e o portal permanecem preservados. As regressões industriais são executadas novamente sem reprocessar os lotes históricos. O monitoramento implementado cobre os serviços comerciais; não antecipa o streaming, a API externa ou os alertas de anomalias industriais previstos para 17/12.
+
+## Entrega 3 — streaming, alertas e PTAX
+
+O [fluxo implementado](../diagramas/entrega-3.svg) utiliza Spark Structured Streaming 3.5.5/Scala 2.12.18, conector Kafka 3.5.5 preparado no build, Kafka 3.9.0 e o catálogo industrial existente. Um simulador parametrizável produz sete eventos por rodada, com quatro medições por máquina. Tópicos de telemetria e alertas têm três partições, chave por máquina e retenção de sete dias; o tópico comercial permanece independente.
+
+A Bronze guarda bytes originais, chave, partição, offset e horário de ingresso em Parquet por data. Schema, tipos, referências e temporalidade antecedem a Silver. Anomalia operacional é uma leitura estruturalmente válida: gera alerta antes de ser excluída das médias. MongoDB persiste deduplicação por evento/sensor, quarentena, alertas, qualidade e janelas; checkpoints e arquivos intermediários persistem fora do ciclo dos containers. A entrega é ao menos uma vez, com deduplicação lógica, sem transação distribuída entre Kafka, S3 e MongoDB.
+
+A segunda consulta aplica janelas fixas de 60 s, watermark de 120 s e atualização incremental. Atrasos excessivos permanecem na Bronze/Silver e são descartados apenas da agregação pelo Spark. Eventos dentro da tolerância podem atualizar a janela. O gabarito não integra o evento nem o detector; os resultados do ensaio finito e os denominadores estão em [avaliação de alertas](../entregas/entrega-3/avaliacao-alertas.json).
+
+A PTAX oficial fornece USD/BRL de venda, com separação de referência, publicação e consulta. A seleção respeita o corte industrial de 05/12/2026 00:00 UTC. Timeout de 5 s, três tentativas, backoff, limite local de uma requisição por segundo, `Retry-After` e cache persistente por data preservam o funcionamento em falhas. A fórmula cambial da Entrega 2 é reutilizada em dados complementares; nenhuma cotação nem custo sintético anterior é substituído.
+
+[Resumo técnico e evidências atuais](../entregas/entrega-3/resumo.md). Os números da Entrega 2 acima são históricos; suas 41 rejeições não correspondem aos alertas de ID3. A revisão do relatório acadêmico, apresentação, vídeo, Canvas e tag permanece pendente.

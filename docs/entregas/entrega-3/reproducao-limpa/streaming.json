@@ -1,0 +1,150 @@
+{
+  "situacao": "ativo",
+  "atualizado_em": "2026-12-16T02:41:23.511912+00:00",
+  "consultas": [
+    {
+      "nome": "bronze_silver_alertas",
+      "id": "ed5f9202-0461-4383-9bf2-2f9d23314e74",
+      "ativa": true,
+      "status": {
+        "message": "Waiting for next trigger",
+        "isDataAvailable": true,
+        "isTriggerActive": false
+      },
+      "progresso": {
+        "id": "ed5f9202-0461-4383-9bf2-2f9d23314e74",
+        "runId": "511e5fae-30c9-4fa2-b1df-1453c592c79e",
+        "name": "bronze_silver_alertas",
+        "timestamp": "2026-12-16T02:41:20.000Z",
+        "batchId": 24,
+        "numInputRows": 16,
+        "inputRowsPerSecond": 3.2,
+        "processedRowsPerSecond": 13.201320132013201,
+        "durationMs": {
+          "addBatch": 1171,
+          "commitOffsets": 14,
+          "getBatch": 1,
+          "latestOffset": 4,
+          "queryPlanning": 3,
+          "triggerExecution": 1212,
+          "walCommit": 18
+        },
+        "stateOperators": [],
+        "sources": [
+          {
+            "description": "KafkaV2[Subscribe[acmetech.industrial.telemetria.v1]]",
+            "startOffset": {
+              "acmetech.industrial.telemetria.v1": {
+                "2": 112,
+                "1": 140,
+                "0": 0
+              }
+            },
+            "endOffset": {
+              "acmetech.industrial.telemetria.v1": {
+                "2": 116,
+                "1": 144,
+                "0": 0
+              }
+            },
+            "latestOffset": {
+              "acmetech.industrial.telemetria.v1": {
+                "2": 116,
+                "1": 144,
+                "0": 0
+              }
+            },
+            "numInputRows": 16,
+            "inputRowsPerSecond": 3.2,
+            "processedRowsPerSecond": 13.201320132013201,
+            "metrics": {
+              "avgOffsetsBehindLatest": "0.0",
+              "maxOffsetsBehindLatest": "0",
+              "minOffsetsBehindLatest": "0"
+            }
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      "erro": null
+    },
+    {
+      "nome": "janelas_industriais",
+      "id": "987603ca-f193-4c5e-850f-0311c7acf8fa",
+      "ativa": true,
+      "status": {
+        "message": "Waiting for next trigger",
+        "isDataAvailable": true,
+        "isTriggerActive": false
+      },
+      "progresso": {
+        "id": "987603ca-f193-4c5e-850f-0311c7acf8fa",
+        "runId": "b1aba6c3-c1b5-4d73-b097-3ab220a37b80",
+        "name": "janelas_industriais",
+        "timestamp": "2026-12-16T02:41:20.000Z",
+        "batchId": 22,
+        "numInputRows": 31,
+        "inputRowsPerSecond": 6.2,
+        "processedRowsPerSecond": 26.11625947767481,
+        "durationMs": {
+          "addBatch": 1096,
+          "commitOffsets": 15,
+          "getBatch": 5,
+          "latestOffset": 20,
+          "queryPlanning": 28,
+          "triggerExecution": 1187,
+          "walCommit": 21
+        },
+        "eventTime": {
+          "avg": "2026-12-16T02:41:13.156Z",
+          "max": "2026-12-16T02:41:13.218Z",
+          "min": "2026-12-16T02:41:12.604Z",
+          "watermark": "2026-12-16T02:39:08.211Z"
+        },
+        "stateOperators": [
+          {
+            "operatorName": "stateStoreSave",
+            "numRowsTotal": 84,
+            "numRowsUpdated": 28,
+            "allUpdatesTimeMs": 19,
+            "numRowsRemoved": 0,
+            "allRemovalsTimeMs": 4,
+            "commitTimeMs": 31,
+            "memoryUsedBytes": 32880,
+            "numRowsDroppedByWatermark": 0,
+            "numShufflePartitions": 2,
+            "numStateStoreInstances": 2,
+            "customMetrics": {
+              "loadedMapCacheHitCount": 88,
+              "loadedMapCacheMissCount": 0,
+              "stateOnCurrentVersionSizeBytes": 25328
+            }
+          }
+        ],
+        "sources": [
+          {
+            "description": "FileStreamSource[file:/estado/silver]",
+            "startOffset": {
+              "logOffset": 21
+            },
+            "endOffset": {
+              "logOffset": 22
+            },
+            "latestOffset": null,
+            "numInputRows": 31,
+            "inputRowsPerSecond": 6.2,
+            "processedRowsPerSecond": 26.11625947767481
+          }
+        ],
+        "sink": {
+          "description": "ForeachBatchSink",
+          "numOutputRows": -1
+        }
+      },
+      "erro": null
+    }
+  ]
+}

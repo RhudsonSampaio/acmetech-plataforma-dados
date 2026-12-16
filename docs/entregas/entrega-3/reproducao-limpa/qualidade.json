@@ -1,0 +1,20 @@
+{
+  "escopo": "global, eventos Kafka",
+  "recebidos": 260,
+  "aceitos": 257,
+  "rejeitados": 2,
+  "duplicados": 1,
+  "atrasados": 1,
+  "leituras_anomalas": 33,
+  "reconciliado": true,
+  "motivos_rejeicao": [
+    {
+      "_id": "temp_c:value_error",
+      "quantidade": 1
+    },
+    {
+      "_id": "referencia_cadastral_divergente",
+      "quantidade": 1
+    }
+  ]
+}

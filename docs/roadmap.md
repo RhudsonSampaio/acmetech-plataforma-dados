@@ -76,7 +76,7 @@ Diretriz definitiva: [ADR-003](adr/003-portabilidade-e-implantacao-aws.md). O [d
 - [x] Registrar componentes, persistência, portabilidade e critérios de validação no ADR e no diagrama.
 - [ ] Implementar produtores IoT por unidade, com identificação de fábrica, máquina, origem e evento; preservar o cadastro original.
 - [x] Implementar Kafka/KRaft local para lotes comerciais, com contratos, correlação, confirmação após persistência, reentrega e recuperação validados no Checkpoint 2.
-- [ ] Implementar tópicos e contratos próprios de telemetria industrial; Kafka comercial não conclui o streaming de ID.
+- [x] Implementar tópicos e contrato próprios de telemetria industrial em ID3; Kafka comercial permanece separado.
 - [ ] Containerizar os serviços restantes e versionar dependências/imagens; externalizar configuração e credenciais, sem segredos no código.
 - [x] Publicar e reconciliar Parquet/manifestos comerciais e industriais no SeaweedFS, usando API S3, com versões independentes e Silver/Gold industriais validadas. A portabilidade fora do ambiente atual não foi ensaiada.
 - [ ] Definir volumes, offsets, backups, restauração e retenção; verificar idempotência após falhas.
@@ -199,18 +199,27 @@ A reprodução histórica mantém o simulador legado. Idempotência e taxa de an
 
 **Critérios de validação:** `make testar-sd-final`, `make regredir-compose-sd-final`, `make validar-sd-final`, `make carga-sd-final` e `make falhas-sd-final`. Registrar tempos, códigos HTTP, réplicas, offsets e hashes. Resultados não constituem SLA ou tolerância à perda de host físico.
 
-**Limites:** um computador, MongoDB/broker únicos e certificado autoassinado. O ensaio consolidado observou uma resposta 503 em 35.663 chamadas; a causa exata permanece em acompanhamento, sem declaração de SLA. O incidente de espaço na partição Docker interrompeu um ensaio; a recuperação e a prevenção estão documentadas. Nenhum volume ou tag anterior foi excluído. Streaming industrial continua pendente na Entrega 3 de ID.
+**Limites:** um computador, MongoDB/broker únicos e certificado autoassinado. O ensaio consolidado observou uma resposta 503 em 35.663 chamadas; a causa exata permanece em acompanhamento, sem declaração de SLA. O incidente de espaço na partição Docker interrompeu um ensaio; a recuperação e a prevenção estão documentadas. Nenhum volume ou tag anterior foi excluído. O streaming industrial foi implementado posteriormente em ID3; essa evidência de SD permanece histórica.
 
 ## ID — Entrega 3, 17/12
 
-- [ ] Incorporar ingestão e processamento de streaming.
-- [ ] Implementar alertas de anomalias com regras e destinatários definidos.
-- [ ] Integrar API externa com contrato, limites de acesso e tratamento de indisponibilidade.
-- [ ] Automatizar verificações de qualidade e rastreabilidade dos dados.
+Implementação validada em 15/12/2026 (horário de São Paulo), com [evidências próprias](entregas/entrega-3/resumo.md). O prazo oficial de 17/12 e a meta interna histórica de 06/12 permanecem registrados, sem declarar que a meta anterior foi cumprida.
 
-**Dependências:** Entrega 2, API externa selecionada e contrato de eventos. A eventual reutilização do Kafka de SD deve ter tópicos, esquemas e responsabilidades definidos; não é uma integração já implementada.
+- [x] Consumir telemetria real de Kafka com Spark Structured Streaming e preservar Bronze particionada.
+- [x] Produzir janelas de um minuto, watermark de dois minutos, checkpoints e deduplicação lógica.
+- [x] Emitir alertas por sensor, com gabarito separado, injeção ao vivo e avaliação finita.
+- [x] Consultar PTAX oficial, respeitar o corte temporal, persistir custos complementares e tratar falhas/cache.
+- [x] Validar schema, tipos, completude, referências, duplicatas, atrasos e reconciliação; registrar quarentena.
+- [x] Acrescentar Monitoramento Industrial ao portal, sem redesenhar as demais abas.
+- [x] Executar testes de ID, integração, retomada, DAG idempotente e reprodução da árvore modificada em projeto limpo.
+- [x] Preparar métricas, capturas reais, diagrama editável e roteiro em Markdown/PDF.
+- [ ] Finalizar e revisar o relatório acadêmico de 6–10 páginas, com declaração de uso de IA e evidências.
+- [ ] Ensaiar/apresentar os 12 passos, gravar contingência e conferir os PDFs finais.
+- [ ] Após revisão, incluir PDFs finais, versionar, criar `entrega-3` e submeter no Canvas.
 
-**Critérios de validação:** medir atraso entre evento e disponibilização; demonstrar eventos válidos, duplicados, fora de ordem e anômalos; verificar disparo de alertas; simular falha da API externa; registrar indicadores de completude, validade e unicidade.
+**Dependências:** Entrega 2 e configuração industrial preservadas; Kafka, MongoDB, SeaweedFS, Spark, Airflow e portal locais. Tópicos e resultados industriais independem dos comerciais. A reprodução limpa não executa nem revalida SD/OS.
+
+**Critérios comprovados:** janelas com contagem/média/máximo conferidos; atraso descartado pelo watermark nativo; duplicata e reinício sem alerta lógico adicional; VP/FP/FN/TN e latências reais; PTAX real e fallback com/sem cache; registro inválido em quarentena; DAG repetida sem alteração de objetos. Relatório final e apresentação não são declarados concluídos pela implementação.
 
 ## OS: trabalho final e artigo científico, 06/12
 

@@ -133,3 +133,16 @@ async def operacao_os(caminho: str, requisicao: RequisicaoHTTP):
             ) from erro
 
     return await asyncio.to_thread(encaminhar)
+
+
+@app.get("/api/monitoramento")
+def monitoramento(maquina: str = "", fabrica: str = "", sensor: str = ""):
+    from urllib.parse import urlencode
+
+    consulta = urlencode({"maquina": maquina, "fabrica": fabrica, "sensor": sensor})
+    url = os.getenv("URL_MONITORAMENTO", "http://streaming-id3:8000")
+    try:
+        with urlopen(url + "/painel?" + consulta, timeout=8) as resposta:
+            return json.load(resposta)
+    except (URLError, TimeoutError) as erro:
+        raise HTTPException(503, "Monitoramento indisponível. Execute make subir-id3.") from erro

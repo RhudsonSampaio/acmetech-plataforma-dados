@@ -1,0 +1,203 @@
+{
+  "metodo": "ftruncate com o MESMO tamanho l\u00f3gico, exclusivamente em arquivos tempor\u00e1rios parados; elimina pr\u00e9-aloca\u00e7\u00e3o ap\u00f3s EOF",
+  "arquivos": [
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/8.dat",
+      "bytes_logicos": 9648,
+      "sha256": "3dbe038601479a434d7470b37b4984e7c85b0deae1e7a220529f0c5b93f589ff",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 16384
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/acmetech-lake_6.dat",
+      "bytes_logicos": 133560,
+      "sha256": "8efdb429e7b3edb31b93887759f083afd088347a45036019f2fede517140fbb8",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 139264
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/acmetech-lake_4.dat",
+      "bytes_logicos": 108088,
+      "sha256": "917d09bc500f198e1e81ed5989b7da933a59040fa6dd73daccfe0a6afd1e0a36",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 114688
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/acmetech-lake_5.dat",
+      "bytes_logicos": 142808,
+      "sha256": "ecbebe1c0a0c2915897b0754ebd7a1e1fcda314a5dec47aa545f7e65f292e1b2",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 147456
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/acmetech-lake_7.dat",
+      "bytes_logicos": 111888,
+      "sha256": "3cc456f71e9cb877528671cbeebfce51a8a7b1fbd1376d11ff4413f0031241f3",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 118784
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/9.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 8192
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/acmetech-lake_1.dat",
+      "bytes_logicos": 145648,
+      "sha256": "a3ce4aa1352c9511d1612968b5f3922fdf560658a6b21f31bb4e88290ca4d7f1",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 151552
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/11.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 8192
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/acmetech-lake_3.dat",
+      "bytes_logicos": 69992,
+      "sha256": "7e7c0186eb82564d51e889b2b857044853c92403f2dc5b99191be0598eb486af",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 77824
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/12.dat",
+      "bytes_logicos": 40496,
+      "sha256": "8427f2ab9d2c834fe2f474b1ac0602452e37cfdd2094603c782fcb3294279dbb",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 45056
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/13.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 8192
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/14.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 8192
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/10.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 8192
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-232214/persistencia/seaweed/acmetech-lake_2.dat",
+      "bytes_logicos": 67944,
+      "sha256": "5adf613486157ffff50aff88df3a6da36c5ffad06d73d78afad0381057df078c",
+      "bytes_alocados_antes": 1073745920,
+      "bytes_alocados_depois": 73728
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/8.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073766400,
+      "bytes_alocados_depois": 12288
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/acmetech-lake_6.dat",
+      "bytes_logicos": 9744,
+      "sha256": "83418111569e8c7832d31b6871e38b1da8bbcc47484be19e558f38603e6f8f2d",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 16384
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/acmetech-lake_4.dat",
+      "bytes_logicos": 9736,
+      "sha256": "b7cdf1e220fd7754f0d75c4cac9477d90e1586cdf4ad71dc2d01e1bedde73106",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 16384
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/acmetech-lake_5.dat",
+      "bytes_logicos": 8872,
+      "sha256": "91c350dc686351fe32f5fb8a20bffc881020fbe7fc1d37db94285b601363da30",
+      "bytes_alocados_antes": 1073758208,
+      "bytes_alocados_depois": 16384
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/acmetech-lake_7.dat",
+      "bytes_logicos": 19488,
+      "sha256": "71f6d0b1683c410887723733f31bad46432c9b5d136aa591d99b64b3f1ee5fd4",
+      "bytes_alocados_antes": 1073758208,
+      "bytes_alocados_depois": 24576
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/9.dat",
+      "bytes_logicos": 7872,
+      "sha256": "9cfaef4aa7fc48f024aede0b659330bd3757c2ef8a29b35717115a55757d17a9",
+      "bytes_alocados_antes": 1073758208,
+      "bytes_alocados_depois": 12288
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/acmetech-lake_1.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 8192
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/11.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073766400,
+      "bytes_alocados_depois": 12288
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/acmetech-lake_3.dat",
+      "bytes_logicos": 26536,
+      "sha256": "b5a0626e8616f7bc87a5192363fe8aa4d606ee6156fbfaa756a9701c3901d265",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 32768
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/12.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073766400,
+      "bytes_alocados_depois": 12288
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/13.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073766400,
+      "bytes_alocados_depois": 12288
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/14.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073766400,
+      "bytes_alocados_depois": 12288
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/10.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073758208,
+      "bytes_alocados_depois": 8192
+    },
+    {
+      "arquivo": "acmetech-id3-limpo-20261215-233141/persistencia/seaweed/acmetech-lake_2.dat",
+      "bytes_logicos": 8,
+      "sha256": "35be322d094f9d154a8aba4733b8497f180353bd7ae7b0a15f90b586b549f28b",
+      "bytes_alocados_antes": 1073754112,
+      "bytes_alocados_depois": 8192
+    }
+  ],
+  "bytes_liberados": 30063988736,
+  "conteudos_e_tamanhos_preservados": true
+}

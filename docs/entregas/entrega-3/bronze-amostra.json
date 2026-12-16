@@ -1,0 +1,31 @@
+{
+  "objeto": "bronze/industrial/streaming/v1/ano=2026/mes=12/dia=16/6f475000fc3f2e1bb71c75a2f91ab38ac2e635b5a0a6f34033212740e2ecef94.parquet",
+  "sha256": "673208d9b67ef07bd84f8ac92e5db422015cd32a829c2e83cd0dd5475255acdc",
+  "linhas_no_arquivo": 7,
+  "tipo_timestamp": "LogAppendTime (broker)",
+  "amostra": {
+    "topico": "acmetech.industrial.telemetria.v1",
+    "particao": 1,
+    "offset": 938,
+    "tipo_timestamp_kafka": 1,
+    "chave_base64": "TS0wMw==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDMiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMzAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiNzkzZGE1NzJhMTNiZTAyYThkYWY3ZDg2YjQ3MjgzZmZkOGEyNTljNTY3YzJhNzI2ZDJkZTJhODAxYTBkMjlmNCIsICJleGVjdWNhb19pZCI6ICJjb250aW51by12MSIsICJvcmlnZW0iOiAic2ltdWxhZG9yLXN0cmVhbWluZzpNQVRSSVoiLCAidmVyc2FvX2VzcXVlbWEiOiAiaW5kdXN0cmlhbC0xLjAuMCIsICJ0aW1lc3RhbXBfZXZlbnRvIjogIjIwMjYtMTItMTZUMDI6MzI6MzAuMzMxMTYxKzAwOjAwIiwgInRlbXBfYyI6IDQ3LjQ4OTQsICJ2aWJyYWNhb19tbXMiOiA0LjM2NDEsICJwcmVzc2FvX2JhciI6IDYuMzAxOCwgImNvbnN1bW9fa3ciOiAyNS44MDEzfQ==",
+    "recebido_em": "2026-12-16T02:32:30.335000+00:00",
+    "evento_decodificado": {
+      "maquina_id": "M-03",
+      "unidade_fabril_id": "MATRIZ",
+      "sku": "SKU-300",
+      "dataset_id": "2bf2f8a5340ecba2d33e879afb7a0641816feb7a70a0ae06573e909ac012a114",
+      "evento_id": "793da572a13be02a8daf7d86b47283ffd8a259c567c2a726d2de2a801a0d29f4",
+      "execucao_id": "continuo-v1",
+      "origem": "simulador-streaming:MATRIZ",
+      "versao_esquema": "industrial-1.0.0",
+      "timestamp_evento": "2026-12-16T02:32:30.331161+00:00",
+      "temp_c": 47.4894,
+      "vibracao_mms": 4.3641,
+      "pressao_bar": 6.3018,
+      "consumo_kw": 25.8013
+    }
+  },
+  "arquivos_streaming_no_instante": 175
+}

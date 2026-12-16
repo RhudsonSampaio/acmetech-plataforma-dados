@@ -1,0 +1,86 @@
+[
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMTAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiYzg1ZGY3ZDZhNGU3ZjhiZmM1OGFmM2RmMzI2MGRhZWYzMWFkMGZiNzg3YTVkZDJiM2UxNmNlYmMyM2FkNzYzZSIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS0xNTQ4MTQyMzYxNjQiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjE3OjU3LjEwMjA3NyswMDowMCIsICJ0ZW1wX2MiOiAibmFvX251bWVyaWNvIiwgInZpYnJhY2FvX21tcyI6IDYuNTIyMiwgInByZXNzYW9fYmFyIjogOS41MTEyLCAiY29uc3Vtb19rdyI6IDU1LjY1NTN9",
+    "evento_id": null,
+    "lote_id": "5d764f9032bd953dddbf1f35ed194ccbca6112a14d36d4ee0f08cac83b96c470",
+    "motivos": [
+      "temp_c:value_error"
+    ],
+    "offset": 85,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:17:57.102000+00:00",
+    "situacao": "rejeitado",
+    "topico": "acmetech.industrial.telemetria.v1"
+  },
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMzAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiMmJiZTNjNDZiZWQwM2I3YTE0NzkyZTAwZWNmMDY1NjRiOThlYmRhMzNiYzU1MWM0YWYwODUzMzg5NTNjZmI1YyIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS0xNTQ4MTQyMzYxNjQiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjE3OjU3LjEwMjExMiswMDowMCIsICJ0ZW1wX2MiOiA5Ni44Nzc5LCAidmlicmFjYW9fbW1zIjogNS42NDM3LCAicHJlc3Nhb19iYXIiOiA4LjA5MzIsICJjb25zdW1vX2t3IjogNDAuNTYzMn0=",
+    "evento_id": "2bbe3c46bed03b7a14792e00ecf06564b98ebda33bc551c4af085338953cfb5c",
+    "lote_id": "5d764f9032bd953dddbf1f35ed194ccbca6112a14d36d4ee0f08cac83b96c470",
+    "motivos": [
+      "referencia_cadastral_divergente"
+    ],
+    "offset": 86,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:17:57.102000+00:00",
+    "situacao": "rejeitado",
+    "topico": "acmetech.industrial.telemetria.v1"
+  },
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMTAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiOTE3ZTlkMTJlODc5NzM5ZGFmNjM4MWI5NWJkNTk4YmM3ZjRhZTZiMzNlNTkyZjQwNDA0ZjFiMzg5YWZjOWI0MyIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS0yMmU5YzEzMjZjOTAiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjE5OjI2LjgwMzU5NCswMDowMCIsICJ0ZW1wX2MiOiAibmFvX251bWVyaWNvIiwgInZpYnJhY2FvX21tcyI6IDcuNTk0MiwgInByZXNzYW9fYmFyIjogNy44NjA0LCAiY29uc3Vtb19rdyI6IDQ4LjY5NjV9",
+    "evento_id": null,
+    "lote_id": "6d80f915e1be270b797656f9fc63501c9465a6e4165070020838fd6120f386b4",
+    "motivos": [
+      "temp_c:value_error"
+    ],
+    "offset": 179,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:19:26.803000+00:00",
+    "situacao": "rejeitado",
+    "topico": "acmetech.industrial.telemetria.v1"
+  },
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMzAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiM2VhMDliYTZjZTIzY2RiOWUxMjcyMDIyOGVkM2ViMjNmNjdhNGM2Y2I0N2U1YTc0Y2RiOWI4MjFlYzFjYWI1OSIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS0yMmU5YzEzMjZjOTAiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjE5OjI2LjgwMzYzMyswMDowMCIsICJ0ZW1wX2MiOiA5Ny4wOTMyLCAidmlicmFjYW9fbW1zIjogNi4zMTU0LCAicHJlc3Nhb19iYXIiOiA3LjcyNzgsICJjb25zdW1vX2t3IjogNDcuNTY3MX0=",
+    "evento_id": "3ea09ba6ce23cdb9e12720228ed3eb23f67a4c6cb47e5a74cdb9b821ec1cab59",
+    "lote_id": "6d80f915e1be270b797656f9fc63501c9465a6e4165070020838fd6120f386b4",
+    "motivos": [
+      "referencia_cadastral_divergente"
+    ],
+    "offset": 180,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:19:26.803000+00:00",
+    "situacao": "rejeitado",
+    "topico": "acmetech.industrial.telemetria.v1"
+  },
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMTAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiMGJmM2IzM2I5MjViNmZjMWFiYmMwNjRjOGM5YjFiODliNzgzNjJjNzg2MWZmZjM1YWM1ZTdmMDZlMGNmZGJkOCIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS1lZTRiMDhhZTE1ZWIiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjIxOjExLjk5MzgyMSswMDowMCIsICJ0ZW1wX2MiOiAibmFvX251bWVyaWNvIiwgInZpYnJhY2FvX21tcyI6IDcuNjA4MSwgInByZXNzYW9fYmFyIjogOC41MTY3LCAiY29uc3Vtb19rdyI6IDQzLjAwMTV9",
+    "evento_id": null,
+    "lote_id": "4f4afd4bfb3c0db7e3108a00db23c69263cdffb91f834f0bbef87d0c9b99d00e",
+    "motivos": [
+      "temp_c:value_error"
+    ],
+    "offset": 286,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:21:11.993000+00:00",
+    "situacao": "rejeitado",
+    "topico": "acmetech.industrial.telemetria.v1"
+  },
+  {
+    "chave_base64": "TS0wMQ==",
+    "conteudo_base64": "eyJtYXF1aW5hX2lkIjogIk0tMDEiLCAidW5pZGFkZV9mYWJyaWxfaWQiOiAiTUFUUklaIiwgInNrdSI6ICJTS1UtMzAwIiwgImRhdGFzZXRfaWQiOiAiMmJmMmY4YTUzNDBlY2JhMmQzM2U4NzlhZmI3YTA2NDE4MTZmZWI3YTcwYTBhZTA2NTczZTkwOWFjMDEyYTExNCIsICJldmVudG9faWQiOiAiYzc1ZTRiZGM1YjM3ZGMwMjY5YTExOTE0YTNmYWQyYTE1N2MyMDkyYjA2ODgxYjRhYjc3MzEwZTFjMmQyN2Y3ZSIsICJleGVjdWNhb19pZCI6ICJjb250cm9sZS1lZTRiMDhhZTE1ZWIiLCAib3JpZ2VtIjogInNpbXVsYWRvci1zdHJlYW1pbmc6TUFUUklaIiwgInZlcnNhb19lc3F1ZW1hIjogImluZHVzdHJpYWwtMS4wLjAiLCAidGltZXN0YW1wX2V2ZW50byI6ICIyMDI2LTEyLTE2VDAyOjIxOjExLjk5Mzg1NiswMDowMCIsICJ0ZW1wX2MiOiA4NS4zOTc4LCAidmlicmFjYW9fbW1zIjogNy4wMTk2LCAicHJlc3Nhb19iYXIiOiA3Ljc1MDcsICJjb25zdW1vX2t3IjogNDguOTcxMX0=",
+    "evento_id": "c75e4bdc5b37dc0269a11914a3fad2a157c2092b06881b4ab77310e1c2d27f7e",
+    "lote_id": "4f4afd4bfb3c0db7e3108a00db23c69263cdffb91f834f0bbef87d0c9b99d00e",
+    "motivos": [
+      "referencia_cadastral_divergente"
+    ],
+    "offset": 287,
+    "particao": 2,
+    "recebido_em": "2026-12-16T02:21:11.993000+00:00",
+    "situacao": "rejeitado",
+    "topico": "acmetech.industrial.telemetria.v1"
+  }
+]
