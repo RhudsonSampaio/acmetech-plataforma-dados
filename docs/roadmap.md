@@ -213,9 +213,9 @@ Implementação validada em 15/12/2026 (horário de São Paulo), com [evidência
 - [x] Acrescentar Monitoramento Industrial ao portal, sem redesenhar as demais abas.
 - [x] Executar testes de ID, integração, retomada, DAG idempotente e reprodução da árvore modificada em projeto limpo.
 - [x] Preparar métricas, capturas reais, diagrama editável e roteiro em Markdown/PDF.
-- [ ] Finalizar e revisar o relatório acadêmico de 6–10 páginas, com declaração de uso de IA e evidências.
-- [ ] Ensaiar/apresentar os 12 passos, gravar contingência e conferir os PDFs finais.
-- [ ] Após revisão, incluir PDFs finais, versionar, criar `entrega-3` e submeter no Canvas.
+- [x] Finalizar e revisar o relatório acadêmico de 6–10 páginas, com declaração de uso de IA e evidências.
+- [x] Revisar PDFs finais, versionar e criar a tag `entrega-3`.
+- [ ] Ensaiar/apresentar os 12 passos, gravar vídeo de contingência e submeter no Canvas.
 
 **Dependências:** Entrega 2 e configuração industrial preservadas; Kafka, MongoDB, SeaweedFS, Spark, Airflow e portal locais. Tópicos e resultados industriais independem dos comerciais. A reprodução limpa não executa nem revalida SD/OS.
 

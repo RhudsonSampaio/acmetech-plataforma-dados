@@ -284,4 +284,4 @@ docker compose -f docker-compose.yml -f infra/compose.id3.yaml --profile id --pr
 docker compose exec -T mongodb mongosh --quiet --username "$USUARIO_MONGO" --password "$SENHA_MONGO" --authenticationDatabase admin --eval 'db.getSiblingDB("acmetech").industrial_maquinas.findOne({maquina_id:"M-01"})'
 ```
 
-O segundo comando exige variáveis exportadas no terminal; use as credenciais locais do `.env`, sem registrá-las em evidências. Consulte [resumo e limitações](entregas/entrega-3/resumo.md) e [roteiro de apresentação](entregas/entrega-3/roteiro-demonstracao.md). O relatório final, a apresentação, o vídeo, a submissão e a tag `entrega-3` permanecem pendentes de revisão.
+O segundo comando exige variáveis exportadas no terminal; use as credenciais locais do `.env`, sem registrá-las em evidências. Consulte [resumo e limitações](entregas/entrega-3/resumo.md) e [roteiro de apresentação](entregas/entrega-3/roteiro-demonstracao.md). O relatório final e o roteiro estão revisados e versionados na tag `entrega-3`; apresentação ao vivo, vídeo de contingência e envio no Canvas permanecem pendentes.

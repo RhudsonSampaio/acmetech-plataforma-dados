@@ -1,10 +1,10 @@
 # Entrega 3 — Integração de Dados II
 
-Responsável acadêmico: **Rhudson Douglas Mota Sampaio**, matrícula **860221**, PUC Minas. Prazo oficial: **17/12/2026**. Execuções em 15/12/2026, horário de São Paulo; timestamps das evidências em UTC, já em 16/12. Revisão de partida: `9e71c0d599d72b3a412e6ca0da386819c2e24042`. As alterações permanecem locais: **sem commit, push, tag ou Canvas**.
+Responsável acadêmico: **Rhudson Douglas Mota Sampaio**, matrícula **860221**, PUC Minas. Prazo oficial: **17/12/2026**. Execuções em 15/12/2026, horário de São Paulo; timestamps das evidências em UTC, já em 16/12. A implementação de ID3 partiu de `9e71c0d599d72b3a412e6ca0da386819c2e24042`, foi consolidada em `9f110fa` e teve relatório, roteiro e documentação revisados para a tag `entrega-3`; apresentação ao vivo, vídeo de contingência e submissão no Canvas permanecem pendentes.
 
 ## Resumo e situação
 
-A plataforma passa a consumir telemetria industrial real do Kafka com duas consultas Spark Structured Streaming: Bronze/Silver/alertas e agregações por janela. O simulador cobre três fábricas, sete máquinas e 28 sensores por rodada. A aba Monitoramento Industrial apresenta dados efetivamente processados. A API oficial PTAX enriquece custos complementares, preservando a Gold v1. Foram aprovados 44 testes de ID, integração real, retomada e reprodução da árvore modificada em ambiente isolado. Relatório acadêmico final, apresentação, vídeo, submissão e tag aguardam revisão.
+A plataforma passa a consumir telemetria industrial real do Kafka com duas consultas Spark Structured Streaming: Bronze/Silver/alertas e agregações por janela. O simulador cobre três fábricas, sete máquinas e 28 sensores por rodada. A aba Monitoramento Industrial apresenta dados efetivamente processados. A API oficial PTAX enriquece custos complementares, preservando a Gold v1. Foram aprovados 44 testes de ID, integração real, retomada e reprodução da árvore modificada em ambiente isolado. Relatório acadêmico final e roteiro estão revisados e versionados na tag `entrega-3`; apresentação ao vivo, gravação do vídeo de contingência e submissão no Canvas permanecem pendentes.
 
 | Critério do barema | Valor | Resultado atual | Evidências |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ A plataforma passa a consumir telemetria industrial real do Kafka com duas consu
 | Alertas de anomalias | 3 | Gabarito separado, ensaio finito e injeção ao vivo correlacionada | [avaliação](avaliacao-alertas.json), [evento/alerta](evento-alerta.json), [captura ao vivo](imagens/alerta-ao-vivo.png) |
 | API externa | 3 | PTAX oficial, enriquecimento persistido, cache e falha controlada | [consulta real](ptax-real.json), [fallback](ptax-falha.json), [sem cache](ptax-sem-cache.json) |
 | Qualidade dos dados | 3 | Tipos/schema/referências, quarentena, duplicatas, atraso e reconciliação validados | [qualidade](qualidade.json), [rejeitados](quarentena.json), [testes](junit-id3.xml) |
-| Relatório técnico | 3 | PDF atualizado para a Entrega 3, com nove páginas de conteúdo e um apêndice; revisão do autor pendente | [PDF](relatorio-tecnico-id.pdf), [fonte editável](relatorio/relatorio-tecnico-id.tex) e [regeneração](relatorio/README.md) |
+| Relatório técnico | 3 | PDF revisado para a Entrega 3, com nove páginas de conteúdo e um apêndice | [PDF](relatorio-tecnico-id.pdf), [fonte editável](relatorio/relatorio-tecnico-id.tex) e [regeneração](relatorio/README.md) |
 | Demonstração | 3 | Roteiro preenchido e PDF de 3 páginas; apresentação e vídeo ainda não realizados | [roteiro editável](roteiro-demonstracao.md), [PDF](roteiro-demonstracao.pdf), [capturas](imagens/) |
 | Reprodução e execução | 1 | Projeto limpo com a árvore modificada, testes e integração aprovados | [reprodução final](reproducao-limpa/reproducao.json), [DAG/reexecução](reproducao-limpa/batch-idempotencia.json) |
 
@@ -112,7 +112,7 @@ Fonte oficial: Banco Central do Brasil, fechamento diário de venda USD/BRL. Con
 
 Cotação real: **R$ 5.6934/US$**, referência **2026-12-04**, publicação **2026-12-04T16:09:23.814060+00:00**, consulta **2026-12-16T02:30:41.151782+00:00**, corte **2026-12-05T00:00:00+00:00**. O corte corresponde a 04/12 às 21h em São Paulo; a última publicação elegível é a da própria sexta-feira. A busca da última publicação também cobre fins de semana e feriados, sem calendário inventado.
 
-Timeout de 5 s, até três tentativas em falhas transitórias, espera exponencial inicial de 1/2 s e limite local explícito de uma requisição por segundo, compartilhado por arquivo/bloqueio. Esse limite é uma escolha conservadora local, não uma quota publicada pelo BCB. `Retry-After` é respeitado; espera maior que 30 s interrompe novas tentativas e ativa fallback. Erros permanentes/schema inválido não são repetidos. O cache é por data/publicação, persistente e só reutilizado se válido para o corte. `cache_fallback` indica origem e data; sem cache a saída é `indisponivel`, sem cotação fictícia. O pipeline continua consumindo eventos durante o ensaio de falha.
+Timeout de 5 s, até três tentativas em falhas transitórias, esperas exponenciais de 1 s e 2 s e limite local explícito de uma requisição por segundo, compartilhado por arquivo/bloqueio. Esse limite é uma escolha conservadora local, não uma quota publicada pelo BCB. `Retry-After` é respeitado; espera maior que 30 s interrompe novas tentativas e ativa fallback. Erros permanentes/schema inválido não são repetidos. O cache é por data/publicação, persistente e só reutilizado se válido para o corte. `cache_fallback` indica origem e data; sem cache a saída é `indisponivel`, sem cotação fictícia. O pipeline continua consumindo eventos durante o ensaio de falha.
 
 Reutiliza-se `industrial.economia.calcular_recurso`: material base × [(1 − fração importada) + fração importada × PTAX / câmbio base]. A diferença do material é adicionada ao CPV e ao incremental já calculados, mantendo energia, MOD, CIF e capacidade. Para M-01: **R$ 12.5488000/un → R$ 12.9158896/un**, diferença **R$ 0.3670896/un**. O manifesto registra origem Gold, hash, consulta e publicação do novo artefato.
 

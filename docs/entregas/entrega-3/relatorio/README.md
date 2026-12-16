@@ -29,4 +29,4 @@ Os diagramas do relatório são vetoriais e editáveis em TikZ. `imagens/portal-
 | Correlação do alerta e captura | `evento-alerta.json`, `capturas.json` |
 | Preservação e incidente de armazenamento | `preservacao.json`, `incidente-disco.json`, `reserva-disco.json` |
 
-A revisão `9e71c0d` citada no apêndice identifica a base anterior às alterações locais de ID3. O relatório não afirma que essa revisão isoladamente reproduza a implementação nova. A revisão do autor, o versionamento e a submissão acadêmica permanecem pendentes.
+A revisão `9e71c0d` citada na base anterior deu origem ao histórico consolidado da Entrega 3; o Apêndice A atualizado instrui a clonagem pela branch `main` ou pela tag `entrega-3`. O relatório final foi revisado e recompilado para a tag `entrega-3`, restando apresentação ao vivo, vídeo de contingência e submissão acadêmica no Canvas.

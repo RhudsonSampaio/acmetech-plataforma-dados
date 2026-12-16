@@ -12,7 +12,7 @@ O repositório integra três disciplinas em torno de um problema de precificaç�
 - **Sistemas Distribuídos (SD):** expõe uma regressão logística para estimar a probabilidade de aceite das cotações.
 - **Otimização de Sistemas (OS):** cruza custo incremental e probabilidade de aceite para maximizar a margem de contribuição esperada de uma carteira de cotações, respeitando limites de preço e capacidade produtiva residual por fábrica e recurso.
 
-Hoje o repositório preserva a **Fundação de ID** com suas três máquinas e já implementa a evolução da **Entrega 2**: sete recursos nas três fábricas, quatro sensores por máquina, geração industrial reproduzível, Spark, Silver/Gold, Airflow e portal industrial. SD já reúne geração comercial sintética, regressão logística validada, gateway FastAPI, inferência síncrona e lotes assíncronos via Kafka, com estados e resultados no MongoDB. OS também já recomenda preços com contratos congelados e validação experimental. A Entrega 3 de ID acrescenta streaming industrial, alertas, PTAX e monitoramento, com evidências locais; o relatório final e a submissão seguem para revisão. Um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
+Hoje o repositório preserva a **Fundação de ID** com suas três máquinas e já implementa a evolução da **Entrega 2**: sete recursos nas três fábricas, quatro sensores por máquina, geração industrial reproduzível, Spark, Silver/Gold, Airflow e portal industrial. SD já reúne geração comercial sintética, regressão logística validada, gateway FastAPI, inferência síncrona e lotes assíncronos via Kafka, com estados e resultados no MongoDB. OS também já recomenda preços com contratos congelados e validação experimental. A Entrega 3 de ID acrescenta streaming industrial, alertas, PTAX, monitoramento, relatório técnico e roteiro revisados, com evidências locais; apresentação ao vivo, vídeo de contingência e submissão no Canvas permanecem pendentes. Um marco marcado como entregue no cronograma da disciplina não significa que o serviço já esteja implementado aqui.
 
 A expansão industrial já está parametrizada como cenário sintético, com diferenças de produtividade, eficiência, tarifas e custos. Os três SKUs, M-01 a M-03 e seus parâmetros originais continuam preservados; M-04 a M-07 pertencem à evolução da Entrega 2. O cenário comercial mantém os perfis de desenvolvimento e experimental executados; o de 5 milhões ainda não foi executado. Isso não muda o escopo da Fundação já entregue.
 
@@ -82,12 +82,13 @@ Use `make help` para consultar os comandos disponíveis. Os alvos de SD cobrem t
 | 06/12/2026 | OS | Trabalho final e artigo científico | Implementação e experimentos validados; artigo em revisão |
 | 08/12/2026 | ID | Entrega 2 — Spark, Silver, Gold, Airflow e dashboard | [Validado localmente](docs/entregas/entrega-2.md) |
 | 14/12/2026 | SD | Entrega final — Kubernetes, HPA, resiliência, segurança e observabilidade | [Validado em 13/12; complementado em 15/12](docs/entregas/sd-final.md) |
-| 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | Implementação validada; relatório para revisão e submissão pendente |
+| 17/12/2026 | ID | Entrega 3 — streaming, alertas, API externa e qualidade | [Revisada e pronta para envio (tag `entrega-3`)](docs/entregas/entrega-3/resumo.md); apresentação e Canvas pendentes |
 
 O prazo interno pretendido é **06/12/2026 (domingo)** para concluir a versão final integrada das três disciplinas, com todos os requisitos funcionais, científicos e tecnológicos, não apenas um MVP. Os prazos oficiais acima e as etapas intermediárias permanecem; a meta interna não marca pendências como concluídas. Cada etapa deverá preservar documentação, testes, evidências e tags de commits validados. Após domingo, o foco passa a submissões, apresentações, estudos e eventuais correções.
 
 Documentação do projeto:
 
+- [Entrega 3 de ID: resumo, relatório, roteiro e evidências](docs/entregas/entrega-3/resumo.md)
 - [OS: implementação, experimentos e reprodução](docs/entregas/otimizacao-de-sistemas.md)
 - [Substrato técnico do artigo](docs/artigo-os/substrato.md)
 - [Entrega 2 de ID: reprodução, contratos e evidências](docs/entregas/entrega-2.md)
@@ -122,13 +123,14 @@ make anomalia-id3          # Injeta temperatura acima de 140 °C na M-01; retorn
 make atualizar-cambio-id3  # Consulta real e custos complementares
 make falha-api-id3         # Falha controlada só no cliente, com cache explícito
 make qualidade-id3        # Registro inválido enviado à quarentena
+make demo-id3              # Consulta painel, janelas, alertas e qualidade
 make retomar-id3           # Reinício de ID3 e reentrega sem duplicação lógica
 make parar-id3             # Para somente simulador/streaming; preserva os dados
 ```
 
 Abra `http://localhost:8083/#monitoramento`. A nova aba mostra leituras, janelas, alertas, filtros, qualidade e PTAX; as demais telas mantêm seu funcionamento. Kafka UI continua em `http://localhost:8082` e Airflow em `http://localhost:8084`, com a DAG `acmetech_industrial_id3`.
 
-A reprodução limpa da árvore modificada está em `make reproduzir-id3`: cria um projeto temporário com portas 28081–28084, 28333, 28888, 29092, 29333 e 37017, sem apagar volumes existentes. O ensaio não inclui SD ou OS. [Resumo, métricas e limitações](docs/entregas/entrega-3/resumo.md), [relatório técnico](docs/entregas/entrega-3/relatorio-tecnico-id.pdf), [roteiro](docs/entregas/entrega-3/roteiro-demonstracao.md) e [fluxo de ID3](docs/diagramas/entrega-3.svg). O relatório atualizado aguarda revisão do autor; apresentação, vídeo, Canvas e tag `entrega-3` permanecem pendentes.
+A reprodução limpa da árvore modificada está em `make reproduzir-id3`: cria um projeto temporário com portas 28081–28084, 28333, 28888, 29092, 29333 e 37017, sem apagar volumes existentes. O ensaio não inclui SD ou OS. [Resumo, métricas e limitações](docs/entregas/entrega-3/resumo.md), [relatório técnico](docs/entregas/entrega-3/relatorio-tecnico-id.pdf), [roteiro](docs/entregas/entrega-3/roteiro-demonstracao.md), [roteiro PDF](docs/entregas/entrega-3/roteiro-demonstracao.pdf) e [fluxo de ID3](docs/diagramas/entrega-3.svg). O relatório técnico e o roteiro estão revisados e versionados na tag `entrega-3`; apresentação, vídeo de contingência e submissão no Canvas permanecem pendentes.
 
 ## Arquitetura da Fundação (Entrega 1)
 

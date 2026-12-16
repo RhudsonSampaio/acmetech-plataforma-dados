@@ -38,6 +38,7 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \renewcommand{\arraystretch}{1.18}
 \newcommand{\code}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\cmd}[1]{{\small\texttt{#1}}}
 \newcommand{\fonte}[1]{\par\noindent{\footnotesize\color{muted}#1}\par}
 \newcommand{\rotulo}[1]{\noindent\textbf{#1}\ }
 \tikzset{box/.style={draw=rulegray,rounded corners=3pt,fill=softgreen,align=center,
@@ -82,7 +83,7 @@ O projeto integra três disciplinas. Integração de Dados II fornece os custos 
 \clearpage
 \noindent\textbf{Fluxo industrial e componentes}
 
-O simulador gera a telemetria de cada turno e registra a produção separadamente. O Spark associa as leituras ao cadastro de cada máquina. O portal consulta a última versão validada da Gold e apresenta o monitoramento contínuo em uma aba própria.
+O simulador gera a telemetria de cada turno e registra a produção separadamente. O Spark associa as leituras ao cadastro de cada máquina. O portal consulta a última versão validada da Gold e apresenta o monitoramento contínuo em uma aba própria (Figura~\ref{fig:fluxos}).
 
 \begin{figure}[h!]
 \centering
@@ -101,6 +102,7 @@ O simulador gera a telemetria de cada turno e registra a produção separadament
 \draw[seta] (s1)--(s2);\draw[seta] (s2)--(s3);\draw[seta] (s3)--(s4);
 \end{tikzpicture}
 \caption{Fluxos industriais implementados. Os desvios geram alertas antes do filtro usado nas agregações. A API PTAX publica custos complementares ao lote, sem substituir a Gold v1.}
+\label{fig:fluxos}
 \end{figure}
 
 \begin{table}[h!]
@@ -180,7 +182,7 @@ As medidas válidas conservam valor, faixa e indicação de desvio. O MongoDB gu
 
 \section{Pipelines}
 \subsection{Processamento em lote com Airflow}
-A DAG adicional \code{acmetech_industrial_id3} preserva as quatro etapas da Entrega 2 e acrescenta a PTAX após a validação. O disparo é manual, sem recuperação automática de datas passadas. Há uma execução ativa por vez, duas novas tentativas com intervalo de 15 segundos e limite de 12 minutos por tarefa.
+A DAG adicional \code{acmetech_industrial_id3} preserva as quatro etapas da Entrega 2 e acrescenta a PTAX após a validação. O disparo é manual, sem recuperação automática de datas passadas. Há uma execução ativa por vez, duas novas tentativas com intervalo de 15 segundos e limite de 12 minutos por tarefa (Figura~\ref{fig:dag}).
 
 \begin{figure}[h!]
 \centering
@@ -191,6 +193,7 @@ A DAG adicional \code{acmetech_industrial_id3} preserva as quatro etapas da Entr
 \draw[seta] (gold)--(validar);\draw[seta] (validar)--(ptax);
 \end{tikzpicture}
 \caption{Dependências da DAG ID3. Tempos das tarefas da primeira execução no ambiente limpo, calculados pelos horários registrados. O tempo total inclui também as esperas do orquestrador.}
+\label{fig:dag}
 \end{figure}
 \fonte{Contratos: \code{industrial/id3/qualidade.py}. DAG: \code{infra/airflow/dags/industrial_id3.py}. Medições: \code{reproducao-limpa/batch-idempotencia.json}.}
 
@@ -333,10 +336,12 @@ O ChatGPT auxiliou na organização do relatório, na revisão conceitual e na c
 \clearpage
 \appendix
 \section{Como executar}
-Use Git, Docker com Compose v2, Make e Python 3. Os ensaios usam a árvore local com as alterações de ID3 sobre a revisão \code{9e71c0d}. Esse hash identifica a base anterior, não uma versão que já contenha a Entrega 3. O relatório e os fontes novos aguardam revisão e versionamento; as tags anteriores permanecem intactas.
+Use Git, Docker com Compose v2, Make e Python 3. Clone o repositório na branch \code{main} (ou na tag \code{entrega-3}). Os ensaios registrados nas seções anteriores foram executados sobre exatamente o mesmo código-fonte versionado.
 
-\rotulo{Preparar o ambiente.} No diretório do projeto com os fontes de ID3, execute:
+\rotulo{Preparar o ambiente.} Clone o repositório e inicie os serviços:
 \begin{quote}\small\ttfamily
+git clone https://github.com/RhudsonSampaio/acmetech-plataforma-dados.git\\
+cd acmetech-plataforma-dados\\
 cp -n .env.example .env\\
 make subir-id3\\
 make interfaces
@@ -369,5 +374,5 @@ Kafka UI & \url{http://localhost:8082} & Telemetria e alertas industriais.\\\bot
 \end{tabularx}
 \end{table}
 
-\rotulo{Recuperação e encerramento.} \code{make retomar-id3} testa reinício e reentrega; \code{make reproduzir-id3} cria um projeto isolado, exige 18 GiB livres e o encerra ao terminar. \code{make parar-id3} para apenas simulador e streaming e preserva o estado. Os detalhes e o roteiro de demonstração estão em \code{docs/entregas/entrega-3/resumo.md} e \code{roteiro-demonstracao.md}.
+\rotulo{Recuperação e encerramento.} O alvo \cmd{make retomar-id3} testa reinício e reentrega. O comando \cmd{make reproduzir-id3} cria um projeto isolado, exige 18 GiB livres e o encerra ao terminar. \cmd{make parar-id3} para apenas simulador e streaming e preserva o estado. Os detalhes e o roteiro de demonstração estão em \code{docs/entregas/entrega-3/resumo.md} e \code{roteiro-demonstracao.md}.
 \end{document}

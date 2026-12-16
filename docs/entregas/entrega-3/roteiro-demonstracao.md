@@ -31,7 +31,7 @@ Use as credenciais locais do `.env` no Airflow. Abra previamente o diagrama, por
 | 9 | Anomalia ao vivo → alerta | `Terminal 2: make anomalia-id3; portal → M-01 → S-01-TEMP` | Copiar evento_id retornado. A temperatura 211 °C excede 140 °C; localizar o mesmo ID no alerta após o próximo microlote. Mostrar ingresso, emissão e latência. O detector não consulta o gabarito. | Rhudson |
 | 10 | PTAX e falha da API | `make atualizar-cambio-id3; make falha-api-id3` | Mostrar USD/BRL venda, fonte, referência e publicação até o corte de 05/12. Ver o efeito no material de M-01. Na falha controlada, mostrar cache_fallback e novas leituras continuando; sem cache, indisponivel, sem inventar taxa. | Rhudson |
 | 11 | Qualidade bloqueando inválido | `make qualidade-id3; make demo-id3` | O comando envia temperatura textual. Mostrar rejeitado com motivo temp_c:value_error e quarentena, sem confundir esse registro com anomalia física. Conferir recebidos = aceitos + rejeitados + duplicados. | Rhudson |
-| 12 | Limitações e próximos passos | `docs/entregas/entrega-3/resumo.md` | Registrar host único, estado local, deduplicação lógica sem transação distribuída, limites da avaliação sintética e dependência da rede na consulta real. Relatório, apresentação, vídeo, Canvas e tag aguardam revisão. | Rhudson |
+| 12 | Limitações e próximos passos | `docs/entregas/entrega-3/resumo.md` | Registrar host único, estado local, deduplicação lógica sem transação distribuída, limites da avaliação sintética e dependência da rede na consulta real. Relatório, roteiro e tag `entrega-3` prontos; apresentação, vídeo e Canvas pendentes. | Rhudson |
 
 ## Vídeo curto de contingência — a gravar
 
@@ -39,7 +39,7 @@ Com os serviços prontos, gravar uma sequência de 60–90 s: diagrama → porta
 
 ## Encerramento e revisão
 
-`make parar-id3` para somente streaming e simulador, preservando dados; os serviços compartilhados permanecem disponíveis. Os ensaios técnicos já registrados não substituem a apresentação. Revisar relatório de 6–10 páginas, PDF deste roteiro e evidências antes de versionar e criar a tag `entrega-3`. Nenhum envio ao Canvas foi realizado.
+`make parar-id3` para somente streaming e simulador, preservando dados; os serviços compartilhados permanecem disponíveis. Os ensaios técnicos já registrados não substituem a apresentação. Relatório técnico (9 páginas de conteúdo + apêndice), roteiro PDF e evidências foram revisados e versionados na tag `entrega-3`. Apresentação ao vivo, gravação do vídeo de contingência e envio ao Canvas não foram realizados por este documento.
 
 Fonte editável do PDF: `roteiro-demonstracao.html`. Para recompilar localmente:
 

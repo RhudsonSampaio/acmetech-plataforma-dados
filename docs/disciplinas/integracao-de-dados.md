@@ -10,7 +10,7 @@ Consolidar telemetria industrial, catálogo operacional e custos diretos para pr
 | --- | --- | --- |
 | 24/11/2026 — Entrega 1 | Fundação: catálogo, armazenamento e ingestão Bronze | Entregue |
 | 08/12/2026 — Entrega 2 | Spark, Silver, Gold, Airflow e dashboard | [Validada localmente](../entregas/entrega-2.md) |
-| 17/12/2026 — Entrega 3 | Streaming, alertas, API externa e qualidade | Implementação validada; relatório/submissão pendentes |
+| 17/12/2026 — Entrega 3 | Streaming, alertas, API externa e qualidade | Revisada (relatório, roteiro e tag `entrega-3`); apresentação e Canvas pendentes |
 
 Preservar os dados brutos, aplicar regras de qualidade nas transformações, associar medições aos metadados operacionais e publicar custos com unidades e período de referência definidos. Kafka industrial e PTAX/BCB foram implementados na Entrega 3, com evidências próprias.
 
@@ -62,8 +62,8 @@ Na validação local, 23 testes industriais/Fundação e os 53 anteriores passar
 1. Preservar a Entrega 2 validada e seus contratos; congelar versões antes dos experimentos de OS.
 2. Calibrar demanda/carteiras e avaliar cenários de câmbio, custos e gargalos, distinguindo hipóteses sintéticas de capacidade real.
 3. Avaliar, antes de OS, eventual versão comercial de aceite compatível com cliente cativo intragrupo, sem alterar o modelo v1 preservado.
-4. Revisar o relatório final com as evidências da Entrega 3; o simulador único identifica cada fábrica, sem simular falha física independente por unidade.
-5. Ensaiar a apresentação e gravar o vídeo de contingência; revisar PDFs antes da tag e da submissão.
+4. Relatório final e roteiro revisados com as evidências da Entrega 3; o simulador único identifica cada fábrica, sem simular falha física independente por unidade.
+5. Ensaiar a apresentação ao vivo, gravar o vídeo de contingência e realizar o envio no Canvas após conferência final.
 6. Ampliar qualidade, atualidade, backup/restauração, observabilidade e experimentos de escalabilidade conforme os próximos marcos.
 
 Dependências e critérios no [roadmap](../roadmap.md). A meta interna de 06/12/2026 e os prazos oficiais permanecem preservados.
@@ -88,4 +88,4 @@ A segunda consulta aplica janelas fixas de 60 s, watermark de 120 s e atualizaç
 
 A PTAX oficial fornece USD/BRL de venda, com separação de referência, publicação e consulta. A seleção respeita o corte industrial de 05/12/2026 00:00 UTC. Timeout de 5 s, três tentativas, backoff, limite local de uma requisição por segundo, `Retry-After` e cache persistente por data preservam o funcionamento em falhas. A fórmula cambial da Entrega 2 é reutilizada em dados complementares; nenhuma cotação nem custo sintético anterior é substituído.
 
-[Resumo técnico e evidências atuais](../entregas/entrega-3/resumo.md). Os números da Entrega 2 acima são históricos; suas 41 rejeições não correspondem aos alertas de ID3. A revisão do relatório acadêmico, apresentação, vídeo, Canvas e tag permanece pendente.
+[Resumo técnico e evidências atuais](../entregas/entrega-3/resumo.md). Os números da Entrega 2 acima são históricos; suas 41 rejeições não correspondem aos alertas de ID3. Relatório técnico e roteiro estão revisados e versionados na tag `entrega-3`; apresentação ao vivo, vídeo de contingência e envio ao Canvas permanecem pendentes.
